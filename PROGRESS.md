@@ -29,6 +29,11 @@
 - **Extras in v1:** left-handed mode (with Chords), low-G tuning (with the Tuner), and a chord-change drill (with Strum).
 - **The metronome's beat light is gentle,** never flashing, and respects Reduce Motion. There's a relaxed, slower mode.
 - **SHA-1 repo:** SHA-256 is still a GitHub preview and may not work with Pages or Actions.
+- **About is a screen, not a fifth tab.** An About button at the top opens it; Back or Esc closes it. It also holds text size and the Home Screen steps, since there's no settings tab. Tabs use `aria-current="page"` (not ARIA tabs), so no tab is marked while About shows.
+- **Text size is saved as 1, 2 or 3** (normal, large, extra large), not a scale number.
+- **Saving keeps fields it doesn't know,** so an older open copy can't wipe a newer version's settings. `__proto__`, `constructor` and `prototype` are never copied.
+- **Look:** koa brown and warm gold, so it's told apart from Till Payday's teal and Ownsight's terracotta. The icon is a dark brown ukulele on gold. Same built-in fonts as Till Payday and Ownsight.
+- **`el()` comes in with stage 2,** the first time data goes on screen. The self-test link in About comes with stage 6.
 
 ## The plan
 
@@ -43,8 +48,10 @@ Bottom tabs: **Tune · Chords · Strum · Learn**, plus an About screen.
 What it saves, under `uke-coach-v1`:
 
 ```json
-{ "v": 1, "hand": "right", "tuning": "standard", "tempo": 80, "textSize": 1, "done": [] }
+{ "v": 1, "hand": "right", "tuning": "standard", "tempo": 80, "textSize": 1, "installDone": false, "done": [] }
 ```
+
+So far (0.1.0) only `textSize` and `installDone` are used. Each stage adds its own fields, each checked when read.
 
 ### Security plan review
 
@@ -67,14 +74,18 @@ What it saves, under `uke-coach-v1`:
 5. **Lessons.**
 6. **Self-test and first release** (app-test-release Part 9).
 
-## Where things stand
+## Where things stand (Dec 3, 2026)
 
-- Repo made and plan saved. No app code yet. Pages isn't turned on yet (end of stage 1).
+- **0.1.0 (stage 1, the shell) is built and saved here.** Not shared yet. It installs, works offline, follows light and dark, keeps clear of the notch and Home bar (safe areas), shows its version on the About screen, and has the privacy lock on. Four bottom tabs say what's coming; About has text size, Home Screen steps and the About card.
+- **Tested** (CHANGELOG.md has the details): 193 headless Chrome checks passed, 4 of 4 planted bugs were caught, the accessibility checker was clean on all 4 tabs and About at 4 sizes in light and dark, and contrast was computed for 52 color pairs (all pass).
+- **Not tested yet:** a real iPhone (safe areas, Add to Home Screen, offline), and the Android Install button (headless Chrome never offers one).
+- **Tags:** the "Tag new versions" workflow should add `v0.1.0` after this push; check its run.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
-## Next up: stage 1, the shell
+## Next up
 
-Done when (the owner's quick iPhone check once it's live):
-
-- Added to the Home Screen, it opens full screen with its own icon.
-- With Wi-Fi and data off, it still opens, in light and dark mode.
+- After this push: turn on Pages (Settings → Pages → Deploy from a branch, main, / (root) → Save, then Enforce HTTPS).
+- **Stage 1: the owner's quick check on an iPhone, on the live site:**
+  1. Added to the Home Screen, it opens full screen with its own icon.
+  2. With Wi-Fi and data off, it still opens, in light and dark mode.
+- **Stage 2: Chords,** with left-handed mode. Bring in the toolkit's `el()` for anything built from data, and add `hand` to the saved settings.
