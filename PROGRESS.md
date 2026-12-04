@@ -79,7 +79,7 @@ So far (0.1.0) only `textSize` and `installDone` are used. Each stage adds its o
 - **0.1.0 (stage 1, the shell) is built and saved here.** Not shared yet. It installs, works offline, follows light and dark, keeps clear of the notch and Home bar (safe areas), shows its version on the About screen, and has the privacy lock on. Four bottom tabs say what's coming; About has text size, Home Screen steps and the About card.
 - **Tested** (CHANGELOG.md has the details): 193 headless Chrome checks passed, 4 of 4 planted bugs were caught, the accessibility checker was clean on all 4 tabs and About at 4 sizes in light and dark, and contrast was computed for 52 color pairs (all pass).
 - **Not tested yet:** a real iPhone (safe areas, Add to Home Screen, offline), and the Android Install button (headless Chrome never offers one).
-- **Tags:** the "Tag new versions" workflow should add `v0.1.0` after this push; check its run.
+- **Tags:** `v0.1.0` is on GitHub (added by the "Tag new versions" workflow; its run passed).
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
 ## Next up
