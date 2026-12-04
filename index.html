@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zncSXenmQA3RfFzHA8ZBJb/gIvxR0O2MXFVcHuZkQmU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lL0q7SdwQASy1mHKbogP7ra5MkJrZznYSbP1s6U38tc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="A free ukulele coach: tune up, find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
@@ -114,9 +114,34 @@ h2:focus, h3:focus { outline: none; }
 .foot { font-size: 0.875rem; color: var(--muted); }
 .alert { padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); }
 
-/* The four strings, as round chips */
-.strings { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.strings li { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 800 1.25rem/1 var(--f-display); }
+/* Tune: the needle, the reading in words, Listen, the string picker and the notes to tune by ear */
+.readout { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.gauge { width: 100%; max-width: 17rem; height: auto; }
+.gauge .tick { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.gauge .zone { fill: none; stroke: var(--accent); stroke-width: 9; }
+.gauge .lab { fill: var(--muted); font-family: var(--f-body); font-weight: 700; }
+.gauge .needle { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; transform-box: view-box; transform-origin: 120px 122px; transition: transform 0.12s ease-out; }
+.gauge .hub { fill: var(--ink); stroke: none; }
+.readout.idle .needle { stroke: var(--muted); }
+.readout.idle .hub { fill: var(--muted); }
+.readout.intune .needle { stroke: var(--accent); }
+.readout.intune .hub { fill: var(--accent); }
+.tnote { font: 800 2.75rem/1 var(--f-display); margin-top: -6px; }
+.readout.idle .tnote { color: var(--muted); }
+.readout.intune .tnote { color: var(--accent); }
+.tword { font-weight: 700; font-size: 1.0625rem; min-height: 2.9em; text-wrap: balance; }
+.listen { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.listen svg { width: 22px; height: 22px; flex: none; }
+.segs.segs5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.strbtns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.strbtn {
+  appearance: none; min-width: 0; min-height: 56px; padding: 6px 4px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+}
+.strbtn:hover { border-color: var(--accent); }
+.strsm { font: 700 0.8125rem/1.2 var(--f-body); color: var(--muted); }
+.strbig { font: 800 1.375rem/1.1 var(--f-display); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .primary, .ghost {
@@ -233,14 +258,42 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
 
   <section class="panel" id="view-tune" aria-labelledby="head-tune">
     <h2 id="head-tune">Tune</h2>
+    <div class="card" id="tunerCard">
+      <div class="readout" id="readout">
+        <svg class="gauge" id="gauge" viewBox="0 0 240 136" aria-hidden="true" focusable="false"></svg>
+        <p class="tnote" id="tuneNote" aria-hidden="true">–</p>
+        <p class="tword" id="tuneWord">Tap Listen, then pluck a string.</p>
+      </div>
+      <p class="sr" id="tuneSay" role="status" aria-live="polite"></p>
+      <p class="alert" id="micMsg" role="alert" hidden></p>
+      <button class="primary listen" type="button" id="listenBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="listenText">Listen</span>
+      </button>
+      <fieldset class="seg">
+        <legend>String</legend>
+        <div class="segs segs5">
+          <label><input type="radio" name="tuneStr" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="tuneStr" value="0"><span>G</span></label>
+          <label><input type="radio" name="tuneStr" value="1"><span>C</span></label>
+          <label><input type="radio" name="tuneStr" value="2"><span>E</span></label>
+          <label><input type="radio" name="tuneStr" value="3"><span>A</span></label>
+        </div>
+      </fieldset>
+      <p class="foot">Auto finds the nearest string. If a string is far out of tune, like new strings, pick it here. The mic is on only while you listen, and the sound never leaves this device.</p>
+    </div>
     <div class="card">
-      <p class="kicker">Coming later</p>
-      <h3 class="headline">Get in tune in a minute</h3>
-      <p>Tap Listen and pluck a string. Uke Coach tells you in plain words if it's a bit low, a bit high or in tune, with a needle to watch.</p>
-      <ol class="strings" aria-label="Standard tuning, from the top string down">
-        <li>G</li><li>C</li><li>E</li><li>A</li>
-      </ol>
-      <p class="foot">No mic? It can play each string's note so you can tune by ear. Low-G tuning too.</p>
+      <h3 id="earHead">Tune by ear</h3>
+      <p>Tap a string to hear its note. Then pluck yours and turn its peg until they sound the same.</p>
+      <div class="strbtns" role="group" aria-labelledby="earHead">
+        <button class="strbtn" type="button" data-str="0"><span class="strsm" id="lowWord">Play</span> <span class="strbig">G</span></button>
+        <button class="strbtn" type="button" data-str="1"><span class="strsm">Play</span> <span class="strbig">C</span></button>
+        <button class="strbtn" type="button" data-str="2"><span class="strsm">Play</span> <span class="strbig">E</span></button>
+        <button class="strbtn" type="button" data-str="3"><span class="strsm">Play</span> <span class="strbig">A</span></button>
+      </div>
+      <p class="foot">From the top string to the bottom: G, C, E and A. No sound? Turn your volume up.</p>
+    </div>
+    <div class="card">
+      <label class="toggle"><input type="checkbox" id="lowG"><span><b>Low G string</b><small>For a uke with a thick G string, an octave lower. The tuner listens for it, and the notes and chords play it.</small></span></label>
     </div>
     <div class="card" id="installCard" hidden>
       <h3>Add Uke Coach to your Home Screen</h3>
@@ -250,7 +303,6 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
         <button class="ghost" type="button" id="installDone">Got it</button>
       </div>
     </div>
-    <p class="foot">The tuner will only use the mic while you tap Listen, and the sound never leaves this device.</p>
   </section>
 
   <section class="panel" id="view-chords" aria-labelledby="head-chords" hidden>
@@ -342,6 +394,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
       <ul>
         <li>No accounts, ads, analytics or tracking.</li>
         <li>Your settings stay on this device. Nothing is sent anywhere.</li>
+        <li>The tuner uses the mic only while you're listening on the Tune tab. The sound is checked right on this device, never recorded, saved or sent.</li>
         <li>A privacy lock built into this page stops it from sending anything over the internet, even if it tried.</li>
         <li>Everything Uke Coach needs, fonts included, comes from this one site.</li>
         <li>Like any website, GitHub Pages, which hosts these files, may log visitors' IP addresses for security.</li>
@@ -377,7 +430,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
 "use strict";
 (() => {
   // ---- settings ----
-  const APP_VERSION = "0.2.0";
+  const APP_VERSION = "0.3.0";
   const KEY = "uke-coach-v1";   // the one name this app saves under, so it never touches another app's data
   const FEEDBACK_EMAIL = "freeforgood-apps+uke@proton.me";
   const TABS = ["tune", "chords", "strum", "learn"];
@@ -418,7 +471,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
   }
 
   // ---- saved settings: one small JSON object under KEY ----
-  const S = { textSize: 1, installDone: false, hand: "right" };
+  const S = { textSize: 1, installDone: false, hand: "right", tuning: "standard" };
   let stored = {};   // the whole saved object, kept so fields this version doesn't know (from a newer one) survive a save
 
   function loadSettings() {
@@ -432,6 +485,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     if (Object.prototype.hasOwnProperty.call(SIZES, obj.textSize) && Number.isInteger(obj.textSize)) S.textSize = obj.textSize;
     if (obj.installDone === true) S.installDone = true;
     if (obj.hand === "left" || obj.hand === "right") S.hand = obj.hand;
+    if (obj.tuning === "standard" || obj.tuning === "lowG") S.tuning = obj.tuning;
   }
   function saveSettings() {
     const keep = {};
@@ -469,7 +523,8 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     $("view-about").hidden = !about;
     if (about) $("aboutBtn").setAttribute("aria-current", "page");
     else { $("aboutBtn").removeAttribute("aria-current"); lastTab = id; }
-    if (id !== "chords") silence();   // a chord stops ringing when you leave its screen
+    if (id !== view) silence();          // a note stops ringing when you leave its screen
+    if (id !== "tune") stopListening();  // the mic is never on outside the Tune tab
     view = id;
     window.scrollTo(0, 0);
   }
@@ -696,14 +751,17 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
 
   // ---- sound: made in code (Web Audio), so there are no sound files and nothing is downloaded ----
   const OPEN_NOTES = [67, 60, 64, 69];   // standard tuning as MIDI note numbers: G4 C4 E4 A4 (the G string is the high one)
+  const LOW_G_NOTES = [55, 60, 64, 69];  // low-G tuning: the G string is G3, an octave lower
   const STRUM_GAP = 0.035;   // seconds between strings in a down strum (G string first)
   const PLUCK_GAP = 0.45;    // seconds between strings when plucking them one at a time
   const RING = 1.8;          // seconds each note rings
+  const TUNE_RING = 3;       // seconds a tuner note rings, long enough to match by ear
   let actx = null, out = null, wave = null;
   let voices = [];           // notes still ringing, so a new tap or leaving the screen can stop them
 
   function noteFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
-  function chordFreqs(ch) { return ch.frets.map((f, i) => noteFreq(OPEN_NOTES[i] + f)); }
+  function openNotes(tuning) { return tuning === "lowG" ? LOW_G_NOTES : OPEN_NOTES; }
+  function chordFreqs(ch, tuning) { const open = openNotes(tuning); return ch.frets.map((f, i) => noteFreq(open[i] + f)); }
   function audio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -726,7 +784,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     }
     return actx;
   }
-  function playNote(ctx, freq, when) {
+  function playNote(ctx, freq, when, ring = RING) {
     const osc = ctx.createOscillator();
     osc.setPeriodicWave(wave);
     osc.frequency.value = freq;
@@ -737,12 +795,12 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, when);
     g.gain.linearRampToValueAtTime(0.32, when + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0008, when + RING);
+    g.gain.exponentialRampToValueAtTime(0.0008, when + ring);
     osc.connect(tone);
     tone.connect(g);
     g.connect(out);
     osc.start(when);
-    osc.stop(when + RING + 0.05);
+    osc.stop(when + ring + 0.05);
     const v = { osc, g, when };
     voices.push(v);
     osc.onended = () => {
@@ -774,15 +832,299 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     if (!ctx) { toast("This browser can't play sounds. The diagram still shows how to play it."); return; }
     silence();
     const t0 = ctx.currentTime + 0.03;
-    chordFreqs(ch).forEach((f, i) => playNote(ctx, f, t0 + i * gap));
+    chordFreqs(ch, S.tuning).forEach((f, i) => playNote(ctx, f, t0 + i * gap));
   }
   function wireSound() {
     // Stop and rest the sound when the app is hidden (another app, or the phone locked)
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden || !actx) return;
+      if (!document.hidden) return;
+      stopListening("Listening stopped when you left Uke Coach. Tap Listen to start again.");
+      if (!actx) return;
       silence();
       try { if (actx.state === "running") actx.suspend().catch(() => {}); } catch (e) { /* fine */ }
     });
+  }
+
+  // ---- tuner math: plain functions (numbers in, numbers out), so they can be tested on their own ----
+  const MIN_HZ = 80, MAX_HZ = 1100;   // from a very slack low G (about 150 Hz) to well above the A string (440 Hz)
+  const QUIET_RMS = 0.006;            // softer than this is silence or room hum
+  const YIN_LIMIT = 0.15;             // how clear a note must be to count (lower is stricter)
+  const MAX_WINDOW = 2048;            // samples compared at each step
+  const IN_TUNE = 5, BIT = 25, FAR = 100;   // cents: in tune, a bit off, off, much too far off (100 cents = a half step)
+
+  // The pitch of the note in a stretch of sound, in Hz, or 0 when there's no clear note (the YIN method)
+  function detectPitch(buf, rate) {
+    const n = buf.length;
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += buf[i] * buf[i];
+    if (Math.sqrt(sum / n) < QUIET_RMS) return 0;
+    const tauMin = Math.max(2, Math.floor(rate / MAX_HZ));
+    const tauMax = Math.min(Math.ceil(rate / MIN_HZ), Math.floor(n / 2));
+    const w = Math.min(n - tauMax - 1, MAX_WINDOW);
+    const d = new Float64Array(tauMax + 1);   // how different the sound is from itself, shifted by tau samples
+    for (let tau = 1; tau <= tauMax; tau++) {
+      let s = 0;
+      for (let j = 0; j < w; j++) { const x = buf[j] - buf[j + tau]; s += x * x; }
+      d[tau] = s;
+    }
+    const dn = new Float64Array(tauMax + 1);  // the same, scaled by its running average, so 0 is a perfect repeat
+    dn[0] = 1;
+    let run = 0;
+    for (let tau = 1; tau <= tauMax; tau++) { run += d[tau]; dn[tau] = run > 0 ? d[tau] * tau / run : 1; }
+    let tau = -1;
+    for (let t = tauMin; t < tauMax; t++) {   // the first clear repeat is the note's period
+      if (dn[t] < YIN_LIMIT) { while (t + 1 < tauMax && dn[t + 1] < dn[t]) t++; tau = t; break; }
+    }
+    if (tau < 2) return 0;
+    const a = d[tau - 1], b = d[tau], c = d[tau + 1], den = a + c - 2 * b;   // between samples, for a finer reading
+    const shift = den > 0 ? Math.max(-0.5, Math.min(0.5, (a - c) / (2 * den))) : 0;
+    return rate / (tau + shift);
+  }
+  function centsOff(hz, midi) { return 1200 * Math.log2(hz / noteFreq(midi)); }
+  function median(list) {
+    const s = list.slice().sort((x, y) => x - y), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  // Which string a note is for (the one picked, or else the nearest), how far off it is, and any octave mix-up
+  function matchString(hz, tuning, pick) {
+    const open = openNotes(tuning);
+    if (pick >= 0) {
+      let hint = "";
+      if (pick === 0 && tuning === "standard" && Math.abs(centsOff(hz, 55)) <= 50) hint = "lowG";
+      if (pick === 0 && tuning === "lowG" && Math.abs(centsOff(hz, 67)) <= 50) hint = "highG";
+      return { str: pick, cents: centsOff(hz, open[pick]), hint };
+    }
+    // About an octave below the G string, and nowhere near the others: a low G string
+    if (tuning === "standard" && Math.abs(centsOff(hz, 55)) <= 50) return { str: 0, cents: centsOff(hz, 67), hint: "lowG" };
+    let best = 0;
+    for (let i = 1; i < 4; i++) if (Math.abs(centsOff(hz, open[i])) < Math.abs(centsOff(hz, open[best]))) best = i;
+    return { str: best, cents: centsOff(hz, open[best]), hint: "" };
+  }
+  // How far off, as one of: in, bitLow, bitHigh, low, high, farLow, farHigh. Once in tune, it takes a little more to leave.
+  function tuneLevel(cents, wasIn) {
+    const a = Math.abs(cents);
+    if (a <= IN_TUNE || (wasIn && a <= IN_TUNE + 3)) return "in";
+    const side = cents < 0 ? "Low" : "High";
+    if (a <= BIT) return "bit" + side;
+    if (a <= FAR) return side.toLowerCase();
+    return "far" + side;
+  }
+  const TUNE_WORDS = {
+    in: "In tune. Nice!",
+    bitLow: "A bit low. Tighten it a little.",
+    bitHigh: "A bit high. Loosen it a little.",
+    low: "Too low. Tighten it.",
+    high: "Too high. Loosen it.",
+    farLow: "Much too low. Keep tightening, slowly.",
+    farHigh: "Much too high. Loosen it so it doesn't snap.",
+    lowG: "That sounds like a low G string. Turn on Low G below.",
+    highG: "That sounds like a high G string. Turn off Low G below.",
+  };
+
+  // ---- tuner: the mic is on only while listening on the Tune tab ----
+  const STEP_MS = 75;           // how often it checks the pitch
+  const HOLD_MS = 1500;         // a reading stays up this long after the note fades
+  const QUIET_STOP_MS = 60000;  // listening stops by itself after a minute with no note
+  const SAY_MS = 1200;          // screen readers hear a new reading at most this often
+  const DEG_PER_CENT = 1.2;     // the needle swings 60 degrees each way for 50 cents
+  const GX = 120, GY = 122, GR = 100;   // the dial's middle and size
+  let mic = null;               // while listening: { stream, ctx, analyser, buf }
+  const T = { try: 0, starting: false, pick: -1, hist: [], wasIn: false, raf: 0, lastStep: 0, lastHeard: 0, pausedSince: 0,
+              said: "", saidAt: 0, pending: "", pendingSince: 0 };
+
+  function gaugePoint(cents, r) {
+    const a = cents * DEG_PER_CENT * Math.PI / 180;
+    return [+(GX + r * Math.sin(a)).toFixed(2), +(GY - r * Math.cos(a)).toFixed(2)];
+  }
+  function drawGauge() {
+    const parts = [];
+    const [zx1, zy1] = gaugePoint(-IN_TUNE, GR - 4), [zx2, zy2] = gaugePoint(IN_TUNE, GR - 4);
+    parts.push(svgEl("path", { class: "zone", d: "M" + zx1 + " " + zy1 + "A" + (GR - 4) + " " + (GR - 4) + " 0 0 1 " + zx2 + " " + zy2 }));
+    for (let c = -50; c <= 50; c += 10) {
+      const long = c === 0 || Math.abs(c) === 50;
+      const [x1, y1] = gaugePoint(c, GR - (long ? 18 : 10)), [x2, y2] = gaugePoint(c, GR);
+      parts.push(svgEl("line", { class: "tick", x1, y1, x2, y2 }));
+    }
+    parts.push(svgEl("text", { class: "lab", x: 38, y: 104, "font-size": 15, "text-anchor": "middle" }, "Low"));
+    parts.push(svgEl("text", { class: "lab", x: 202, y: 104, "font-size": 15, "text-anchor": "middle" }, "High"));
+    parts.push(svgEl("line", { class: "needle", id: "needle", x1: GX, y1: GY, x2: GX, y2: GY - GR + 16 }));
+    parts.push(svgEl("circle", { class: "hub", cx: GX, cy: GY, r: 7 }));
+    $("gauge").replaceChildren(...parts);
+  }
+  function setNeedle(cents) {
+    const c = Math.max(-50, Math.min(50, cents));
+    $("needle").style.transform = "rotate(" + (c * DEG_PER_CENT).toFixed(1) + "deg)";
+  }
+  function sayNow(text) {
+    $("tuneSay").textContent = text;
+    T.said = text; T.saidAt = performance.now(); T.pending = "";
+  }
+  function queueSay(text, now) {   // only a reading that holds steady, and not too often
+    if (text === T.said) { T.pending = ""; return; }
+    if (text !== T.pending) { T.pending = text; T.pendingSince = now; return; }
+    if (now - T.pendingSince >= 450 && now - T.saidAt >= SAY_MS) sayNow(text);
+  }
+  function showIdle(word) {
+    $("readout").className = "readout idle";
+    $("tuneNote").textContent = "–";
+    $("tuneWord").textContent = word;
+    setNeedle(0);
+  }
+  function showReading(m, now) {
+    const lvl = m.hint || tuneLevel(m.cents, T.wasIn);
+    T.wasIn = lvl === "in";
+    $("readout").className = "readout" + (lvl === "in" ? " intune" : "");
+    $("tuneNote").textContent = STRINGS[m.str];
+    $("tuneWord").textContent = TUNE_WORDS[lvl];
+    setNeedle(m.hint === "lowG" ? -50 : m.hint === "highG" ? 50 : m.cents);
+    queueSay(STRINGS[m.str] + " string: " + TUNE_WORDS[lvl], now);
+  }
+  function setListenUI(state) {   // false, "starting" or true
+    $("listenText").textContent = state === true ? "Stop listening" : state ? "Starting the mic…" : "Listen";
+  }
+  function micProblem(text) {
+    $("micMsg").textContent = text;
+    $("micMsg").hidden = false;
+  }
+  function micErrorText(err) {
+    const name = err && err.name;
+    if (name === "NotAllowedError" || name === "SecurityError") return "The mic is blocked for Uke Coach. To use the tuner, allow the mic for this site in your browser or phone settings, then tap Listen again. You can still tune by ear below.";
+    if (name === "NotFoundError" || name === "OverconstrainedError") return "No mic was found on this device. You can still tune by ear with the notes below.";
+    if (name === "NotReadableError" || name === "AbortError") return "The mic is busy, maybe with a call or another app. Close that, then tap Listen again.";
+    return "The mic didn't start. Tap Listen to try again, or tune by ear below.";
+  }
+  function setSession(type) {   // iPhone: "play-and-record" while listening, back to "auto" after
+    try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { /* older: nothing to set */ }
+  }
+
+  async function startListening() {
+    if (mic || T.starting) return;
+    $("micMsg").hidden = true;
+    const md = navigator.mediaDevices;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!md || !md.getUserMedia || !AC || !window.AnalyserNode || !AnalyserNode.prototype.getFloatTimeDomainData) {
+      micProblem("This browser can't use the mic for the tuner. You can still tune by ear with the notes below.");
+      return;
+    }
+    silence();   // so the tuner doesn't hear its own note
+    const myTry = ++T.try;
+    T.starting = true;
+    setListenUI("starting");
+    let ctx = null, stream = null;
+    const drop = () => {
+      if (stream) for (const t of stream.getTracks()) { try { t.stop(); } catch (e) { /* already off */ } }
+      if (ctx) ctx.close().catch(() => {});
+    };
+    try {
+      ctx = new AC();                // made during the tap, so the browser lets it start
+      ctx.resume().catch(() => {});
+      setSession("play-and-record");
+      stream = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      if (myTry !== T.try) { drop(); return; }   // stopped while the phone was asking
+      if (view !== "tune" || document.hidden) { drop(); stopListening(); return; }
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 4096;
+      ctx.createMediaStreamSource(stream).connect(analyser);   // never to the speaker, so there's no echo
+      mic = { stream, ctx, analyser, buf: new Float32Array(analyser.fftSize) };
+      T.starting = false;
+      for (const t of stream.getAudioTracks()) {
+        t.addEventListener("ended", () => { if (mic && mic.stream === stream) stopListening("The mic stopped, maybe for a call. Tap Listen to start again."); });
+      }
+      ctx.resume().catch(() => {});
+      T.hist = []; T.wasIn = false; T.lastStep = 0; T.pausedSince = 0; T.lastHeard = performance.now();
+      setListenUI(true);
+      showIdle("Listening… pluck a string.");
+      sayNow("Listening. Pluck a string.");
+      T.raf = requestAnimationFrame(step);
+    } catch (err) {
+      drop();
+      if (myTry !== T.try) return;
+      mic = null;
+      T.starting = false;
+      setSession("auto");
+      setListenUI(false);
+      micProblem(micErrorText(err));
+    }
+  }
+  function stopListening(note) {
+    T.try++;
+    const was = !!mic || T.starting;
+    T.starting = false;
+    if (T.raf) cancelAnimationFrame(T.raf);
+    T.raf = 0;
+    if (mic) {
+      for (const t of mic.stream.getTracks()) { try { t.stop(); } catch (e) { /* already off */ } }
+      try { mic.ctx.close().catch(() => {}); } catch (e) { /* already closed */ }
+      mic = null;
+    }
+    if (!was) return;
+    setSession("auto");
+    T.hist = []; T.wasIn = false;
+    setListenUI(false);
+    showIdle(note || "Tap Listen, then pluck a string.");
+    sayNow(note || "Stopped listening.");
+  }
+  function step(now) {
+    if (!mic) return;
+    T.raf = requestAnimationFrame(step);
+    if (now - T.lastStep < STEP_MS) return;
+    T.lastStep = now;
+    if (mic.ctx.state !== "running") {   // paused by the phone: try again, then give up kindly
+      if (!T.pausedSince) { T.pausedSince = now; mic.ctx.resume().catch(() => {}); }
+      else if (now - T.pausedSince > 3000) stopListening("The tuner stopped. Tap Listen to start again.");
+      return;
+    }
+    T.pausedSince = 0;
+    mic.analyser.getFloatTimeDomainData(mic.buf);
+    const hz = detectPitch(mic.buf, mic.ctx.sampleRate);
+    if (hz) {
+      const prev = T.hist[T.hist.length - 1];
+      if (prev && Math.abs(1200 * Math.log2(hz / prev)) > 40) { T.hist = []; T.wasIn = false; }   // a new note: start fresh
+      T.hist.push(hz);
+      if (T.hist.length > 5) T.hist.shift();
+      T.lastHeard = now;
+      showReading(matchString(median(T.hist), S.tuning, T.pick), now);
+    } else if (now - T.lastHeard > QUIET_STOP_MS) {
+      stopListening("Stopped listening after a quiet minute. Tap Listen to start again.");
+    } else if (now - T.lastHeard > HOLD_MS && T.hist.length) {
+      T.hist = []; T.wasIn = false;
+      showIdle("Listening… pluck a string.");
+    }
+  }
+  function playString(i) {
+    stopListening("Listening stopped, so you can hear the note clearly. Tap Listen to start again.");
+    const ctx = audio();
+    if (!ctx) { toast("This browser can't play sounds. You can still tune with the mic."); return; }
+    silence();
+    playNote(ctx, noteFreq(openNotes(S.tuning)[i]), ctx.currentTime + 0.03, TUNE_RING);
+  }
+  function applyTuning() {
+    $("lowG").checked = S.tuning === "lowG";
+    $("lowWord").textContent = S.tuning === "lowG" ? "Play low" : "Play";
+  }
+  function wireTuner() {
+    drawGauge();
+    showIdle("Tap Listen, then pluck a string.");
+    $("listenBtn").addEventListener("click", () => {
+      if (mic || T.starting) stopListening();
+      else startListening();
+    });
+    for (const r of document.querySelectorAll('input[name="tuneStr"]')) {
+      r.addEventListener("change", () => {
+        if (!r.checked) return;
+        T.pick = r.value === "auto" ? -1 : Number(r.value);
+        T.hist = []; T.wasIn = false;
+      });
+    }
+    for (const b of document.querySelectorAll(".strbtn")) b.addEventListener("click", () => playString(Number(b.dataset.str)));
+    $("lowG").addEventListener("change", () => {
+      S.tuning = $("lowG").checked ? "lowG" : "standard";
+      applyTuning();
+      T.hist = []; T.wasIn = false;
+      if (!saveSettings()) toast("Low G changed. This device couldn't save it for next time.");
+    });
+    window.addEventListener("pagehide", () => stopListening());
+    applyTuning();
   }
 
   // ---- start ----
@@ -793,6 +1135,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     wireInstall();
     wireChords();
     wireSound();
+    wireTuner();
     renderAbout();
     showView("tune");
   } catch (err) {
