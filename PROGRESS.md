@@ -70,6 +70,7 @@ What it saves, under `uke-coach-v1`:
 ## Where things stand
 
 - Repo made and plan saved. No app code yet. Pages isn't turned on yet (end of stage 1).
+- The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
 ## Next up: stage 1, the shell
 
