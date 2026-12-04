@@ -2,6 +2,10 @@
 
 What changed in each version, newest first, and how it was tested.
 
+## 1.0.1 (Dec 3, 2026)
+- **Ticks for future lessons are kept.** If a later version adds lessons and you tick them off, an older copy of Uke Coach still open somewhere (offline, say) now keeps those ticks when it saves, instead of dropping them. Nothing changes on screen.
+- Tested: the self-test passed at 3 sizes (phone in light, small phone in dark, desktop), 614 checks each. Its saved-settings checks now tick a lesson on settings from a newer version and check the newer lesson's tick is kept (and that numbers, markup and repeats in the list aren't), and check that an unknown lesson's tick survives a save from older settings. 3 of 3 bugs planted in the new code were caught (the ticks dropped again, kept with no checks, and a known lesson kept twice), and the earlier planted bug of saving dropping a newer version's settings is still caught. The release check passed every line, with the accessibility checker clean on the app, the self-test page and the 5 screens one tap away, at 4 sizes in light and dark (no screen changed). Security release check: the kept names are only short lesson-style words, once each, at most 100, and never shown; nothing personal or secret; the privacy lock fresh. Not yet: the owner's check on a real iPhone (the 1.0 and 0.4.0 Done when lines).
+
 ## 1.0.0 (Dec 3, 2026)
 - **The first full release.** About no longer says "early test version".
 - **The self-test** (About → Run the self-test): it taps through Uke Coach by itself in your browser and shows a report you can copy or email. It's silent: it checks every note without playing it, and Listen isn't read out loud. It checks all 13 chords against a chord chart and their notes against music theory, the beat's timing, every strum pattern, Step by step, the chord-change drill, all 8 lessons, Twinkle, Twinkle's play-along, the move code, settings saved by older versions, text size, the privacy lock and the offline copy. It runs on its own separate storage, so your real lessons and settings are never touched. The page reloads itself a few times while it runs.

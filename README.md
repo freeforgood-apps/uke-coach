@@ -4,7 +4,7 @@ A free ukulele coach: find chords, strum along and learn the basics, with moving
 
 **Open the app:** https://freeforgood-apps.github.io/uke-coach/
 
-**Version 1.0.0, the first full release.** Find chords, strum along with a beat, work through 8 lessons to your first song, bring your lessons to another device, and run a self-test right on your phone.
+**Version 1.0.1.** Find chords, strum along with a beat, work through 8 lessons to your first song, bring your lessons to another device, and run a self-test right on your phone.
 
 ## Who it's for
 
@@ -40,6 +40,7 @@ Results are tied to the version and date they were run. When the app changes, th
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.0.1 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: the self-test at phone (light), small phone (dark) and desktop sizes | ✓ Passed, 614 self-test checks each run, 3 of 3 planted bugs caught in the new saving code |
 | 1.0.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: the self-test at phone (light), small phone (dark) and desktop sizes, and again with Reduce Motion on and as a Home Screen app | ✓ Passed, 613 self-test checks each run, 20 of 20 planted bugs caught |
 | 0.4.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: phone, small phone with extra large text, iPad with large text and desktop sizes, in light and dark, with motion on and with Reduce Motion | ✓ Passed, 890 browser checks |
 | 0.3.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless, with a stand-in mic playing plucked strings: phone, small phone with extra large text, iPad with large text and desktop sizes, in light and dark | ✓ Passed, 554 browser checks and 8 tuner logic tests |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ru8WOfkXKzJMHheJ/iWqCFwcXl1mvVbQ0WdjFZmwwvM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8ryiNvWnO66liwISefErSvnST7uLgwZpUMkekpx94bo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="A free ukulele coach: find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
@@ -562,7 +562,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
 "use strict";
 (() => {
   // ---- settings ----
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "1.0.1";
   const KEY = "uke-coach-v1";   // the one name this app saves under, so it never touches another app's data
   const FEEDBACK_EMAIL = "freeforgood-apps+uke@proton.me";
   const TABS = ["chords", "strum", "learn"];
@@ -625,11 +625,18 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     if (!Array.isArray(list)) return [];
     return LESSONS.map((l) => l.id).filter((id) => list.includes(id));
   }
+  // Ticks for lessons this version doesn't know (from a newer version), kept as saved so a save here can't drop them.
+  // Only short lesson-style names, once each; they're never shown.
+  function otherDone() {
+    if (!Array.isArray(stored.done)) return [];
+    const known = LESSONS.map((l) => l.id);
+    return stored.done.filter((id, i) => typeof id === "string" && /^[a-z0-9-]{1,40}$/.test(id) && !known.includes(id) && stored.done.indexOf(id) === i).slice(0, 100);
+  }
   function saveSettings() {
     const keep = {};
     for (const k of Object.keys(stored)) if (k !== "__proto__" && k !== "constructor" && k !== "prototype") keep[k] = stored[k];
     const v = Number.isInteger(stored.v) && stored.v > 1 ? stored.v : 1;
-    const out = JSON.stringify(Object.assign(keep, S, { done: S.done.slice(), v }));
+    const out = JSON.stringify(Object.assign(keep, S, { done: S.done.concat(otherDone()), v }));
     try {
       localStorage.setItem(KEY, out);
       if (localStorage.getItem(KEY) !== out) return false;   // read it back to be sure

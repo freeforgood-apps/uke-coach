@@ -28,7 +28,7 @@
 - **SHA-1 repo:** SHA-256 is still a GitHub preview and may not work with Pages or Actions.
 - **About is a screen, not a tab.** An About button at the top opens it; Back or Esc closes it. It also holds text size, the Home Screen steps and the move code, since there's no settings tab. Tabs use `aria-current="page"` (not ARIA tabs), so no tab is marked while About shows.
 - **Text size is saved as 1, 2 or 3** (normal, large, extra large), not a scale number.
-- **Saving keeps fields it doesn't know,** so an older open copy can't wipe a newer version's settings. `__proto__`, `constructor` and `prototype` are never copied.
+- **Saving keeps fields it doesn't know,** so an older open copy can't wipe a newer version's settings. Since 1.0.1 that includes ticks for lessons it doesn't know: they're kept in `done` after its own (`otherDone()`), only as short lesson-style names, once each, at most 100, and never shown or counted. A move code still carries only the lessons this version knows. `__proto__`, `constructor` and `prototype` are never copied.
 - **Look:** koa brown and warm gold, so it's told apart from Till Payday's teal and Ownsight's terracotta. The icon is a dark brown ukulele on gold. Same built-in fonts as Till Payday and Ownsight.
 - **CodeQL's "Bad HTML filtering regexp" on `rebuild.py` is a false positive** (dismissed Dec 3, 2026, in this repo and Ownsight's). The `<script>` pattern only finds the app's own inline scripts to fingerprint them for the privacy lock; no outside HTML goes through it, and the toolkit's `lock.py` uses the same one. CodeQL opens a new alert when that line moves, so dismiss it the same way ("False positive", with that reason).
 - **`el()` came in with stage 2,** with `svgEl()`, its twin for drawings. The self-test link in About came with 1.0.0.
@@ -94,8 +94,8 @@ Each field is checked when read.
 
 ## Where things stand (Dec 3, 2026)
 
-- **1.0.0 is the first full release:** the self-test (About → Run the self-test) and no more "early test version". Everything from 0.4.0 is unchanged. Not shared yet.
-- **Tested** (CHANGELOG.md has the details): the self-test passed at 3 sizes, 613 checks each, and again with Reduce Motion on and as a Home Screen app. 20 of 20 planted bugs were caught. The accessibility checker found nothing on every screen, every lesson and the self-test page, and axe found nothing on the self-test's report and the playing, confirm and Reduce Motion states. The 0.4.0 checks that lived outside the repo are now in the self-test.
+- **1.0.1 is live:** saving keeps ticks for lessons this version doesn't know. 1.0.0 was the first full release: the self-test (About → Run the self-test) and no more "early test version". Not shared yet.
+- **Tested** (CHANGELOG.md has the details): in 1.0.1, the self-test passed at 3 sizes, 614 checks each, and caught 3 of 3 bugs planted in the new saving code. In 1.0.0, it passed with Reduce Motion on and as a Home Screen app too, and caught 20 of 20 planted bugs. The accessibility checker found nothing on every screen, every lesson and the self-test page, and axe found nothing on the self-test's report and the playing, confirm and Reduce Motion states. The 0.4.0 checks that lived outside the repo are now in the self-test.
 - **Checked on the owner's iPhone:** stage 1 (0.1.1) and stage 2 (0.2.0) passed on Dec 3, 2026. Stage 3's check was dropped with the tuner. 0.4.0's check was folded into 1.0.0's (owner's call, Dec 3, 2026), below.
 - **Not tested yet:** the self-test, VoiceOver and the Listen voice on a real iPhone, and the Android Install button (headless Chrome never offers one).
 - **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0`, `v0.4.0` and `v1.0.0` are on GitHub (added by the "Tag new versions" workflow; every run passed).
@@ -104,9 +104,9 @@ Each field is checked when read.
 
 ## Next up
 
-- **1.0.0's iPhone check** (on the live site, in the Home Screen app, with 0.4.0's lines folded in). Done when:
+- **The 1.0 iPhone check** (on the live site, in the Home Screen app, with 0.4.0's lines folded in; 1.0.1 is live now). Done when:
   1. In About, tap Run the self-test: it taps through Uke Coach by itself, silently, shows PASSED with a report you can copy or email, and your ticks and settings are still there after.
-  2. About says Version 1.0.0 with no "early test version", and it still opens offline from the Home Screen.
+  2. About says Version 1.0.1 with no "early test version", and it still opens offline from the Home Screen.
   3. The app opens on Chords with 3 tabs (Chords, Strum, Learn), and nothing about a tuner or the mic is left, About included.
   4. Tap a chord: the finger dots press on one at a time. Tap Strum it: the strings shake while it rings. With Reduce Motion on, it all stays still and still works.
   5. Pick a pattern and tap Play: the big arrow moves down and up with the beat and the chord strums along. Slide the tempo and it speeds up or slows down. Step by step lets you tap through it with no timing.
@@ -114,4 +114,3 @@ Each field is checked when read.
   7. Open a lesson: its moving picture plays, Pause stops it, Listen reads it out loud, and "I've done this lesson" is still ticked after reopening.
   8. Copy the move code in Safari, paste it into the Home Screen app, and your lessons and settings come along.
 - Then record the iPhone results (and the self-test's report) in CHANGELOG.md, this file and README.md's **Tested on** table.
-- **Before adding a lesson in a later version:** saving keeps only the lesson names this version knows (`cleanDone()`), so an older copy still open somewhere (offline, say) would drop a newer lesson's tick when it saves. Keep unknown names in `done` first, and add a self-test check for it.

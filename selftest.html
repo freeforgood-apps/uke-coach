@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H1uSSv/S/qaZLvVHZwKHANvn6OXxxhcpEYRH2LCuuOk=' 'sha256-0LoVrvQBALk+JqTS7qJIs60LXFMtfayxVC8CGleiw/Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UkaH60goPxpYVlKB9LW9wyYje+pmrQrTjDp2Wrno1mI=' 'sha256-N7vPb+6x8j/Vn0fUrORPvQUBYuRV21Kha4Fw/XjImRs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="A free ukulele coach: find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
@@ -562,7 +562,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
 "use strict";
 (() => {
   // ---- settings ----
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "1.0.1";
   const KEY = "uke-coach-selftest-v1";   // the one name this app saves under, so it never touches another app's data
   const FEEDBACK_EMAIL = "freeforgood-apps+uke@proton.me";
   const TABS = ["chords", "strum", "learn"];
@@ -625,11 +625,18 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     if (!Array.isArray(list)) return [];
     return LESSONS.map((l) => l.id).filter((id) => list.includes(id));
   }
+  // Ticks for lessons this version doesn't know (from a newer version), kept as saved so a save here can't drop them.
+  // Only short lesson-style names, once each; they're never shown.
+  function otherDone() {
+    if (!Array.isArray(stored.done)) return [];
+    const known = LESSONS.map((l) => l.id);
+    return stored.done.filter((id, i) => typeof id === "string" && /^[a-z0-9-]{1,40}$/.test(id) && !known.includes(id) && stored.done.indexOf(id) === i).slice(0, 100);
+  }
   function saveSettings() {
     const keep = {};
     for (const k of Object.keys(stored)) if (k !== "__proto__" && k !== "constructor" && k !== "prototype") keep[k] = stored[k];
     const v = Number.isInteger(stored.v) && stored.v > 1 ? stored.v : 1;
-    const out = JSON.stringify(Object.assign(keep, S, { done: S.done.slice(), v }));
+    const out = JSON.stringify(Object.assign(keep, S, { done: S.done.concat(otherDone()), v }));
     try {
       localStorage.setItem(KEY, out);
       if (localStorage.getItem(KEY) !== out) return false;   // read it back to be sure
@@ -1745,7 +1752,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
   const TEST = "uke-coach-selftest-v1";   // this page's own storage (rebuild.py gives the app copy the same name)
   const REAL = "uke-coach-v1";            // the real app's storage: read once to make sure it's untouched, never changed
   const RUN = TEST + "-run";              // session storage: where a run is up to, across the reloads it needs
-  const VERSION = "1.0.0";
+  const VERSION = "1.0.1";
   const EMAIL = "freeforgood-apps+uke@proton.me";
   const $ = (id) => document.getElementById(id);
   const q = (sel) => document.querySelector(sel);
@@ -2045,10 +2052,13 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     { name: "Saved settings that aren't settings", raw: "[1,2,3]",
       want: { size: null, left: false, tempo: 80, done: [], card: true }, then: () => $("faster").click(), after: defaultsBut85, says: "clean settings" },
     { name: "Settings with a tempo off the scale and unknown lessons", raw: '{"v":1,"tempo":80.5,"done":["song","nope","meet","meet"]}',
-      want: { size: null, left: false, tempo: 80, done: ["meet", "song"], card: true } },
-    { name: "Settings saved by a newer version", raw: '{"v":2,"textSize":2,"hand":"left","tempo":100,"done":["hold"],"later":{"x":1}}',
+      want: { size: null, left: false, tempo: 80, done: ["meet", "song"], card: true },
+      says: "them, keeping the tick for a lesson it doesn't know", then: () => $("faster").click(), after: (s) => s.tempo === 85 && same(s.done, ["meet", "song", "nope"]) },
+    { name: "Settings saved by a newer version", raw: '{"v":2,"textSize":2,"hand":"left","tempo":100,"done":["hold","bonus-song",5,"<b>x</b>","bonus-song"],"later":{"x":1}}',
       want: { size: "lg", left: true, tempo: 100, done: ["hold"], card: true },
-      says: "them, keeping what the newer version added", then: () => $("slower").click(), after: (s) => s.v === 2 && same(s.later, { x: 1 }) && s.tempo === 95 },
+      says: "them, keeping what the newer version added (its new lesson's tick too)",
+      then: () => { $("tab-learn").click(); q('button[data-lesson="meet"]').click(); $("lessonDone").click(); $("lessonBack").click(); },
+      after: (s) => s.v === 2 && same(s.later, { x: 1 }) && s.tempo === 100 && same(s.done, ["meet", "hold", "bonus-song"]) },
     { name: "Booby-trapped saved settings", raw: '{"v":1,"textSize":2,"__proto__":{"polluted":true},"constructor":{"prototype":{"polluted":true}},"prototype":{"polluted":true}}',
       want: { size: "lg", left: false, tempo: 80, done: [], card: true },
       then: () => q('input[name="size"][value="1"]').click(),
