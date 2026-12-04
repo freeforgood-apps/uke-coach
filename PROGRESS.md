@@ -33,6 +33,7 @@
 - **Text size is saved as 1, 2 or 3** (normal, large, extra large), not a scale number.
 - **Saving keeps fields it doesn't know,** so an older open copy can't wipe a newer version's settings. `__proto__`, `constructor` and `prototype` are never copied.
 - **Look:** koa brown and warm gold, so it's told apart from Till Payday's teal and Ownsight's terracotta. The icon is a dark brown ukulele on gold. Same built-in fonts as Till Payday and Ownsight.
+- **CodeQL's "Bad HTML filtering regexp" on `rebuild.py` is a false positive** (dismissed Dec 3, 2026, in this repo and Ownsight's). The `<script>` pattern only finds the app's own inline scripts to fingerprint them for the privacy lock; no outside HTML goes through it, and the toolkit's `lock.py` uses the same one. CodeQL opens a new alert when that line moves, so dismiss it the same way ("False positive", with that reason).
 - **`el()` comes in with stage 2,** the first time data goes on screen. The self-test link in About comes with stage 6.
 
 ## The plan
@@ -81,7 +82,6 @@ So far (stage 1) only `textSize` and `installDone` are used. Each stage adds its
 - **Not tested yet:** a real iPhone (safe areas, Add to Home Screen, offline), and the Android Install button (headless Chrome never offers one).
 - **Tags:** `v0.1.0` and `v0.1.1` are on GitHub (added by the "Tag new versions" workflow; both runs passed).
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
-- **Open code scanning alert:** "Bad HTML filtering regexp" in `rebuild.py` (the `<script>` pattern). A false alarm: it only finds the app's own inline scripts to fingerprint them, the same pattern as the toolkit's `lock.py`, and Ownsight has the same open alert. Waiting on the owner's call.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
 ## Next up
