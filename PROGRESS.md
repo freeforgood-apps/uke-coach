@@ -16,7 +16,7 @@
 | Repo and web folder | `uke-coach` |
 | Storage key | `uke-coach-v1` |
 | Cache prefix | `uke-coach-` |
-| Backup code prefix | none (type 2, no backups) |
+| Move code prefix | `UKECOACH1:` (the move-to-another-device code, from stage 5; no backup system) |
 
 ## Decisions
 
@@ -34,7 +34,14 @@
 - **Saving keeps fields it doesn't know,** so an older open copy can't wipe a newer version's settings. `__proto__`, `constructor` and `prototype` are never copied.
 - **Look:** koa brown and warm gold, so it's told apart from Till Payday's teal and Ownsight's terracotta. The icon is a dark brown ukulele on gold. Same built-in fonts as Till Payday and Ownsight.
 - **CodeQL's "Bad HTML filtering regexp" on `rebuild.py` is a false positive** (dismissed Dec 3, 2026, in this repo and Ownsight's). The `<script>` pattern only finds the app's own inline scripts to fingerprint them for the privacy lock; no outside HTML goes through it, and the toolkit's `lock.py` uses the same one. CodeQL opens a new alert when that line moves, so dismiss it the same way ("False positive", with that reason).
-- **`el()` comes in with stage 2,** the first time data goes on screen. The self-test link in About comes with stage 6.
+- **`el()` came in with stage 2** (the chord buttons and steps), with `svgEl()`, its twin for the diagram drawing. The self-test link in About comes with stage 6.
+- **Chords in v1:** the 13 common ones (owner's pick, Dec 3, 2026): C, Am, F and G under "Start with these", then G7, C7, A7, D, Dm, Em, A, E7 and B♭. D7 is left out for now: charts show different shapes for it, most with a barre. Add it with lessons if a song needs it.
+- **Fingerings were checked** against a published chord chart (muted.io, Dec 2026). The tests also read each diagram back and check its four notes are exactly the chord's notes.
+- **Tapping a chord only shows it** (owner's pick): Strum and Pluck play it, so browsing in public stays quiet.
+- **Sound plays even in silent mode** (Claude's recommendation when the owner asked, Dec 3, 2026): before playing, the app sets `navigator.audioSession.type = "playback"` (iOS 17 and later). A tap always makes sound, like music apps; music in another app may pause. On older iPhones the switch still decides, and a hint under the buttons says so. One line to change if it's annoying.
+- **Notes are oscillators with a plucked-string tone,** not sound files or a Karplus-Strong buffer, so every note is exactly in tune. The tuner's play-a-note (stage 3) reuses `playNote()`.
+- **Left-handed mirrors the drawing only:** the A string goes on the left, but the steps still name G, C, E and A, and a strum still starts on the G string (it's still the top string in playing position).
+- **Moving between devices** (owner's idea, Dec 3, 2026): a "move to another device" code. Copy it on one device, paste it on the other (Safari to the Home Screen app too). Nothing is sent anywhere. No automatic sync: that would need accounts and a server, which breaks the promise. It comes with Lessons (stage 5), when there's progress to carry: checked with the toolkit's `parseBackup()`, with a two-tap confirm before it replaces anything. It's a small move code, not Part 6's backup system (no reminders or automatic copies).
 
 ## The plan
 
@@ -52,7 +59,7 @@ What it saves, under `uke-coach-v1`:
 { "v": 1, "hand": "right", "tuning": "standard", "tempo": 80, "textSize": 1, "installDone": false, "done": [] }
 ```
 
-So far (stage 1) only `textSize` and `installDone` are used. Each stage adds its own fields, each checked when read.
+So far (stage 2) `textSize`, `installDone` and `hand` are used. Each stage adds its own fields, each checked when read.
 
 ### Security plan review
 
@@ -63,7 +70,7 @@ So far (stage 1) only `textSize` and `installDone` are used. Each stage adds its
 ### Re-check while building (iPhone)
 
 - The mic inside a Home Screen app.
-- Silent mode muting Web Audio (look at `navigator.audioSession`).
+- Silent mode: Chords now sets `navigator.audioSession.type = "playback"`. Check that Strum plays with silent mode on.
 - Sound volume while the mic is on.
 
 ## Stages (one chat each)
@@ -72,19 +79,23 @@ So far (stage 1) only `textSize` and `installDone` are used. Each stage adds its
 2. **Chords,** with left-handed mode.
 3. **Tuner,** with low-G.
 4. **Strum,** with the metronome and the chord-change drill.
-5. **Lessons.**
+5. **Lessons,** plus the move-to-another-device code.
 6. **Self-test and first release** (app-test-release Part 9).
 
 ## Where things stand (Dec 3, 2026)
 
-- **0.1.1 (stage 1, the shell) is live** at https://freeforgood-apps.github.io/uke-coach/ (Pages on, from main, / (root); HTTPS enforced). Not shared yet. It installs, works offline, follows light and dark, keeps clear of the notch and Home bar (safe areas), shows its version on the About screen, and has the privacy lock on. Four bottom tabs say what's coming; About has text size, Home Screen steps and the About card.
-- **Tested** (CHANGELOG.md has the details): 194 headless Chrome checks passed (0.1.1), 4 of 4 planted bugs were caught, the accessibility checker was clean on all 4 tabs and About at 4 sizes in light and dark, and contrast was computed for 52 color pairs (all pass).
-- **Checked on the owner's iPhone** (Dec 3, 2026, live site, 0.1.1): added to the Home Screen, it opens full screen with its own icon, and it opens offline in light and dark mode. Stage 1's Done when lines passed and are retired (both need a real phone, so they don't become tests).
-- **Not tested yet:** VoiceOver on a real iPhone, and the Android Install button (headless Chrome never offers one).
+- **0.2.0 (stage 2, Chords)** is on GitHub; the live site updates within a minute or two. 13 chords with finger diagrams, plain-words steps, Strum and Pluck, a Left-handed switch saved as `hand`, and "How to read a chord diagram". Not shared yet.
+- **Tested** (CHANGELOG.md has the details): 761 headless Chrome checks passed, 6 of 6 planted bugs were caught, the accessibility checker was clean on all 4 tabs, About, Chords with the help open and Chords left-handed, at 4 sizes in light and dark, and contrast was computed for 40 new color pairs (all 5.1:1 or more). The stage 2 checks live outside the repo for now; the chord checks (notes, fingers against the chart, pitch) go into the self-test at stage 6.
+- **0.1.1 (stage 1)** passed the owner's iPhone check (Dec 3, 2026): Home Screen, full screen, own icon, offline in light and dark.
+- **Not tested yet:** 0.2.0 on a real iPhone (sound, silent mode, the Done when lines below), VoiceOver on a real iPhone, and the Android Install button (headless Chrome never offers one).
 - **Tags:** `v0.1.0` and `v0.1.1` are on GitHub (added by the "Tag new versions" workflow; both runs passed).
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
 ## Next up
 
-- **Stage 2: Chords,** with left-handed mode. Draft its Done when lines first. Bring in the toolkit's `el()` for anything built from data, and add `hand` to the saved settings.
+- **The owner's iPhone check of stage 2** on the live site. Done when:
+  1. On the Chords tab I can tap any chord, see a clear finger diagram with finger numbers, and hear it strummed or plucked.
+  2. Turning on Left-handed flips every diagram, and it stays flipped after I close and reopen the app.
+  Also try Strum with silent mode on.
+- **Stage 3: Tuner,** with low-G. Draft its Done when lines first. Reuse `playNote()` for each string's note, and add `tuning` to the saved settings.

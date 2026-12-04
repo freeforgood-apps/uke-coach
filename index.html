@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9McPh/CmA0XeKGdaRN02NgtDO3vznsuUNGXLjIrYU28='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zncSXenmQA3RfFzHA8ZBJb/gIvxR0O2MXFVcHuZkQmU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="A free ukulele coach: tune up, find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
@@ -170,6 +170,39 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .toast:empty { display: none; }
 
+/* Words only screen readers hear */
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Chords: the picker, the finger diagram, the left-handed switch and the help */
+.subhead { font: 700 0.9375rem/1.3 var(--f-body); color: var(--muted); margin: 0; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr)); gap: 6px; }
+.chip {
+  appearance: none; position: relative; min-width: 0; min-height: 44px; padding: 6px 4px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--ink);
+  font: 800 1.125rem/1.1 var(--f-display); cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chordbody { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; }
+.diagram { flex: none; width: 9.5rem; height: auto; }
+.diagram .fret { stroke: var(--muted); stroke-width: 1.5; }
+.diagram .str { stroke: var(--ink); stroke-width: 2; }
+.diagram .nut { fill: var(--ink); }
+.diagram .dot { fill: var(--accent); }
+.diagram .num { fill: var(--on-accent); font-family: var(--f-body); font-weight: 700; }
+.diagram .open { fill: none; stroke: var(--ink); stroke-width: 2; }
+.diagram .lab { fill: var(--muted); font-family: var(--f-body); font-weight: 700; }
+.howto { flex: 1 1 8.5rem; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.howto ul, .help ul { margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 6px; }
+.toggle { display: flex; align-items: flex-start; gap: 12px; padding: 4px 0; cursor: pointer; }
+.toggle input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.toggle small { display: block; color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
+input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.help summary { list-style: none; display: flex; align-items: center; min-height: 44px; margin: -8px 0; color: var(--accent); font-weight: 700; cursor: pointer; border-radius: 8px; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::after { content: " ›"; white-space: pre; }
+.help[open] summary::after { content: " ⌄"; }
+
 /* Small phones with bigger text: the name a touch smaller so it stays on one line next to About */
 @media (max-width: 380px) {
   html[data-size] .brand { font-size: 1.1875rem; gap: 8px; }
@@ -223,11 +256,41 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   <section class="panel" id="view-chords" aria-labelledby="head-chords" hidden>
     <h2 id="head-chords">Chords</h2>
     <div class="card">
-      <p class="kicker">Coming in the next update</p>
-      <h3 class="headline">Find any chord</h3>
-      <p>Finger diagrams for the common chords, with finger numbers and a text version for screen readers. Tap a chord to hear it strummed or plucked.</p>
-      <p class="foot">Left-handed? One switch flips every diagram.</p>
+      <h3 class="subhead" id="firstHead">Start with these</h3>
+      <div class="chips" id="chipsFirst" role="group" aria-labelledby="firstHead"></div>
+      <h3 class="subhead" id="moreHead">Then try these</h3>
+      <div class="chips" id="chipsMore" role="group" aria-labelledby="moreHead"></div>
     </div>
+    <div class="card" id="chordCard">
+      <h3 class="headline" id="chordName">C major</h3>
+      <p class="foot" id="chordSym"></p>
+      <div class="chordbody">
+        <svg class="diagram" id="diagram" viewBox="0 0 156 240" aria-hidden="true" focusable="false"></svg>
+        <div class="howto">
+          <h4 class="subhead">How to play it</h4>
+          <ul id="chordSteps"></ul>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" id="strumBtn">Strum it</button>
+        <button class="ghost" type="button" id="pluckBtn">Pluck each string</button>
+      </div>
+      <p class="foot">No sound? Turn your volume up. On an older iPhone, also turn silent mode off.</p>
+    </div>
+    <div class="card">
+      <label class="toggle"><input type="checkbox" id="leftHand"><span><b>Left-handed</b><small>Flips every diagram, for a uke held the other way.</small></span></label>
+    </div>
+    <details class="card help">
+      <summary>How to read a chord diagram</summary>
+      <ul>
+        <li>The picture is your uke's neck, standing up and facing you.</li>
+        <li>The four lines going down are the strings: <span id="helpOrder">G, C, E and A</span>, from left to right.</li>
+        <li>The thick line at the top is the nut. The lines across are the frets, numbered down the left side.</li>
+        <li>A dot shows where to press, just behind the fret. The number in it is the finger: 1 index, 2 middle, 3 ring, 4 little.</li>
+        <li>O above a string means play it open, with no finger on it.</li>
+        <li>A long bar means one finger lies flat across more than one string.</li>
+      </ul>
+    </details>
   </section>
 
   <section class="panel" id="view-strum" aria-labelledby="head-strum" hidden>
@@ -314,7 +377,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 "use strict";
 (() => {
   // ---- settings ----
-  const APP_VERSION = "0.1.1";
+  const APP_VERSION = "0.2.0";
   const KEY = "uke-coach-v1";   // the one name this app saves under, so it never touches another app's data
   const FEEDBACK_EMAIL = "freeforgood-apps+uke@proton.me";
   const TABS = ["tune", "chords", "strum", "learn"];
@@ -322,8 +385,40 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 
   const $ = (id) => document.getElementById(id);
 
+  // ---- safe elements from data (the toolkit's templates/el.js): text only, no event handlers, no javascript: links ----
+  const URL_ATTRS = ['href', 'src', 'action', 'formaction', 'xlink:href'];
+  function safeUrl(value) {
+    try {
+      return ['http:', 'https:', 'mailto:'].includes(new URL(String(value), location.href).protocol);
+    } catch {
+      return false;
+    }
+  }
+  function el(tag, text, attrs = {}) {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = String(text);
+    for (const [name, value] of Object.entries(attrs)) {
+      const n = name.toLowerCase();
+      if (n.startsWith('on') || n === 'srcdoc') continue;
+      if (URL_ATTRS.includes(n) && !safeUrl(value)) continue;
+      node.setAttribute(name, String(value));
+    }
+    return node;
+  }
+  // The same idea for the chord diagrams' drawing parts (SVG): text only, no event handlers, no links
+  function svgEl(tag, attrs = {}, text = null) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [name, value] of Object.entries(attrs)) {
+      const n = name.toLowerCase();
+      if (n.startsWith("on") || n.endsWith("href")) continue;
+      node.setAttribute(name, String(value));
+    }
+    if (text != null) node.textContent = String(text);
+    return node;
+  }
+
   // ---- saved settings: one small JSON object under KEY ----
-  const S = { textSize: 1, installDone: false };
+  const S = { textSize: 1, installDone: false, hand: "right" };
   let stored = {};   // the whole saved object, kept so fields this version doesn't know (from a newer one) survive a save
 
   function loadSettings() {
@@ -336,6 +431,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
     stored = obj;
     if (Object.prototype.hasOwnProperty.call(SIZES, obj.textSize) && Number.isInteger(obj.textSize)) S.textSize = obj.textSize;
     if (obj.installDone === true) S.installDone = true;
+    if (obj.hand === "left" || obj.hand === "right") S.hand = obj.hand;
   }
   function saveSettings() {
     const keep = {};
@@ -373,6 +469,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
     $("view-about").hidden = !about;
     if (about) $("aboutBtn").setAttribute("aria-current", "page");
     else { $("aboutBtn").removeAttribute("aria-current"); lastTab = id; }
+    if (id !== "chords") silence();   // a chord stops ringing when you leave its screen
     view = id;
     window.scrollTo(0, 0);
   }
@@ -478,12 +575,224 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
     $("aboutMail").href = "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent("Uke Coach feedback (v" + APP_VERSION + ")");
   }
 
+  // ---- chords ----
+  // Frets and fingers go top string to bottom string: G, C, E, A (0 = open, no finger).
+  // Fingers: 1 index, 2 middle, 3 ring, 4 little. A barre is one finger lying flat across strings from..to.
+  // Checked against a published chord chart, and each chord's notes are checked in the tests.
+  const STRINGS = ["G", "C", "E", "A"];
+  const FINGER_NAMES = ["", "index", "middle", "ring", "little"];
+  const CHORDS = [
+    { id: "C",  sym: "C",  name: "C major",      frets: [0, 0, 0, 3], fingers: [0, 0, 0, 3] },
+    { id: "Am", sym: "Am", name: "A minor",      frets: [2, 0, 0, 0], fingers: [2, 0, 0, 0] },
+    { id: "F",  sym: "F",  name: "F major",      frets: [2, 0, 1, 0], fingers: [2, 0, 1, 0] },
+    { id: "G",  sym: "G",  name: "G major",      frets: [0, 2, 3, 2], fingers: [0, 1, 3, 2] },
+    { id: "G7", sym: "G7", name: "G seven",      frets: [0, 2, 1, 2], fingers: [0, 2, 1, 3] },
+    { id: "C7", sym: "C7", name: "C seven",      frets: [0, 0, 0, 1], fingers: [0, 0, 0, 1] },
+    { id: "A7", sym: "A7", name: "A seven",      frets: [0, 1, 0, 0], fingers: [0, 1, 0, 0] },
+    { id: "D",  sym: "D",  name: "D major",      frets: [2, 2, 2, 0], fingers: [1, 2, 3, 0] },
+    { id: "Dm", sym: "Dm", name: "D minor",      frets: [2, 2, 1, 0], fingers: [2, 3, 1, 0] },
+    { id: "Em", sym: "Em", name: "E minor",      frets: [0, 4, 3, 2], fingers: [0, 3, 2, 1] },
+    { id: "A",  sym: "A",  name: "A major",      frets: [2, 1, 0, 0], fingers: [2, 1, 0, 0] },
+    { id: "E7", sym: "E7", name: "E seven",      frets: [1, 2, 0, 2], fingers: [1, 2, 0, 3] },
+    { id: "Bb", sym: "B♭", name: "B flat major", frets: [3, 2, 1, 1], fingers: [3, 2, 1, 1], barre: { fret: 1, from: 2, to: 3, finger: 1 } },
+  ];
+  const FIRST_FOUR = 4;   // C, Am, F and G go under "Start with these"
+  let chordId = "C";
+
+  function chordById(id) { return CHORDS.find((c) => c.id === id) || CHORDS[0]; }
+  function joinNames(names) {   // ["G", "C", "E"] → "G, C and E"
+    return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+  // The text version of a diagram, in plain words (also what screen readers read)
+  function chordSteps(ch) {
+    const steps = [];
+    const b = ch.barre;
+    if (b) {
+      steps.push(joinNames(STRINGS.slice(b.from, b.to + 1)) + " strings: fret " + b.fret + ", " + FINGER_NAMES[b.finger] +
+        " finger (" + b.finger + ") lying flat across " + (b.to - b.from === 1 ? "both" : "them"));
+    }
+    ch.frets.forEach((f, i) => {
+      if (f === 0 || (b && i >= b.from && i <= b.to && f === b.fret)) return;
+      steps.push(STRINGS[i] + " string: fret " + f + ", " + FINGER_NAMES[ch.fingers[i]] + " finger (" + ch.fingers[i] + ")");
+    });
+    const open = STRINGS.filter((s, i) => ch.frets[i] === 0);
+    if (open.length) steps.push(joinNames(open) + (open.length > 1 ? " strings" : " string") + ": open, no finger");
+    return steps;
+  }
+  // The finger diagram. Left-handed mode mirrors it, so the A string is on the left.
+  const DX = [36, 68, 100, 132];   // where each string's line goes, left to right
+  const NUT_Y = 33, FRET_GAP = 46, FRETS_SHOWN = 4;
+  function stringX(i, hand) { return DX[hand === "left" ? 3 - i : i]; }
+  function fretY(f) { return NUT_Y + FRET_GAP * (f - 0.5); }   // the middle of a fret space, where the finger goes
+  function drawDiagram(svg, ch, hand) {
+    const parts = [];
+    for (let k = 1; k <= FRETS_SHOWN; k++) {
+      const y = NUT_Y + FRET_GAP * k;
+      parts.push(svgEl("line", { class: "fret", x1: DX[0], x2: DX[3], y1: y, y2: y }));
+      parts.push(svgEl("text", { class: "lab", x: 12, y: fretY(k) + 5, "font-size": 14, "text-anchor": "middle" }, k));
+    }
+    for (let i = 0; i < 4; i++) {
+      const x = stringX(i, hand);
+      parts.push(svgEl("line", { class: "str", x1: x, x2: x, y1: NUT_Y, y2: NUT_Y + FRET_GAP * FRETS_SHOWN }));
+      parts.push(svgEl("text", { class: "lab", x, y: 236, "font-size": 15, "text-anchor": "middle", "data-string": STRINGS[i] }, STRINGS[i]));
+      if (ch.frets[i] === 0) parts.push(svgEl("circle", { class: "open", cx: x, cy: 14, r: 7, "data-string": STRINGS[i] }));
+    }
+    parts.push(svgEl("rect", { class: "nut", x: DX[0] - 2, y: NUT_Y - 7, width: DX[3] - DX[0] + 4, height: 7 }));
+    const b = ch.barre;
+    if (b) {
+      const xa = stringX(b.from, hand), xb = stringX(b.to, hand);
+      const y = fretY(b.fret);
+      parts.push(svgEl("rect", { class: "dot", x: Math.min(xa, xb) - 15, y: y - 15, width: Math.abs(xb - xa) + 30, height: 30, rx: 15, "data-barre": b.from + "-" + b.to }));
+      parts.push(svgEl("text", { class: "num", x: (xa + xb) / 2, y: y + 6, "font-size": 17, "text-anchor": "middle" }, b.finger));
+    }
+    ch.frets.forEach((f, i) => {
+      if (f === 0 || (b && i >= b.from && i <= b.to && f === b.fret)) return;
+      const x = stringX(i, hand), y = fretY(f);
+      parts.push(svgEl("circle", { class: "dot", cx: x, cy: y, r: 15, "data-string": STRINGS[i], "data-fret": f }));
+      parts.push(svgEl("text", { class: "num", x, y: y + 6, "font-size": 17, "text-anchor": "middle" }, ch.fingers[i]));
+    });
+    svg.replaceChildren(...parts);
+  }
+  function renderChord() {
+    const ch = chordById(chordId);
+    $("chordName").textContent = ch.name;
+    $("chordSym").textContent = "Written as " + ch.sym + " in song sheets.";
+    drawDiagram($("diagram"), ch, S.hand);
+    $("chordSteps").replaceChildren(...chordSteps(ch).map((s) => el("li", s)));
+    for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", String(b.dataset.chord === ch.id));
+  }
+  function applyHand() {
+    $("leftHand").checked = S.hand === "left";
+    $("helpOrder").textContent = joinNames(S.hand === "left" ? STRINGS.slice().reverse() : STRINGS);
+    renderChord();
+  }
+  function wireChords() {
+    CHORDS.forEach((ch, n) => {
+      const chip = el("button", null, { type: "button", class: "chip", "aria-pressed": "false", "data-chord": ch.id });
+      chip.append(el("span", ch.sym), el("span", " (" + ch.name + ")", { class: "sr" }));
+      chip.addEventListener("click", () => {
+        if (chordId !== ch.id) silence();
+        chordId = ch.id;
+        renderChord();
+        // On a short screen, bring the diagram into view so the change is seen
+        const bar = document.querySelector(".tabbar").getBoundingClientRect().top;
+        const d = $("diagram").getBoundingClientRect();
+        if (d.top < 0 || d.bottom > bar) {
+          const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          $("chordCard").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+        }
+      });
+      $(n < FIRST_FOUR ? "chipsFirst" : "chipsMore").append(chip);
+    });
+    $("strumBtn").addEventListener("click", () => playChord(chordById(chordId), STRUM_GAP));
+    $("pluckBtn").addEventListener("click", () => playChord(chordById(chordId), PLUCK_GAP));
+    $("leftHand").addEventListener("change", () => {
+      S.hand = $("leftHand").checked ? "left" : "right";
+      applyHand();
+      if (!saveSettings()) toast("Diagrams flipped. This device couldn't save that for next time.");
+    });
+    applyHand();
+  }
+
+  // ---- sound: made in code (Web Audio), so there are no sound files and nothing is downloaded ----
+  const OPEN_NOTES = [67, 60, 64, 69];   // standard tuning as MIDI note numbers: G4 C4 E4 A4 (the G string is the high one)
+  const STRUM_GAP = 0.035;   // seconds between strings in a down strum (G string first)
+  const PLUCK_GAP = 0.45;    // seconds between strings when plucking them one at a time
+  const RING = 1.8;          // seconds each note rings
+  let actx = null, out = null, wave = null;
+  let voices = [];           // notes still ringing, so a new tap or leaving the screen can stop them
+
+  function noteFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+  function chordFreqs(ch) { return ch.frets.map((f, i) => noteFreq(OPEN_NOTES[i] + f)); }
+  function audio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    // iPhone (iOS 17 and later): "playback" lets a tap make sound even with the silent switch on
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* older: the switch decides */ }
+    if (!actx) {
+      try { actx = new AC(); } catch (e) { return null; }
+      const comp = actx.createDynamicsCompressor();   // keeps quick repeated taps from distorting
+      out = actx.createGain();
+      out.gain.value = 0.9;
+      out.connect(comp);
+      comp.connect(actx.destination);
+      // A plucked nylon string: strong low harmonics that fall away fast (plucked a little under a fifth of the way along)
+      const n = 12, real = new Float32Array(n), imag = new Float32Array(n);
+      for (let k = 1; k < n; k++) imag[k] = Math.sin(k * Math.PI * 0.18) / (k * k);
+      wave = actx.createPeriodicWave(real, imag);
+    }
+    if (actx.state !== "running" && actx.state !== "closed") {
+      try { actx.resume().catch(() => {}); } catch (e) { /* it tries again on the next tap */ }
+    }
+    return actx;
+  }
+  function playNote(ctx, freq, when) {
+    const osc = ctx.createOscillator();
+    osc.setPeriodicWave(wave);
+    osc.frequency.value = freq;
+    const tone = ctx.createBiquadFilter();   // the bright pluck mellows as it rings
+    tone.type = "lowpass";
+    tone.frequency.setValueAtTime(Math.min(freq * 8, 12000), when);
+    tone.frequency.exponentialRampToValueAtTime(freq * 2, when + 0.8);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(0.32, when + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0008, when + RING);
+    osc.connect(tone);
+    tone.connect(g);
+    g.connect(out);
+    osc.start(when);
+    osc.stop(when + RING + 0.05);
+    const v = { osc, g, when };
+    voices.push(v);
+    osc.onended = () => {
+      voices = voices.filter((x) => x !== v);
+      try { g.disconnect(); } catch (e) { /* already gone */ }
+    };
+  }
+  function silence() {   // a quick fade, not a click
+    if (!actx || !voices.length) return;
+    const now = actx.currentTime;
+    for (const { osc, g, when } of voices) {
+      try {
+        if (when > now) {   // a plucked string that hasn't started yet: it never will
+          g.gain.cancelScheduledValues(now);
+          g.gain.setValueAtTime(0, now);
+          osc.stop(now);
+          continue;
+        }
+        if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(now);
+        else { g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now); }
+        g.gain.linearRampToValueAtTime(0, now + 0.04);
+        osc.stop(now + 0.05);
+      } catch (e) { /* this note had already ended */ }
+    }
+    voices = [];
+  }
+  function playChord(ch, gap) {
+    const ctx = audio();
+    if (!ctx) { toast("This browser can't play sounds. The diagram still shows how to play it."); return; }
+    silence();
+    const t0 = ctx.currentTime + 0.03;
+    chordFreqs(ch).forEach((f, i) => playNote(ctx, f, t0 + i * gap));
+  }
+  function wireSound() {
+    // Stop and rest the sound when the app is hidden (another app, or the phone locked)
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden || !actx) return;
+      silence();
+      try { if (actx.state === "running") actx.suspend().catch(() => {}); } catch (e) { /* fine */ }
+    });
+  }
+
   // ---- start ----
   try {
     loadSettings();
     wireViews();
     wireSize();
     wireInstall();
+    wireChords();
+    wireSound();
     renderAbout();
     showView("tune");
   } catch (err) {
