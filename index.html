@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lL0q7SdwQASy1mHKbogP7ra5MkJrZznYSbP1s6U38tc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tj+zUk0kQ3JQGhEhYqxE6V/RYMJ2aZ6JQxftyt+nMNI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="A free ukulele coach: tune up, find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
+<meta name="description" content="A free ukulele coach: find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17120B" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Uke Coach">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="Uke Coach">
-<meta property="og:description" content="A free ukulele coach: tune up, find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
+<meta property="og:description" content="A free ukulele coach: find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://freeforgood-apps.github.io/uke-coach/">
 <meta property="og:image" content="https://freeforgood-apps.github.io/uke-coach/icon-512.png">
@@ -32,7 +32,7 @@
 @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(data:font/woff;base64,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) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
 <style>
-/* Layout: one phone-width column under the name, and a bar of 4 tabs fixed at the bottom, in thumb reach.
+/* Layout: one phone-width column under the name, and a bar of 3 tabs fixed at the bottom, in thumb reach.
    Colors are variables with light and dark values; contrast was computed in code (text 4.5:1 or more). */
 :root {
   --bg: #F8F4EC;
@@ -114,35 +114,6 @@ h2:focus, h3:focus { outline: none; }
 .foot { font-size: 0.875rem; color: var(--muted); }
 .alert { padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); }
 
-/* Tune: the needle, the reading in words, Listen, the string picker and the notes to tune by ear */
-.readout { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
-.gauge { width: 100%; max-width: 17rem; height: auto; }
-.gauge .tick { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
-.gauge .zone { fill: none; stroke: var(--accent); stroke-width: 9; }
-.gauge .lab { fill: var(--muted); font-family: var(--f-body); font-weight: 700; }
-.gauge .needle { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; transform-box: view-box; transform-origin: 120px 122px; transition: transform 0.12s ease-out; }
-.gauge .hub { fill: var(--ink); stroke: none; }
-.readout.idle .needle { stroke: var(--muted); }
-.readout.idle .hub { fill: var(--muted); }
-.readout.intune .needle { stroke: var(--accent); }
-.readout.intune .hub { fill: var(--accent); }
-.tnote { font: 800 2.75rem/1 var(--f-display); margin-top: -6px; }
-.readout.idle .tnote { color: var(--muted); }
-.readout.intune .tnote { color: var(--accent); }
-.tword { font-weight: 700; font-size: 1.0625rem; min-height: 2.9em; text-wrap: balance; }
-.listen { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.listen svg { width: 22px; height: 22px; flex: none; }
-.segs.segs5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.strbtns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.strbtn {
-  appearance: none; min-width: 0; min-height: 56px; padding: 6px 4px; cursor: pointer;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--ink);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-}
-.strbtn:hover { border-color: var(--accent); }
-.strsm { font: 700 0.8125rem/1.2 var(--f-body); color: var(--muted); }
-.strbig { font: 800 1.375rem/1.1 var(--f-display); }
-
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .primary, .ghost {
   appearance: none; font: 700 1rem/1.2 var(--f-body); border-radius: 10px; min-height: 44px; cursor: pointer;
@@ -168,7 +139,7 @@ h2:focus, h3:focus { outline: none; }
   background: var(--surface); border-top: 1px solid var(--line);
   padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
-.tabs { max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs { max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tab {
   appearance: none; border: 0; background: transparent; color: var(--muted); cursor: pointer;
   font: 700 0.75rem/1.2 var(--f-body); min-height: 56px; padding: 6px 2px 8px; min-width: 0;
@@ -228,14 +199,149 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
 .help summary::after { content: " ›"; white-space: pre; }
 .help[open] summary::after { content: " ⌄"; }
 
+/* Motion: gentle and never flashing. Buttons press in a little; finger dots and strings move from code. */
+.diagram .dot, .diagram .num { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .primary, .ghost, .chip, .pill, .lessonbtn { transition: transform 0.08s ease-out, background-color 0.15s ease; }
+  .primary:active, .ghost:active, .chip:active, .pill:active, .lessonbtn:active { transform: scale(0.97); }
+}
+
+/* Moving pictures (loops): drawn in code, with Pause */
+.loop { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.loop > svg { width: 100%; max-width: 18rem; height: auto; }
+.loop > svg.diagram { max-width: 8rem; }
+.loop.paused * { animation-play-state: paused !important; }
+.loopbtn { display: inline-flex; align-items: center; gap: 6px; }
+.loopbtn svg { width: 18px; height: 18px; }
+.loopcap { font-weight: 700; text-align: center; min-height: 1.45em; }
+.scene .wood { fill: var(--field); stroke: var(--muted); stroke-width: 1.5; }
+.scene .hole { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.scene .str { stroke: var(--ink); stroke-width: 2; }
+.scene .str.thin { stroke-width: 1.2; }
+.scene .fret { stroke: var(--muted); stroke-width: 2; }
+.scene .ink { fill: var(--ink); }
+.scene .acc { fill: var(--accent); }
+.scene .ring { fill: none; stroke: var(--accent); stroke-width: 3; }
+.scene .soft { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.scene .lab { fill: var(--ink); font-family: var(--f-body); font-weight: 700; }
+.scene .lab.mut { fill: var(--muted); }
+.scene .hand { animation: strumHand 2.4s ease-in-out infinite; }
+.scene .str.sh { animation: strShake 2.4s linear infinite; }
+.scene .say-down { animation: sayDown 2.4s step-end infinite; }
+.scene .say-up { opacity: 0; animation: sayUp 2.4s step-end infinite; }
+.scene .part { animation: partOn 10s linear infinite; animation-delay: calc(var(--i) * 2s - 10s); }
+.scene .hold { animation: holdOn 9s linear infinite; animation-delay: calc(var(--i) * 3s - 9s); }
+.scene .arm { animation: armIn 9s ease-out infinite; }
+.scene .tip { animation: tipPress 3s ease-in-out infinite; }
+.scene .str.pressed { animation: strPress 3s linear infinite; }
+@keyframes strumHand {
+  0%, 4% { transform: translate(140px, 14px); }
+  40%, 52% { transform: translate(140px, 136px); }
+  88%, 100% { transform: translate(140px, 14px); }
+}
+@keyframes strShake {
+  0%, 10%, 38%, 56%, 86%, 100% { transform: translateY(0); }
+  14%, 22%, 30%, 60%, 68%, 76% { transform: translateY(1.2px); }
+  18%, 26%, 34%, 64%, 72%, 80% { transform: translateY(-1.2px); }
+}
+@keyframes sayDown { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes sayUp { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes partOn { 0% { opacity: 0; } 2%, 18% { opacity: 1; } 20%, 100% { opacity: 0; } }
+@keyframes holdOn { 0% { opacity: 0; } 3%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes armIn { 0% { transform: translate(40px, -40px); opacity: 0; } 12%, 92% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes tipPress {
+  0%, 8% { transform: translate(138px, 10px); }
+  30% { transform: translate(138px, 60px) scale(1); }
+  40%, 70% { transform: translate(138px, 60px) scale(0.92, 0.86); }
+  80% { transform: translate(138px, 60px) scale(1); }
+  100% { transform: translate(138px, 10px); }
+}
+@keyframes strPress {
+  0%, 38%, 72%, 100% { transform: translateY(0); }
+  44%, 52%, 60% { transform: translateY(1px); }
+  48%, 56%, 64% { transform: translateY(-1px); }
+}
+
+/* Strum: the patterns, the beat row, the big arrow, speed and the chord-change drill */
+.tips { margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 6px; }
+.pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.pill {
+  appearance: none; min-width: 0; min-height: 44px; padding: 8px 10px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--ink);
+  font: 700 0.9375rem/1.2 var(--f-body);
+}
+.pill:hover { border-color: var(--accent); }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.patwords { font-weight: 700; }
+.beats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.beats li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; border-radius: 8px; background: var(--field); }
+.beats .cnt { font: 700 0.8125rem/1 var(--f-num); color: var(--muted); }
+.beats .arr { font: 800 1.25rem/1 var(--f-display); color: var(--ink); }
+.beats li.miss .arr { color: var(--muted); }
+.beats li.now { background: var(--accent); }
+.beats li.now .cnt, .beats li.now .arr { color: var(--on-accent); }
+.stage { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.bigarrow { width: 4.5rem; height: auto; flex: none; }
+.bigarrow .track { fill: var(--field); }
+.bigarrow .arrow { fill: var(--accent); }
+.bigarrow.miss .arrow { fill: var(--muted); }
+.nowchord { min-width: 7.5rem; }
+.nowname { font: 800 2.75rem/1.05 var(--f-display); }
+.nextline { color: var(--muted); font-weight: 700; min-height: 1.45em; }
+.nextline.soon { color: var(--accent); }
+.stateline { font-weight: 700; text-align: center; min-height: 1.45em; }
+.tempo { display: flex; flex-direction: column; gap: 4px; }
+.tempolab { font-weight: 700; }
+.tempoctl { display: flex; align-items: center; gap: 8px; }
+.tempoctl input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.stepbtn { min-width: 44px; padding: 4px 12px; font-size: 1.375rem; line-height: 1; }
+.pickrow { display: flex; flex-wrap: wrap; gap: 12px; }
+.pick { display: flex; flex-direction: column; gap: 4px; flex: 1 1 8rem; font-weight: 700; }
+select, textarea {
+  font: 1rem/1.3 var(--f-body); color: var(--ink); background: var(--field);
+  border: 1px solid var(--muted); border-radius: 10px;
+}
+select { min-height: 44px; padding: 8px 10px; font-weight: 700; }
+textarea { width: 100%; min-height: 5rem; padding: 10px; font-family: var(--f-num); resize: vertical; }
+select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.minis { display: flex; flex-wrap: wrap; gap: 16px; }
+.mini { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mini svg { width: 5.5rem; height: auto; }
+.mini p { font-weight: 700; }
+.mini.next p { color: var(--muted); }
+
+/* Learn: the lesson list, a lesson, the song sheet and the move code */
+.lessons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lessonbtn {
+  appearance: none; width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink);
+  font: 700 1rem/1.3 var(--f-body); text-align: left;
+}
+.lessonbtn:hover { border-color: var(--accent); }
+.lessonbtn .n { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: var(--accent-soft); font: 800 1rem/1 var(--f-display); }
+.lessonbtn .t { flex: 1; min-width: 0; }
+.lessonbtn .d { flex: none; font-size: 0.875rem; color: var(--accent); }
+.lessonbtn.done .n { background: var(--accent); color: var(--on-accent); }
+.song { display: flex; flex-direction: column; gap: 10px; }
+.songline { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.half { display: flex; flex-direction: column; padding: 2px 6px; border-radius: 8px; }
+.half b { font: 800 1rem/1.2 var(--f-display); color: var(--accent); }
+.half.now { background: var(--accent); }
+.half.now b, .half.now span { color: var(--on-accent); }
+.movebox { display: flex; flex-direction: column; gap: 6px; }
+.movelab { font-weight: 700; }
+#moveCopy, #moveBring { align-self: flex-start; }
+
 /* Small phones with bigger text: the name a touch smaller so it stays on one line next to About */
 @media (max-width: 380px) {
   html[data-size] .brand { font-size: 1.1875rem; gap: 8px; }
   html[data-size] .brand svg { width: 1.5rem; height: 1.5rem; }
 }
 
+/* Reduce Motion: nothing moves by itself. A moving picture moves only after its Play button is tapped. */
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  *:not(.loop[data-user] *) { animation: none !important; }
 }
 </style>
 </head>
@@ -256,56 +362,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
   <noscript><p class="card">Uke Coach needs JavaScript to run. Turn it on in your browser's settings, then reload this page.</p></noscript>
   <p class="alert" id="startError" role="alert" hidden>Something went wrong starting Uke Coach. Close it and open it again. If it keeps happening, please email freeforgood-apps+uke@proton.me.</p>
 
-  <section class="panel" id="view-tune" aria-labelledby="head-tune">
-    <h2 id="head-tune">Tune</h2>
-    <div class="card" id="tunerCard">
-      <div class="readout" id="readout">
-        <svg class="gauge" id="gauge" viewBox="0 0 240 136" aria-hidden="true" focusable="false"></svg>
-        <p class="tnote" id="tuneNote" aria-hidden="true">–</p>
-        <p class="tword" id="tuneWord">Tap Listen, then pluck a string.</p>
-      </div>
-      <p class="sr" id="tuneSay" role="status" aria-live="polite"></p>
-      <p class="alert" id="micMsg" role="alert" hidden></p>
-      <button class="primary listen" type="button" id="listenBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="listenText">Listen</span>
-      </button>
-      <fieldset class="seg">
-        <legend>String</legend>
-        <div class="segs segs5">
-          <label><input type="radio" name="tuneStr" value="auto" checked><span>Auto</span></label>
-          <label><input type="radio" name="tuneStr" value="0"><span>G</span></label>
-          <label><input type="radio" name="tuneStr" value="1"><span>C</span></label>
-          <label><input type="radio" name="tuneStr" value="2"><span>E</span></label>
-          <label><input type="radio" name="tuneStr" value="3"><span>A</span></label>
-        </div>
-      </fieldset>
-      <p class="foot">Auto finds the nearest string. If a string is far out of tune, like new strings, pick it here. The mic is on only while you listen, and the sound never leaves this device.</p>
-    </div>
-    <div class="card">
-      <h3 id="earHead">Tune by ear</h3>
-      <p>Tap a string to hear its note. Then pluck yours and turn its peg until they sound the same.</p>
-      <div class="strbtns" role="group" aria-labelledby="earHead">
-        <button class="strbtn" type="button" data-str="0"><span class="strsm" id="lowWord">Play</span> <span class="strbig">G</span></button>
-        <button class="strbtn" type="button" data-str="1"><span class="strsm">Play</span> <span class="strbig">C</span></button>
-        <button class="strbtn" type="button" data-str="2"><span class="strsm">Play</span> <span class="strbig">E</span></button>
-        <button class="strbtn" type="button" data-str="3"><span class="strsm">Play</span> <span class="strbig">A</span></button>
-      </div>
-      <p class="foot">From the top string to the bottom: G, C, E and A. No sound? Turn your volume up.</p>
-    </div>
-    <div class="card">
-      <label class="toggle"><input type="checkbox" id="lowG"><span><b>Low G string</b><small>For a uke with a thick G string, an octave lower. The tuner listens for it, and the notes and chords play it.</small></span></label>
-    </div>
-    <div class="card" id="installCard" hidden>
-      <h3>Add Uke Coach to your Home Screen</h3>
-      <p id="installText"></p>
-      <div class="actions">
-        <button class="ghost" type="button" id="installHow">Show me how</button>
-        <button class="ghost" type="button" id="installDone">Got it</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" id="view-chords" aria-labelledby="head-chords" hidden>
+  <section class="panel" id="view-chords" aria-labelledby="head-chords">
     <h2 id="head-chords">Chords</h2>
     <div class="card">
       <h3 class="subhead" id="firstHead">Start with these</h3>
@@ -343,24 +400,88 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
         <li>A long bar means one finger lies flat across more than one string.</li>
       </ul>
     </details>
+    <div class="card" id="installCard" hidden>
+      <h3>Add Uke Coach to your Home Screen</h3>
+      <p id="installText"></p>
+      <div class="actions">
+        <button class="ghost" type="button" id="installHow">Show me how</button>
+        <button class="ghost" type="button" id="installDone">Got it</button>
+      </div>
   </section>
 
   <section class="panel" id="view-strum" aria-labelledby="head-strum" hidden>
     <h2 id="head-strum">Strum</h2>
     <div class="card">
-      <p class="kicker">Coming later</p>
-      <h3 class="headline">Keep the beat</h3>
-      <p>Strumming patterns, from all down strums to the island strum, with a metronome you can slow right down.</p>
-      <p class="foot">A chord-change drill helps your fingers find the next chord in time.</p>
+      <h3>How to strum</h3>
+      <div class="loopslot" id="howLoop"></div>
+      <ul class="tips" id="howTips"></ul>
+    </div>
+    <div class="card" id="alongCard">
+      <h3 class="subhead" id="patHead">Pattern</h3>
+      <div class="pills" id="pats" role="group" aria-labelledby="patHead"></div>
+      <p class="patwords" id="patWords"></p>
+      <ol class="beats" id="beats" aria-hidden="true"></ol>
+      <div class="stage">
+        <svg class="bigarrow" id="bigArrow" viewBox="0 0 80 120" aria-hidden="true" focusable="false"></svg>
+        <div class="nowchord">
+          <p class="kicker">Now</p>
+          <p class="nowname" id="nowName">C</p>
+          <p class="nextline" id="nextLine"></p>
+        </div>
+      </div>
+      <p class="stateline" id="strumSay" role="status" aria-live="polite">Tap Play to strum along.</p>
+      <button class="primary" type="button" id="playBtn">Play</button>
+      <div class="tempo">
+        <label for="tempo" class="tempolab">Speed: <span id="tempoVal">80</span> beats a minute</label>
+        <div class="tempoctl">
+          <button class="ghost stepbtn" type="button" id="slower" aria-label="Slower">−</button>
+          <input type="range" id="tempo" min="40" max="160" step="5" value="80">
+          <button class="ghost stepbtn" type="button" id="faster" aria-label="Faster">+</button>
+        </div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="stepMode"><span><b>Step by step</b><small>No beat to keep up with. Tap Next strum to move through the pattern at your own pace.</small></span></label>
+      <label class="toggle"><input type="checkbox" id="hearChord" checked><span><b>Play the chord</b><small>Strums the chord along with you. Turn it off to hear only the beat.</small></span></label>
+    </div>
+    <div class="card">
+      <h3>Chords to strum</h3>
+      <div class="pickrow">
+        <label class="pick"><span>Chord</span><select id="chordA"></select></label>
+        <label class="pick" id="chordBWrap" hidden><span>Then</span><select id="chordB"></select></label>
+      </div>
+      <label class="toggle"><input type="checkbox" id="drill"><span><b>Chord-change drill</b><small>Switches between two chords every bar, and shows the next one before it's time.</small></span></label>
+      <div class="minis" id="minis" aria-hidden="true"></div>
     </div>
   </section>
 
   <section class="panel" id="view-learn" aria-labelledby="head-learn" hidden>
     <h2 id="head-learn">Learn</h2>
-    <div class="card">
-      <p class="kicker">Coming later</p>
-      <h3 class="headline">Your first song, step by step</h3>
-      <p>About 8 short lessons, from holding the uke to playing your first song. Each one can be read out loud.</p>
+    <div class="panel" id="lessonList">
+      <div class="card">
+        <p class="kicker" id="learnCount">0 of 8 done</p>
+        <h3 class="headline">Your first song, step by step</h3>
+        <p>Eight short lessons, from meeting your uke to playing Twinkle, Twinkle, Little Star. Each one has a moving picture and can be read out loud.</p>
+      </div>
+      <ol class="lessons" id="lessons"></ol>
+    </div>
+    <div class="panel" id="lesson" hidden>
+      <button class="ghost back" type="button" id="lessonBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lessons</button>
+      <p class="kicker" id="lessonNum"></p>
+      <h3 class="headline" id="lessonHead" tabindex="-1"></h3>
+      <div class="card">
+        <div class="loopslot" id="lessonLoop"></div>
+        <ul class="tips" id="lessonSteps"></ul>
+        <div class="actions" id="lessonActions"></div>
+      </div>
+      <div class="card" id="songCard" hidden>
+        <div class="song" id="song"></div>
+        <p class="stateline" id="songSay" role="status" aria-live="polite"></p>
+        <button class="primary" type="button" id="songPlay">Play along</button>
+        <p class="foot" id="songSpeed"></p>
+      </div>
+      <div class="card">
+        <label class="toggle"><input type="checkbox" id="lessonDone"><span><b>I've done this lesson</b><small>Ticks it off in your list.</small></span></label>
+      </div>
+      <button class="ghost" type="button" id="lessonNext"></button>
     </div>
   </section>
 
@@ -386,15 +507,27 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
         <li><b>Android:</b> open it in Chrome, tap the ⋮ menu, then Add to Home screen or Install app.</li>
         <li><b>Computer:</b> in Chrome or Edge, use the install button in the address bar.</li>
       </ul>
-      <p class="foot">It then opens like an app and works without internet. On iPhone and iPad, the Home Screen app keeps its own settings and lessons, apart from Safari, so it's best to add it before you start. Safari can also clear saved data from websites you haven't opened in 7 days. The Home Screen app avoids that.</p>
+      <p class="foot">It then opens like an app and works without internet. On iPhone and iPad, the Home Screen app keeps its own settings and lessons, apart from Safari, so it's best to add it before you start. If you've already started in Safari, use Move to another device below to bring everything along. Safari can also clear saved data from websites you haven't opened in 7 days. The Home Screen app avoids that.</p>
+    </div>
+    <div class="card" id="moveCard">
+      <h3 id="moveHead" tabindex="-1">Move to another device</h3>
+      <p>Bring your lessons and settings to another phone or computer, or from Safari to the Home Screen app. Copy a code here, then paste it there. Nothing is sent anywhere.</p>
+      <button class="ghost" type="button" id="moveCopy">Copy my code</button>
+      <div class="movebox" id="moveShow" hidden>
+        <label for="moveOut" class="foot">Copying didn't work here. Select all of this code and copy it yourself:</label>
+        <textarea id="moveOut" rows="3" readonly></textarea>
+      </div>
+      <label for="moveIn" class="movelab">Paste a code from your other device</label>
+      <textarea id="moveIn" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <p class="alert" id="moveErr" role="alert" hidden></p>
+      <button class="primary" type="button" id="moveBring">Bring it here</button>
     </div>
     <div class="card">
       <h3>About Uke Coach</h3>
       <p id="aboutVersion">A free ukulele coach</p>
       <ul>
         <li>No accounts, ads, analytics or tracking.</li>
-        <li>Your settings stay on this device. Nothing is sent anywhere.</li>
-        <li>The tuner uses the mic only while you're listening on the Tune tab. The sound is checked right on this device, never recorded, saved or sent.</li>
+        <li>Your settings and lessons stay on this device. Nothing is sent anywhere.</li>
         <li>A privacy lock built into this page stops it from sending anything over the internet, even if it tried.</li>
         <li>Everything Uke Coach needs, fonts included, comes from this one site.</li>
         <li>Like any website, GitHub Pages, which hosts these files, may log visitors' IP addresses for security.</li>
@@ -409,10 +542,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
 
 <nav class="tabbar" aria-label="Sections">
   <div class="tabs">
-    <button class="tab" type="button" id="tab-tune" aria-current="page">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg></span>Tune
-    </button>
-    <button class="tab" type="button" id="tab-chords">
+    <button class="tab" type="button" id="tab-chords" aria-current="page">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9.7 3v18M14.3 3v18M5 8.5h14M5 14h14"/><circle cx="9.7" cy="11.2" r="1.7" fill="currentColor" stroke="none"/><circle cx="14.3" cy="16.8" r="1.7" fill="currentColor" stroke="none"/></svg></span>Chords
     </button>
     <button class="tab" type="button" id="tab-strum">
@@ -430,10 +560,10 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
 "use strict";
 (() => {
   // ---- settings ----
-  const APP_VERSION = "0.3.0";
+  const APP_VERSION = "0.4.0";
   const KEY = "uke-coach-v1";   // the one name this app saves under, so it never touches another app's data
   const FEEDBACK_EMAIL = "freeforgood-apps+uke@proton.me";
-  const TABS = ["tune", "chords", "strum", "learn"];
+  const TABS = ["chords", "strum", "learn"];
   const SIZES = { 1: "", 2: "lg", 3: "xl" };   // text size: normal, large, extra large
 
   const $ = (id) => document.getElementById(id);
@@ -471,7 +601,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
   }
 
   // ---- saved settings: one small JSON object under KEY ----
-  const S = { textSize: 1, installDone: false, hand: "right", tuning: "standard" };
+  const S = { textSize: 1, installDone: false, hand: "right", tempo: 80, done: [] };
   let stored = {};   // the whole saved object, kept so fields this version doesn't know (from a newer one) survive a save
 
   function loadSettings() {
@@ -485,13 +615,19 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     if (Object.prototype.hasOwnProperty.call(SIZES, obj.textSize) && Number.isInteger(obj.textSize)) S.textSize = obj.textSize;
     if (obj.installDone === true) S.installDone = true;
     if (obj.hand === "left" || obj.hand === "right") S.hand = obj.hand;
-    if (obj.tuning === "standard" || obj.tuning === "lowG") S.tuning = obj.tuning;
+    if (okTempo(obj.tempo)) S.tempo = obj.tempo;
+    S.done = cleanDone(obj.done);
+  }
+  function okTempo(t) { return Number.isInteger(t) && t >= TEMPO_MIN && t <= TEMPO_MAX; }
+  function cleanDone(list) {   // only lesson names this version knows, once each
+    if (!Array.isArray(list)) return [];
+    return LESSONS.map((l) => l.id).filter((id) => list.includes(id));
   }
   function saveSettings() {
     const keep = {};
     for (const k of Object.keys(stored)) if (k !== "__proto__" && k !== "constructor" && k !== "prototype") keep[k] = stored[k];
     const v = Number.isInteger(stored.v) && stored.v > 1 ? stored.v : 1;
-    const out = JSON.stringify(Object.assign(keep, S, { v }));
+    const out = JSON.stringify(Object.assign(keep, S, { done: S.done.slice(), v }));
     try {
       localStorage.setItem(KEY, out);
       if (localStorage.getItem(KEY) !== out) return false;   // read it back to be sure
@@ -508,11 +644,19 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     toastTimer = setTimeout(() => { $("toast").textContent = ""; }, 4000);
   }
 
-  // ---- views: the four tabs, plus About ----
-  let view = "tune";
-  let lastTab = "tune";
+  // ---- motion: gentle and never flashing. Motion that starts by itself stays off with Reduce Motion. ----
+  function calm() { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
+  function motion(node, frames, opts, userStarted) {
+    if ((!userStarted && calm()) || !node || !node.animate) return null;
+    try { return node.animate(frames, opts); } catch (e) { return null; }
+  }
+
+  // ---- views: the three tabs, plus About ----
+  let view = "chords";
+  let lastTab = "chords";
   let aboutOpener = null;   // the button that opened About, so focus can go back to it
   function showView(id) {
+    const changed = id !== view;
     for (const t of TABS) {
       const on = t === id;
       $("view-" + t).hidden = !on;
@@ -523,10 +667,10 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     $("view-about").hidden = !about;
     if (about) $("aboutBtn").setAttribute("aria-current", "page");
     else { $("aboutBtn").removeAttribute("aria-current"); lastTab = id; }
-    if (id !== view) silence();          // a note stops ringing when you leave its screen
-    if (id !== "tune") stopListening();  // the mic is never on outside the Tune tab
+    if (changed) { stopPlayer(); silence(); stopSpeak(); }   // sound and reading stop when you leave a screen
     view = id;
     window.scrollTo(0, 0);
+    if (changed) motion($("view-" + id), [{ opacity: 0.4, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "ease-out" });
   }
   function openAbout(opener, headId) {
     aboutOpener = opener;
@@ -586,7 +730,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
   function renderInstall() {
     $("installCard").hidden = isStandalone() || S.installDone;
     $("installText").textContent = isIOS()
-      ? "It opens like an app, works without internet, and keeps Safari from clearing your settings after a week away. The Home Screen app keeps its own settings and lessons, so it's best to add it before you start."
+      ? "It opens like an app, works without internet, and keeps Safari from clearing your lessons after a week away. The Home Screen app keeps its own settings and lessons. If you've started in Safari, Move to another device on the About screen brings them along."
       : "It opens like an app and works without internet.";
   }
   function installDone() {
@@ -618,7 +762,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     });
     $("installDone").addEventListener("click", () => {
       installDone();
-      $("tab-tune").focus();
+      $("tab-chords").focus();
       toast("Okay. The steps are on the About screen any time.");
     });
     renderInstall();
@@ -679,7 +823,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
   const NUT_Y = 33, FRET_GAP = 46, FRETS_SHOWN = 4;
   function stringX(i, hand) { return DX[hand === "left" ? 3 - i : i]; }
   function fretY(f) { return NUT_Y + FRET_GAP * (f - 0.5); }   // the middle of a fret space, where the finger goes
-  function drawDiagram(svg, ch, hand) {
+  function drawDiagram(svg, ch, hand) {   // also used small, for the Strum tab and the lessons
     const parts = [];
     for (let k = 1; k <= FRETS_SHOWN; k++) {
       const y = NUT_Y + FRET_GAP * k;
@@ -688,7 +832,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     }
     for (let i = 0; i < 4; i++) {
       const x = stringX(i, hand);
-      parts.push(svgEl("line", { class: "str", x1: x, x2: x, y1: NUT_Y, y2: NUT_Y + FRET_GAP * FRETS_SHOWN }));
+      parts.push(svgEl("line", { class: "str", x1: x, x2: x, y1: NUT_Y, y2: NUT_Y + FRET_GAP * FRETS_SHOWN, "data-str": i }));
       parts.push(svgEl("text", { class: "lab", x, y: 236, "font-size": 15, "text-anchor": "middle", "data-string": STRINGS[i] }, STRINGS[i]));
       if (ch.frets[i] === 0) parts.push(svgEl("circle", { class: "open", cx: x, cy: 14, r: 7, "data-string": STRINGS[i] }));
     }
@@ -716,6 +860,29 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     $("chordSteps").replaceChildren(...chordSteps(ch).map((s) => el("li", s)));
     for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", String(b.dataset.chord === ch.id));
   }
+  // The finger dots press on one at a time, in string order
+  const PRESS = [{ transform: "scale(0.3)", opacity: 0 }, { transform: "scale(1.15)", opacity: 1, offset: 0.7 }, { transform: "scale(1)", opacity: 1 }];
+  function pressOn(svg, userStarted) {
+    svg.querySelectorAll(".dot").forEach((d, k) => {
+      const o = { duration: 280, delay: 120 * k, easing: "ease-out", fill: "backwards" };
+      motion(d, PRESS, o, userStarted);
+      const num = d.nextElementSibling;
+      if (num && num.classList.contains("num")) motion(num, PRESS, o, userStarted);
+    });
+  }
+  // The strings shake while they ring, each starting when it's played
+  const SHAKE = [];
+  for (let k = 0; k <= 16; k++) SHAKE.push({ transform: "translateX(" + (k === 16 ? 0 : 1.8 * Math.pow(0.82, k) * (k % 2 ? -1 : 1)).toFixed(2) + "px)" });
+  function shakeStrings(svg, gap, ring) {
+    svg.querySelectorAll(".str").forEach((line, i) => {
+      motion(line, SHAKE, { duration: ring * 1000, delay: (0.03 + i * gap) * 1000, easing: "linear" });
+    });
+  }
+  function stopShakes() {
+    for (const line of document.querySelectorAll(".diagram .str")) {
+      if (line.getAnimations) for (const a of line.getAnimations()) a.cancel();
+    }
+  }
   function applyHand() {
     $("leftHand").checked = S.hand === "left";
     $("helpOrder").textContent = joinNames(S.hand === "left" ? STRINGS.slice().reverse() : STRINGS);
@@ -729,21 +896,22 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
         if (chordId !== ch.id) silence();
         chordId = ch.id;
         renderChord();
+        pressOn($("diagram"));
         // On a short screen, bring the diagram into view so the change is seen
         const bar = document.querySelector(".tabbar").getBoundingClientRect().top;
         const d = $("diagram").getBoundingClientRect();
         if (d.top < 0 || d.bottom > bar) {
-          const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-          $("chordCard").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+          $("chordCard").scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
         }
       });
       $(n < FIRST_FOUR ? "chipsFirst" : "chipsMore").append(chip);
     });
-    $("strumBtn").addEventListener("click", () => playChord(chordById(chordId), STRUM_GAP));
-    $("pluckBtn").addEventListener("click", () => playChord(chordById(chordId), PLUCK_GAP));
+    $("strumBtn").addEventListener("click", () => { if (playChord(chordById(chordId), STRUM_GAP)) shakeStrings($("diagram"), STRUM_GAP, RING); });
+    $("pluckBtn").addEventListener("click", () => { if (playChord(chordById(chordId), PLUCK_GAP)) shakeStrings($("diagram"), PLUCK_GAP, RING); });
     $("leftHand").addEventListener("change", () => {
       S.hand = $("leftHand").checked ? "left" : "right";
       applyHand();
+      renderMinis();
       if (!saveSettings()) toast("Diagrams flipped. This device couldn't save that for next time.");
     });
     applyHand();
@@ -751,17 +919,14 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
 
   // ---- sound: made in code (Web Audio), so there are no sound files and nothing is downloaded ----
   const OPEN_NOTES = [67, 60, 64, 69];   // standard tuning as MIDI note numbers: G4 C4 E4 A4 (the G string is the high one)
-  const LOW_G_NOTES = [55, 60, 64, 69];  // low-G tuning: the G string is G3, an octave lower
   const STRUM_GAP = 0.035;   // seconds between strings in a down strum (G string first)
   const PLUCK_GAP = 0.45;    // seconds between strings when plucking them one at a time
   const RING = 1.8;          // seconds each note rings
-  const TUNE_RING = 3;       // seconds a tuner note rings, long enough to match by ear
   let actx = null, out = null, wave = null;
   let voices = [];           // notes still ringing, so a new tap or leaving the screen can stop them
 
   function noteFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
-  function openNotes(tuning) { return tuning === "lowG" ? LOW_G_NOTES : OPEN_NOTES; }
-  function chordFreqs(ch, tuning) { const open = openNotes(tuning); return ch.frets.map((f, i) => noteFreq(open[i] + f)); }
+  function chordFreqs(ch) { return ch.frets.map((f, i) => noteFreq(OPEN_NOTES[i] + f)); }
   function audio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -784,7 +949,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     }
     return actx;
   }
-  function playNote(ctx, freq, when, ring = RING) {
+  function playNote(ctx, freq, when, ring = RING, level = 1) {
     const osc = ctx.createOscillator();
     osc.setPeriodicWave(wave);
     osc.frequency.value = freq;
@@ -794,7 +959,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     tone.frequency.exponentialRampToValueAtTime(freq * 2, when + 0.8);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, when);
-    g.gain.linearRampToValueAtTime(0.32, when + 0.004);
+    g.gain.linearRampToValueAtTime(0.32 * level, when + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0008, when + ring);
     osc.connect(tone);
     tone.connect(g);
@@ -809,6 +974,7 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     };
   }
   function silence() {   // a quick fade, not a click
+    stopShakes();
     if (!actx || !voices.length) return;
     const now = actx.currentTime;
     for (const { osc, g, when } of voices) {
@@ -829,302 +995,718 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
   }
   function playChord(ch, gap) {
     const ctx = audio();
-    if (!ctx) { toast("This browser can't play sounds. The diagram still shows how to play it."); return; }
+    if (!ctx) { toast("This browser can't play sounds. The diagram still shows how to play it."); return false; }
+    stopPlayer();
     silence();
     const t0 = ctx.currentTime + 0.03;
-    chordFreqs(ch, S.tuning).forEach((f, i) => playNote(ctx, f, t0 + i * gap));
+    chordFreqs(ch).forEach((f, i) => playNote(ctx, f, t0 + i * gap));
+    return true;
+  }
+  // One strum at a set time: down starts on the G string, up on the A string, a little softer
+  function strumAt(ctx, ch, when, up, ring) {
+    const fs = chordFreqs(ch);
+    if (up) fs.reverse();
+    fs.forEach((f, k) => playNote(ctx, f, when + k * 0.012, ring, up ? 0.7 : 1));
+  }
+  // The beat: a short tick, higher on beat 1
+  function playClick(ctx, when, accent) {
+    const osc = ctx.createOscillator();
+    osc.frequency.value = accent ? 1568 : 1047;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(accent ? 0.22 : 0.14, when + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0008, when + 0.06);
+    osc.connect(g);
+    g.connect(out);
+    osc.start(when);
+    osc.stop(when + 0.08);
+    const v = { osc, g, when };
+    voices.push(v);
+    osc.onended = () => {
+      voices = voices.filter((x) => x !== v);
+      try { g.disconnect(); } catch (e) { /* already gone */ }
+    };
   }
   function wireSound() {
     // Stop and rest the sound when the app is hidden (another app, or the phone locked)
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) return;
-      stopListening("Listening stopped when you left Uke Coach. Tap Listen to start again.");
+      stopPlayer();
+      stopSpeak();
       if (!actx) return;
       silence();
       try { if (actx.state === "running") actx.suspend().catch(() => {}); } catch (e) { /* fine */ }
     });
   }
 
-  // ---- tuner math: plain functions (numbers in, numbers out), so they can be tested on their own ----
-  const MIN_HZ = 80, MAX_HZ = 1100;   // from a very slack low G (about 150 Hz) to well above the A string (440 Hz)
-  const QUIET_RMS = 0.006;            // softer than this is silence or room hum
-  const YIN_LIMIT = 0.15;             // how clear a note must be to count (lower is stricter)
-  const MAX_WINDOW = 2048;            // samples compared at each step
-  const IN_TUNE = 5, BIT = 25, FAR = 100;   // cents: in tune, a bit off, off, much too far off (100 cents = a half step)
+  // ---- strum: patterns, the beat, the moving arrow and the chord-change drill ----
+  // A pattern is 8 slots, one for each half beat (1 and 2 and 3 and 4 and): D down, U up, - a miss (the hand still moves).
+  const PATTERNS = [
+    { id: "downs", name: "All downs", slots: "D-D-D-D-", words: "Down, down, down, down" },
+    { id: "downups", name: "Down-ups", slots: "DUDUDUDU", words: "Down up, down up, down up, down up" },
+    { id: "dddu", name: "Down, down-up", slots: "D-DUD-DU", words: "Down, down up, down, down up" },
+    { id: "island", name: "Island strum", slots: "D-DU-UDU", words: "Down, down up, up, down up" },
+  ];
+  const COUNTS = ["1", "&", "2", "&", "3", "&", "4", "&"];
+  const COUNT_WORDS = ["1", "and", "2", "and", "3", "and", "4", "and"];
+  const TEMPO_MIN = 40, TEMPO_MAX = 160;
+  const LOOKAHEAD = 0.12;   // seconds of sound planned ahead, so the beat stays steady
+  const HOW_TIPS = [
+    "Strum with your index finger, over where the neck meets the body.",
+    "Down: brush down across all four strings with your fingernail.",
+    "Up: brush back up with the soft pad of your finger.",
+    "Move from your wrist and keep it loose, like shaking water off your hand.",
+    "On a miss, your hand still moves, it just doesn't touch the strings. That keeps you in time.",
+  ];
+  const R = { pat: 0, a: "C", b: "Am", drill: false, hear: true, step: false, stepN: 0 };
 
-  // The pitch of the note in a stretch of sound, in Hz, or 0 when there's no clear note (the YIN method)
-  function detectPitch(buf, rate) {
-    const n = buf.length;
-    let sum = 0;
-    for (let i = 0; i < n; i++) sum += buf[i] * buf[i];
-    if (Math.sqrt(sum / n) < QUIET_RMS) return 0;
-    const tauMin = Math.max(2, Math.floor(rate / MAX_HZ));
-    const tauMax = Math.min(Math.ceil(rate / MIN_HZ), Math.floor(n / 2));
-    const w = Math.min(n - tauMax - 1, MAX_WINDOW);
-    const d = new Float64Array(tauMax + 1);   // how different the sound is from itself, shifted by tau samples
-    for (let tau = 1; tau <= tauMax; tau++) {
-      let s = 0;
-      for (let j = 0; j < w; j++) { const x = buf[j] - buf[j + tau]; s += x * x; }
-      d[tau] = s;
-    }
-    const dn = new Float64Array(tauMax + 1);  // the same, scaled by its running average, so 0 is a perfect repeat
-    dn[0] = 1;
-    let run = 0;
-    for (let tau = 1; tau <= tauMax; tau++) { run += d[tau]; dn[tau] = run > 0 ? d[tau] * tau / run : 1; }
-    let tau = -1;
-    for (let t = tauMin; t < tauMax; t++) {   // the first clear repeat is the note's period
-      if (dn[t] < YIN_LIMIT) { while (t + 1 < tauMax && dn[t + 1] < dn[t]) t++; tau = t; break; }
-    }
-    if (tau < 2) return 0;
-    const a = d[tau - 1], b = d[tau], c = d[tau + 1], den = a + c - 2 * b;   // between samples, for a finer reading
-    const shift = den > 0 ? Math.max(-0.5, Math.min(0.5, (a - c) / (2 * den))) : 0;
-    return rate / (tau + shift);
-  }
-  function centsOff(hz, midi) { return 1200 * Math.log2(hz / noteFreq(midi)); }
-  function median(list) {
-    const s = list.slice().sort((x, y) => x - y), m = s.length >> 1;
-    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-  }
-  // Which string a note is for (the one picked, or else the nearest), how far off it is, and any octave mix-up
-  function matchString(hz, tuning, pick) {
-    const open = openNotes(tuning);
-    if (pick >= 0) {
-      let hint = "";
-      if (pick === 0 && tuning === "standard" && Math.abs(centsOff(hz, 55)) <= 50) hint = "lowG";
-      if (pick === 0 && tuning === "lowG" && Math.abs(centsOff(hz, 67)) <= 50) hint = "highG";
-      return { str: pick, cents: centsOff(hz, open[pick]), hint };
-    }
-    // About an octave below the G string, and nowhere near the others: a low G string
-    if (tuning === "standard" && Math.abs(centsOff(hz, 55)) <= 50) return { str: 0, cents: centsOff(hz, 67), hint: "lowG" };
-    let best = 0;
-    for (let i = 1; i < 4; i++) if (Math.abs(centsOff(hz, open[i])) < Math.abs(centsOff(hz, open[best]))) best = i;
-    return { str: best, cents: centsOff(hz, open[best]), hint: "" };
-  }
-  // How far off, as one of: in, bitLow, bitHigh, low, high, farLow, farHigh. Once in tune, it takes a little more to leave.
-  function tuneLevel(cents, wasIn) {
-    const a = Math.abs(cents);
-    if (a <= IN_TUNE || (wasIn && a <= IN_TUNE + 3)) return "in";
-    const side = cents < 0 ? "Low" : "High";
-    if (a <= BIT) return "bit" + side;
-    if (a <= FAR) return side.toLowerCase();
-    return "far" + side;
-  }
-  const TUNE_WORDS = {
-    in: "In tune. Nice!",
-    bitLow: "A bit low. Tighten it a little.",
-    bitHigh: "A bit high. Loosen it a little.",
-    low: "Too low. Tighten it.",
-    high: "Too high. Loosen it.",
-    farLow: "Much too low. Keep tightening, slowly.",
-    farHigh: "Much too high. Loosen it so it doesn't snap.",
-    lowG: "That sounds like a low G string. Turn on Low G below.",
-    highG: "That sounds like a high G string. Turn off Low G below.",
-  };
-
-  // ---- tuner: the mic is on only while listening on the Tune tab ----
-  const STEP_MS = 75;           // how often it checks the pitch
-  const HOLD_MS = 1500;         // a reading stays up this long after the note fades
-  const QUIET_STOP_MS = 60000;  // listening stops by itself after a minute with no note
-  const SAY_MS = 1200;          // screen readers hear a new reading at most this often
-  const DEG_PER_CENT = 1.2;     // the needle swings 60 degrees each way for 50 cents
-  const GX = 120, GY = 122, GR = 100;   // the dial's middle and size
-  let mic = null;               // while listening: { stream, ctx, analyser, buf }
-  const T = { try: 0, starting: false, pick: -1, hist: [], wasIn: false, raf: 0, lastStep: 0, lastHeard: 0, pausedSince: 0,
-              said: "", saidAt: 0, pending: "", pendingSince: 0 };
-
-  function gaugePoint(cents, r) {
-    const a = cents * DEG_PER_CENT * Math.PI / 180;
-    return [+(GX + r * Math.sin(a)).toFixed(2), +(GY - r * Math.cos(a)).toFixed(2)];
-  }
-  function drawGauge() {
-    const parts = [];
-    const [zx1, zy1] = gaugePoint(-IN_TUNE, GR - 4), [zx2, zy2] = gaugePoint(IN_TUNE, GR - 4);
-    parts.push(svgEl("path", { class: "zone", d: "M" + zx1 + " " + zy1 + "A" + (GR - 4) + " " + (GR - 4) + " 0 0 1 " + zx2 + " " + zy2 }));
-    for (let c = -50; c <= 50; c += 10) {
-      const long = c === 0 || Math.abs(c) === 50;
-      const [x1, y1] = gaugePoint(c, GR - (long ? 18 : 10)), [x2, y2] = gaugePoint(c, GR);
-      parts.push(svgEl("line", { class: "tick", x1, y1, x2, y2 }));
-    }
-    parts.push(svgEl("text", { class: "lab", x: 38, y: 104, "font-size": 15, "text-anchor": "middle" }, "Low"));
-    parts.push(svgEl("text", { class: "lab", x: 202, y: 104, "font-size": 15, "text-anchor": "middle" }, "High"));
-    parts.push(svgEl("line", { class: "needle", id: "needle", x1: GX, y1: GY, x2: GX, y2: GY - GR + 16 }));
-    parts.push(svgEl("circle", { class: "hub", cx: GX, cy: GY, r: 7 }));
-    $("gauge").replaceChildren(...parts);
-  }
-  function setNeedle(cents) {
-    const c = Math.max(-50, Math.min(50, cents));
-    $("needle").style.transform = "rotate(" + (c * DEG_PER_CENT).toFixed(1) + "deg)";
-  }
-  function sayNow(text) {
-    $("tuneSay").textContent = text;
-    T.said = text; T.saidAt = performance.now(); T.pending = "";
-  }
-  function queueSay(text, now) {   // only a reading that holds steady, and not too often
-    if (text === T.said) { T.pending = ""; return; }
-    if (text !== T.pending) { T.pending = text; T.pendingSince = now; return; }
-    if (now - T.pendingSince >= 450 && now - T.saidAt >= SAY_MS) sayNow(text);
-  }
-  function showIdle(word) {
-    $("readout").className = "readout idle";
-    $("tuneNote").textContent = "–";
-    $("tuneWord").textContent = word;
-    setNeedle(0);
-  }
-  function showReading(m, now) {
-    const lvl = m.hint || tuneLevel(m.cents, T.wasIn);
-    T.wasIn = lvl === "in";
-    $("readout").className = "readout" + (lvl === "in" ? " intune" : "");
-    $("tuneNote").textContent = STRINGS[m.str];
-    $("tuneWord").textContent = TUNE_WORDS[lvl];
-    setNeedle(m.hint === "lowG" ? -50 : m.hint === "highG" ? 50 : m.cents);
-    queueSay(STRINGS[m.str] + " string: " + TUNE_WORDS[lvl], now);
-  }
-  function setListenUI(state) {   // false, "starting" or true
-    $("listenText").textContent = state === true ? "Stop listening" : state ? "Starting the mic…" : "Listen";
-  }
-  function micProblem(text) {
-    $("micMsg").textContent = text;
-    $("micMsg").hidden = false;
-  }
-  function micErrorText(err) {
-    const name = err && err.name;
-    if (name === "NotAllowedError" || name === "SecurityError") return "The mic is blocked for Uke Coach. To use the tuner, allow the mic for this site in your browser or phone settings, then tap Listen again. You can still tune by ear below.";
-    if (name === "NotFoundError" || name === "OverconstrainedError") return "No mic was found on this device. You can still tune by ear with the notes below.";
-    if (name === "NotReadableError" || name === "AbortError") return "The mic is busy, maybe with a call or another app. Close that, then tap Listen again.";
-    return "The mic didn't start. Tap Listen to try again, or tune by ear below.";
-  }
-  function setSession(type) {   // iPhone: "play-and-record" while listening, back to "auto" after
-    try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { /* older: nothing to set */ }
-  }
-
-  async function startListening() {
-    if (mic || T.starting) return;
-    $("micMsg").hidden = true;
-    const md = navigator.mediaDevices;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!md || !md.getUserMedia || !AC || !window.AnalyserNode || !AnalyserNode.prototype.getFloatTimeDomainData) {
-      micProblem("This browser can't use the mic for the tuner. You can still tune by ear with the notes below.");
-      return;
-    }
-    silence();   // so the tuner doesn't hear its own note
-    const myTry = ++T.try;
-    T.starting = true;
-    setListenUI("starting");
-    let ctx = null, stream = null;
-    const drop = () => {
-      if (stream) for (const t of stream.getTracks()) { try { t.stop(); } catch (e) { /* already off */ } }
-      if (ctx) ctx.close().catch(() => {});
-    };
-    try {
-      ctx = new AC();                // made during the tap, so the browser lets it start
-      ctx.resume().catch(() => {});
-      setSession("play-and-record");
-      stream = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-      if (myTry !== T.try) { drop(); return; }   // stopped while the phone was asking
-      if (view !== "tune" || document.hidden) { drop(); stopListening(); return; }
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 4096;
-      ctx.createMediaStreamSource(stream).connect(analyser);   // never to the speaker, so there's no echo
-      mic = { stream, ctx, analyser, buf: new Float32Array(analyser.fftSize) };
-      T.starting = false;
-      for (const t of stream.getAudioTracks()) {
-        t.addEventListener("ended", () => { if (mic && mic.stream === stream) stopListening("The mic stopped, maybe for a call. Tap Listen to start again."); });
-      }
-      ctx.resume().catch(() => {});
-      T.hist = []; T.wasIn = false; T.lastStep = 0; T.pausedSince = 0; T.lastHeard = performance.now();
-      setListenUI(true);
-      showIdle("Listening… pluck a string.");
-      sayNow("Listening. Pluck a string.");
-      T.raf = requestAnimationFrame(step);
-    } catch (err) {
-      drop();
-      if (myTry !== T.try) return;
-      mic = null;
-      T.starting = false;
-      setSession("auto");
-      setListenUI(false);
-      micProblem(micErrorText(err));
-    }
-  }
-  function stopListening(note) {
-    T.try++;
-    const was = !!mic || T.starting;
-    T.starting = false;
-    if (T.raf) cancelAnimationFrame(T.raf);
-    T.raf = 0;
-    if (mic) {
-      for (const t of mic.stream.getTracks()) { try { t.stop(); } catch (e) { /* already off */ } }
-      try { mic.ctx.close().catch(() => {}); } catch (e) { /* already closed */ }
-      mic = null;
-    }
-    if (!was) return;
-    setSession("auto");
-    T.hist = []; T.wasIn = false;
-    setListenUI(false);
-    showIdle(note || "Tap Listen, then pluck a string.");
-    sayNow(note || "Stopped listening.");
-  }
-  function step(now) {
-    if (!mic) return;
-    T.raf = requestAnimationFrame(step);
-    if (now - T.lastStep < STEP_MS) return;
-    T.lastStep = now;
-    if (mic.ctx.state !== "running") {   // paused by the phone: try again, then give up kindly
-      if (!T.pausedSince) { T.pausedSince = now; mic.ctx.resume().catch(() => {}); }
-      else if (now - T.pausedSince > 3000) stopListening("The tuner stopped. Tap Listen to start again.");
-      return;
-    }
-    T.pausedSince = 0;
-    mic.analyser.getFloatTimeDomainData(mic.buf);
-    const hz = detectPitch(mic.buf, mic.ctx.sampleRate);
-    if (hz) {
-      const prev = T.hist[T.hist.length - 1];
-      if (prev && Math.abs(1200 * Math.log2(hz / prev)) > 40) { T.hist = []; T.wasIn = false; }   // a new note: start fresh
-      T.hist.push(hz);
-      if (T.hist.length > 5) T.hist.shift();
-      T.lastHeard = now;
-      showReading(matchString(median(T.hist), S.tuning, T.pick), now);
-    } else if (now - T.lastHeard > QUIET_STOP_MS) {
-      stopListening("Stopped listening after a quiet minute. Tap Listen to start again.");
-    } else if (now - T.lastHeard > HOLD_MS && T.hist.length) {
-      T.hist = []; T.wasIn = false;
-      showIdle("Listening… pluck a string.");
-    }
-  }
-  function playString(i) {
-    stopListening("Listening stopped, so you can hear the note clearly. Tap Listen to start again.");
+  // The player: plans clicks and strums a moment ahead, and updates the screen as each one sounds
+  const P = { on: false, timer: 0, raf: 0, nextT: 0, n: 0, end: Infinity, endT: 0, queue: [], plan: null };
+  function slotTime() { return 60 / S.tempo / 2; }
+  function startPlayer(plan) {
     const ctx = audio();
-    if (!ctx) { toast("This browser can't play sounds. You can still tune with the mic."); return; }
+    if (!ctx) { toast("This browser can't play sounds."); return false; }
+    stopPlayer();
     silence();
-    playNote(ctx, noteFreq(openNotes(S.tuning)[i]), ctx.currentTime + 0.03, TUNE_RING);
+    Object.assign(P, { on: true, plan, n: plan.start || 0, end: plan.end == null ? Infinity : plan.end, endT: 0, queue: [], nextT: ctx.currentTime + 0.1 });
+    planAhead();
+    P.timer = setInterval(planAhead, 25);
+    P.raf = requestAnimationFrame(drawPlayer);
+    return true;
   }
-  function applyTuning() {
-    $("lowG").checked = S.tuning === "lowG";
-    $("lowWord").textContent = S.tuning === "lowG" ? "Play low" : "Play";
-  }
-  function wireTuner() {
-    drawGauge();
-    showIdle("Tap Listen, then pluck a string.");
-    $("listenBtn").addEventListener("click", () => {
-      if (mic || T.starting) stopListening();
-      else startListening();
-    });
-    for (const r of document.querySelectorAll('input[name="tuneStr"]')) {
-      r.addEventListener("change", () => {
-        if (!r.checked) return;
-        T.pick = r.value === "auto" ? -1 : Number(r.value);
-        T.hist = []; T.wasIn = false;
-      });
+  function planAhead() {
+    if (!P.on || !actx) return;
+    while (P.nextT < actx.currentTime + LOOKAHEAD) {
+      if (P.n >= P.end) { if (!P.endT) P.endT = P.nextT; return; }
+      const n = P.n, slot = ((n % 8) + 8) % 8, t = P.nextT;
+      const kind = n < 0 ? "-" : P.plan.slotKind(n);
+      const ch = n < 0 ? null : P.plan.chordAt(n);
+      if (slot % 2 === 0) playClick(actx, t, slot === 0);
+      if (kind !== "-" && ch && P.plan.hear()) strumAt(actx, ch, t, kind === "U", Math.min(1.4, Math.max(0.35, slotTime() * 2.2)));
+      P.queue.push({ t, n, slot, kind, ch });
+      P.n++;
+      P.nextT += slotTime();
     }
-    for (const b of document.querySelectorAll(".strbtn")) b.addEventListener("click", () => playString(Number(b.dataset.str)));
-    $("lowG").addEventListener("change", () => {
-      S.tuning = $("lowG").checked ? "lowG" : "standard";
-      applyTuning();
-      T.hist = []; T.wasIn = false;
-      if (!saveSettings()) toast("Low G changed. This device couldn't save it for next time.");
+  }
+  function drawPlayer() {
+    if (!P.on) return;
+    P.raf = requestAnimationFrame(drawPlayer);
+    const now = actx.currentTime;
+    while (P.queue.length && P.queue[0].t <= now) P.plan.onSlot(P.queue.shift());
+    if (P.endT && now >= P.endT + 0.4) { const plan = P.plan; stopPlayer(); if (plan.onDone) plan.onDone(); }
+  }
+  function stopPlayer() {
+    if (!P.on) return;
+    const plan = P.plan;
+    P.on = false;
+    clearInterval(P.timer);
+    cancelAnimationFrame(P.raf);
+    P.queue = [];
+    silence();   // also cancels anything planned but not yet heard
+    if (plan && plan.onStop) plan.onStop();
+  }
+
+  // The big arrow: down on a down strum, up on an up strum, gray on a miss
+  let arrowAnim = null;
+  function drawArrow() {
+    const svg = $("bigArrow");
+    const g = svgEl("g", { class: "arrowg", id: "arrowG", transform: "translate(40 60)" });
+    g.append(svgEl("path", { class: "arrow", d: "M-13 -26h26v20h13L0 26-26 -6h13z" }));
+    svg.replaceChildren(svgEl("rect", { class: "track", x: 22, y: 4, width: 36, height: 112, rx: 18 }), g);
+  }
+  function moveArrow(kind, slot, secs, userStarted) {
+    const svg = $("bigArrow"), g = $("arrowG");
+    const up = kind === "U" || (kind === "-" && slot % 2 === 1);   // a miss moves the way the hand goes
+    svg.classList.toggle("miss", kind === "-");
+    if (arrowAnim) { arrowAnim.cancel(); arrowAnim = null; }
+    const turn = up ? " rotate(180)" : "";
+    g.setAttribute("transform", "translate(40 60)" + turn);
+    const from = up ? 84 : 36, to = up ? 36 : 84;
+    arrowAnim = motion(g, [{ transform: "translate(40px," + from + "px)" + (up ? " rotate(180deg)" : "") }, { transform: "translate(40px," + to + "px)" + (up ? " rotate(180deg)" : "") }],
+      { duration: Math.max(120, secs * 900), easing: "ease-in-out", fill: "forwards" }, userStarted);
+  }
+  function chordForBar(bar) { return chordById(R.drill && bar % 2 === 1 ? R.b : R.a); }
+  function renderBeats() {
+    const pat = PATTERNS[R.pat];
+    $("beats").replaceChildren(...COUNTS.map((c, i) => {
+      const k = pat.slots[i];
+      const li = el("li", null, { class: k === "-" ? "miss" : "", "data-slot": i });
+      li.append(el("span", c, { class: "cnt" }), el("span", k === "D" ? "↓" : k === "U" ? "↑" : "·", { class: "arr" }));
+      return li;
+    }));
+    $("patWords").textContent = pat.words + ".";
+    for (const b of document.querySelectorAll(".pill")) b.setAttribute("aria-pressed", String(b.dataset.pat === pat.id));
+  }
+  function markSlot(slot) {
+    for (const li of $("beats").children) li.classList.toggle("now", Number(li.dataset.slot) === slot);
+  }
+  function renderNow(bar, slot) {
+    const now = chordForBar(bar);
+    $("nowName").textContent = now.sym;
+    const line = $("nextLine");
+    if (!R.drill) { line.textContent = ""; line.classList.remove("soon"); return; }
+    const next = chordForBar(bar + 1);
+    const beatsLeft = slot < 0 ? 0 : 4 - Math.floor(slot / 2);
+    const soon = slot >= 4;
+    line.textContent = "Next: " + next.sym + (soon ? " in " + beatsLeft : "");
+    line.classList.toggle("soon", soon);
+  }
+  function renderMinis() {
+    const a = chordById(R.a), b = chordById(R.b);
+    const box = (ch, label, cls) => {
+      const svg = svgEl("svg", { class: "diagram", viewBox: "0 0 156 240", "aria-hidden": "true", focusable: "false" });
+      drawDiagram(svg, ch, S.hand);
+      const d = el("div", null, { class: "mini " + cls });
+      d.append(svg, el("p", label + ": " + ch.sym));
+      return d;
+    };
+    $("minis").replaceChildren(...(R.drill ? [box(a, "First", "now"), box(b, "Then", "next")] : [box(a, "Chord", "now")]));
+  }
+  function renderTempo() {
+    $("tempo").value = String(S.tempo);
+    $("tempoVal").textContent = String(S.tempo);
+    $("songSpeed").textContent = "It plays at your speed from the Strum tab: " + S.tempo + " beats a minute.";
+  }
+  function setTempo(t, save) {
+    S.tempo = Math.max(TEMPO_MIN, Math.min(TEMPO_MAX, Math.round(t)));
+    renderTempo();
+    if (save && !saveSettings()) toast("Speed changed. This device couldn't save it for next time.");
+  }
+  function strumPlan() {
+    return {
+      start: 0,
+      slotKind: (n) => PATTERNS[R.pat].slots[n % 8],
+      chordAt: (n) => chordForBar(Math.floor(n / 8)),
+      hear: () => R.hear,
+      onSlot: (ev) => {
+        const bar = Math.floor(ev.n / 8);
+        markSlot(ev.slot);
+        moveArrow(ev.kind, ev.slot, slotTime());
+        renderNow(bar, ev.slot);
+        if (R.drill && ev.slot === 0 && bar > 0) $("strumSay").textContent = "Now " + chordForBar(bar).sym + ". Next " + chordForBar(bar + 1).sym + ".";
+      },
+      onStop: () => {
+        $("playBtn").textContent = "Play";
+        markSlot(-1);
+        renderNow(0, -1);
+        $("strumSay").textContent = "Stopped. Tap Play to go again.";
+      },
+    };
+  }
+  function playOrStep() {
+    if (R.step) return stepOnce();
+    if (P.on) { stopPlayer(); return; }
+    if (startPlayer(strumPlan())) {
+      $("playBtn").textContent = "Stop";
+      $("strumSay").textContent = "Playing " + PATTERNS[R.pat].name + " at " + S.tempo + " beats a minute" + (R.drill ? ", changing between " + chordById(R.a).sym + " and " + chordById(R.b).sym : "") + ".";
+    }
+  }
+  // Step by step: one tap, one strum (or miss), no beat to keep up with
+  function stepOnce() {
+    const n = R.stepN, slot = n % 8, bar = Math.floor(n / 8);
+    const kind = PATTERNS[R.pat].slots[slot];
+    const ch = chordForBar(bar);
+    if (kind !== "-" && R.hear) {
+      const ctx = audio();
+      if (ctx) { silence(); strumAt(ctx, ch, ctx.currentTime + 0.02, kind === "U", 1.2); }
+    }
+    markSlot(slot);
+    moveArrow(kind, slot, 0.45, true);
+    renderNow(bar, slot);
+    $("strumSay").textContent = COUNT_WORDS[slot] + ": " + (kind === "D" ? "down" : kind === "U" ? "up" : "miss, move your hand " + (slot % 2 ? "up" : "down") + " without touching the strings") + (R.drill && slot === 7 ? ". Change to " + chordForBar(bar + 1).sym + " next." : ".");
+    R.stepN = n + 1;
+  }
+  function resetSteps() {
+    R.stepN = 0;
+    markSlot(-1);
+    renderNow(0, -1);
+  }
+  function chordOptions(sel, chosen) {
+    sel.replaceChildren(...CHORDS.map((c) => el("option", c.sym + " (" + c.name + ")", { value: c.id })));
+    sel.value = chosen;
+  }
+  function wireStrum() {
+    $("howTips").replaceChildren(...HOW_TIPS.map((t) => el("li", t)));
+    $("howLoop").replaceChildren(makeLoop(SCENES.strum).fig);
+    $("pats").replaceChildren(...PATTERNS.map((p, i) => {
+      const b = el("button", p.name, { type: "button", class: "pill", "aria-pressed": "false", "data-pat": p.id });
+      b.addEventListener("click", () => { R.pat = i; renderBeats(); resetSteps(); });
+      return b;
+    }));
+    drawArrow();
+    renderBeats();
+    chordOptions($("chordA"), R.a);
+    chordOptions($("chordB"), R.b);
+    $("chordA").addEventListener("change", () => { R.a = $("chordA").value; renderMinis(); renderNow(0, -1); });
+    $("chordB").addEventListener("change", () => { R.b = $("chordB").value; renderMinis(); renderNow(0, -1); });
+    $("drill").addEventListener("change", () => setDrill($("drill").checked));
+    $("hearChord").addEventListener("change", () => { R.hear = $("hearChord").checked; });
+    $("stepMode").addEventListener("change", () => {
+      stopPlayer();
+      R.step = $("stepMode").checked;
+      resetSteps();
+      $("playBtn").textContent = R.step ? "Next strum" : "Play";
+      $("strumSay").textContent = R.step ? "Tap Next strum for each strum." : "Tap Play to strum along.";
     });
-    window.addEventListener("pagehide", () => stopListening());
-    applyTuning();
+    $("playBtn").addEventListener("click", playOrStep);
+    $("tempo").addEventListener("input", () => setTempo(Number($("tempo").value), false));
+    $("tempo").addEventListener("change", () => setTempo(Number($("tempo").value), true));
+    $("slower").addEventListener("click", () => setTempo(S.tempo - 5, true));
+    $("faster").addEventListener("click", () => setTempo(S.tempo + 5, true));
+    renderTempo();
+    renderMinis();
+    renderNow(0, -1);
+  }
+  function setDrill(on) {
+    R.drill = on;
+    $("drill").checked = on;
+    $("chordBWrap").hidden = !on;
+    if (on && R.b === R.a) { R.b = CHORDS.find((c) => c.id !== R.a).id; $("chordB").value = R.b; }
+    renderMinis();
+    renderNow(0, -1);
+  }
+
+  // ---- moving pictures: drawn in code, looping, with Pause. With Reduce Motion they wait for Play. ----
+  const ICON = {
+    play: (s) => s.append(svgEl("path", { d: "M8 5.5v13l10.5-6.5z", fill: "currentColor" })),
+    pause: (s) => s.append(svgEl("rect", { x: 6.5, y: 5, width: 4, height: 14, rx: 1, fill: "currentColor" }), svgEl("rect", { x: 13.5, y: 5, width: 4, height: 14, rx: 1, fill: "currentColor" })),
+  };
+  function icon(name) {
+    const s = svgEl("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
+    ICON[name](s);
+    return s;
+  }
+  function makeLoop(scene) {
+    const fig = el("figure", null, { class: "loop" });
+    const svg = svgEl("svg", { viewBox: scene.box, class: scene.cls || "scene", "aria-hidden": "true", focusable: "false" });
+    const btn = el("button", null, { type: "button", class: "ghost loopbtn" });
+    const L = { fig, svg, btn, scene, on: false, timer: 0, k: 0, cap: null };
+    fig.append(svg);
+    if (scene.caption) { L.cap = el("p", "", { class: "loopcap", "aria-hidden": "true" }); fig.append(L.cap); }
+    fig.append(btn);
+    scene.draw(L);
+    btn.addEventListener("click", () => setLoop(L, !L.on));
+    setLoop(L, !calm());
+    return L;
+  }
+  function setLoop(L, on) {
+    L.on = on;
+    L.fig.classList.toggle("paused", !on);
+    if (on && calm()) L.fig.setAttribute("data-user", "");   // Reduce Motion: it moves only because they asked
+    L.btn.replaceChildren(icon(on ? "pause" : "play"), el("span", on ? "Pause" : "Play"), el("span", " the moving picture", { class: "sr" }));
+    clearInterval(L.timer);
+    L.timer = 0;
+    if (on && L.scene.tick) L.timer = setInterval(() => L.scene.tick(L), L.scene.every);
+  }
+  function stopLoop(L) { if (L) { clearInterval(L.timer); L.timer = 0; } }
+
+  // A side view of a uke, used by the pictures below
+  function ukeParts() {
+    const p = [
+      svgEl("rect", { class: "wood", x: 6, y: 48, width: 40, height: 44, rx: 8 }),
+      svgEl("rect", { class: "wood", x: 50, y: 54, width: 104, height: 32 }),
+      svgEl("circle", { class: "wood", cx: 218, cy: 70, r: 38 }),
+      svgEl("circle", { class: "wood", cx: 172, cy: 70, r: 32 }),
+      svgEl("circle", { class: "hole", cx: 174, cy: 70, r: 12 }),
+      svgEl("rect", { class: "ink", x: 46, y: 52, width: 4, height: 36 }),
+      svgEl("rect", { class: "ink", x: 218, y: 58, width: 8, height: 24, rx: 2 }),
+    ];
+    for (const x of [16, 36]) for (const y of [44, 96]) p.push(svgEl("circle", { class: "ink", cx: x, cy: y, r: 5 }));
+    for (const x of [72, 92, 110, 126, 140]) p.push(svgEl("line", { class: "fret", x1: x, x2: x, y1: 54, y2: 86 }));
+    for (const y of [61, 67, 73, 79]) p.push(svgEl("line", { class: "str thin", x1: 48, x2: 222, y1: y, y2: y }));
+    return p;
+  }
+  function label(x, y, text, anchor, cls) {
+    return svgEl("text", { class: "lab" + (cls ? " " + cls : ""), x, y, "font-size": 13, "text-anchor": anchor || "middle" }, text);
+  }
+  const SCENES = {
+    // How to strum: a finger brushes down (nail first), then back up (pad first), over four strings
+    strum: {
+      box: "0 0 240 150",
+      draw(L) {
+        const p = [
+          svgEl("rect", { class: "wood", x: 0, y: 34, width: 124, height: 82 }),
+          svgEl("circle", { class: "wood", cx: 214, cy: 75, r: 66 }),
+          svgEl("circle", { class: "hole", cx: 206, cy: 75, r: 22 }),
+        ];
+        for (const x of [36, 72, 104]) p.push(svgEl("line", { class: "fret", x1: x, x2: x, y1: 34, y2: 116 }));
+        ["G", "C", "E", "A"].forEach((n, i) => {
+          const y = 45 + i * 20;
+          p.push(svgEl("line", { class: "str sh", x1: 18, x2: 240, y1: y, y2: y, style: "animation-delay:" + (i * 0.06) + "s" }));
+          p.push(label(9, y + 4.5, n, "middle", "mut"));
+        });
+        const hand = svgEl("g", { class: "hand", transform: "translate(140 62)" });
+        hand.append(svgEl("rect", { class: "ink", x: -9, y: -28, width: 18, height: 46, rx: 9 }), svgEl("rect", { class: "acc", x: -6, y: 5, width: 12, height: 11, rx: 4 }));
+        p.push(hand, label(70, 22, "Down ↓", "middle", "say-down"), label(70, 22, "Up ↑", "middle", "say-up"));
+        L.svg.replaceChildren(...p);
+      },
+    },
+    // Meet your uke: each part lights up in turn (all labels show when it's still)
+    parts: {
+      box: "0 0 260 140",
+      draw(L) {
+        const p = ukeParts();
+        const parts = [[26, 70, 30, "Tuning pegs", 46, 18], [48, 70, 20, "Nut", 48, 124], [106, 70, 28, "Frets", 106, 30], [174, 70, 17, "Sound hole", 174, 124], [222, 70, 17, "Bridge", 228, 18]];
+        parts.forEach(([cx, cy, r, name, lx, ly], i) => {
+          const g = svgEl("g", { class: "part", style: "--i:" + i });
+          g.append(svgEl("circle", { class: "ring", cx, cy, r }), label(lx, ly, name));
+          p.push(g);
+        });
+        L.svg.replaceChildren(...p);
+      },
+    },
+    // Hold it: the forearm settles on the body, thumb behind the neck, fingers curved over
+    hold: {
+      box: "0 0 260 150",
+      draw(L) {
+        const p = ukeParts();
+        const arm = svgEl("g", { class: "arm" });
+        arm.append(svgEl("rect", { class: "soft", x: 196, y: -14, width: 30, height: 92, rx: 15, transform: "rotate(28 211 32)" }));
+        const steps = [
+          [arm, label(194, 140, "Forearm rests here")],
+          [svgEl("circle", { class: "soft", cx: 96, cy: 96, r: 8 }), label(96, 124, "Thumb behind the neck")],
+          [svgEl("path", { class: "ring", d: "M76 50q8-16 16 0M94 50q8-16 16 0M112 50q8-16 16 0" }), label(102, 22, "Fingers curved over")],
+        ];
+        steps.forEach((parts, i) => { const g = svgEl("g", { class: "hold", style: "--i:" + i }); g.append(...parts); p.push(g); });
+        L.svg.replaceChildren(...p);
+      },
+    },
+    // Press a string: the fingertip lands just behind the fret, and the string rings
+    press: {
+      box: "0 0 240 130",
+      draw(L) {
+        const p = [svgEl("rect", { class: "wood", x: 0, y: 26, width: 240, height: 70 })];
+        for (const x of [60, 150]) p.push(svgEl("line", { class: "fret", x1: x, x2: x, y1: 26, y2: 96, "stroke-width": 4 }));
+        [38, 52, 66, 80].forEach((y, i) => p.push(svgEl("line", { class: "str" + (i === 1 ? " pressed" : " thin"), x1: 0, x2: 240, y1: y, y2: y })));
+        const tip = svgEl("g", { class: "tip", transform: "translate(138 52)" });
+        tip.append(svgEl("ellipse", { class: "soft", cx: 0, cy: -10, rx: 12, ry: 18 }));
+        p.push(tip, label(138, 118, "Fingertip, just behind the fret"));
+        L.svg.replaceChildren(...p);
+      },
+    },
+  };
+  // Chord pictures that change from one chord to the next, fingers pressing on each time
+  function chordScene(ids) {
+    return {
+      box: "0 0 156 240", cls: "diagram", caption: true, every: 2600,
+      draw(L) { L.k = 0; showChord(L); },
+      tick(L) { L.k = (L.k + 1) % ids.length; showChord(L, true); },
+    };
+    function showChord(L, moving) {
+      const ch = chordById(ids[L.k]);
+      drawDiagram(L.svg, ch, S.hand);
+      L.cap.textContent = ch.sym + ": " + ch.name;
+      if (moving) pressOn(L.svg, true);
+    }
+  }
+
+  // ---- read aloud (like Study Coach): the device's own voice, nothing sent anywhere ----
+  const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
+  let speaking = false;
+  function stopSpeak() {
+    if (!canSpeak) return;
+    try { speechSynthesis.cancel(); } catch (e) { /* nothing to stop */ }
+    speaking = false;
+    syncListen();
+  }
+  function speak(text) {
+    if (!canSpeak || !text) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95;
+      u.lang = "en-US";
+      // An English voice that runs on the device, when there is one (some browsers also offer voices from a server)
+      const local = (typeof speechSynthesis.getVoices === "function" ? speechSynthesis.getVoices() : []).find((v) => v.localService && /^en([-_]|$)/i.test(v.lang));
+      if (local) u.voice = local;
+      u.onend = u.onerror = () => { speaking = false; syncListen(); };
+      speaking = true;
+      speechSynthesis.speak(u);
+    } catch (e) { speaking = false; }
+    syncListen();
+  }
+  function syncListen() {
+    const b = $("listenBtn");
+    if (b) b.replaceChildren(el("span", speaking ? "Stop" : "Listen"), el("span", speaking ? " reading" : " to this lesson read aloud", { class: "sr" }));
+  }
+
+  // ---- lessons: from meeting your uke to a first song ----
+  const LESSONS = [
+    { id: "meet", title: "Meet your uke", scene: () => SCENES.parts, steps: [
+      "The four strings are G, C, E and A, from the top string (nearest your face) down. Some people remember them as My Dog Has Fleas.",
+      "Turn the tuning pegs to tune each string. Tighter makes it higher.",
+      "The nut is the strip at the top of the neck. The thin metal bars across the neck are the frets.",
+      "You strum over where the neck meets the body, near the sound hole.",
+      "Tune up before you play, with a clip-on tuner or a free tuner app. New strings stretch, so tune them often." ] },
+    { id: "hold", title: "Hold it", scene: () => SCENES.hold, steps: [
+      "Sit up straight and hold the uke against your chest, neck to your left (to your right if you're left-handed).",
+      "Rest your strumming forearm on the front edge of the body. It holds the uke in place.",
+      "Put your other thumb behind the neck, and curve your fingers over the strings like you're holding a ball.",
+      "Keep your shoulders loose. If anything hurts, stop and shake it out." ] },
+    { id: "press", title: "Press a string", scene: () => SCENES.press, steps: [
+      "Press with the very tip of your finger, so it doesn't touch the next string.",
+      "Press just behind the fret, not on top of it. You don't need to press hard.",
+      "Pluck the string. A buzz means move a little closer to the fret, or press a little firmer.",
+      "Short fingernails on your pressing hand make this easier." ] },
+    { id: "strum", title: "Strum", scene: () => SCENES.strum, steps: HOW_TIPS.concat(["Try All downs on the Strum tab, nice and slow."]),
+      go: { label: "Try it on Strum", run: () => showView("strum") } },
+    { id: "c-am", title: "Your first chords: C and Am", scene: () => chordScene(["C", "Am"]), steps: [
+      "C: ring finger on the A string, fret 3. The other strings ring open.",
+      "Am: middle finger on the G string, fret 2. The other strings ring open.",
+      "Switch slowly: lift one finger, then put the other one down.",
+      "Strum each chord 4 times, then change. Speed comes later." ],
+      go: { label: "See C on Chords", run: () => openChord("C") } },
+    { id: "f-g", title: "F and G", scene: () => chordScene(["F", "G"]), steps: [
+      "F: index finger on the E string, fret 1, and middle finger on the G string, fret 2.",
+      "Am and F share the same middle finger on the G string, so leave it there when you change.",
+      "G: index on the C string, fret 2, middle on the A string, fret 2, and ring on the E string, fret 3.",
+      "G is a little triangle of fingers. It takes practice, and that's normal." ],
+      go: { label: "See F on Chords", run: () => openChord("F") } },
+    { id: "change", title: "Change chords in time", scene: () => chordScene(["C", "Am", "F", "G"]), steps: [
+      "Keep strumming, even if your fingers aren't ready yet. The beat matters most.",
+      "Look ahead: know the next chord before it's time to change.",
+      "Move your fingers together, already in the shape of the next chord.",
+      "Use the chord-change drill on the Strum tab, slowed right down." ],
+      go: { label: "Try the drill on Strum", run: () => { setDrill(true); showView("strum"); } } },
+    { id: "song", title: "Your first song: Twinkle, Twinkle", scene: null, steps: [
+      "Strum down once on each beat, 4 strums to a bar.",
+      "Each chord gets 2 strums. Its name sits above the words it goes with.",
+      "Tap Play along. You'll hear 4 clicks first, then strum and sing.",
+      "The words are by Jane Taylor, from 1806, so they're free for everyone to use." ] },
+  ];
+  // Twinkle, Twinkle, Little Star: each pair is a chord and the words for its 2 beats
+  const SONG = [
+    [["C", "Twin-kle,"], ["C", "twin-kle,"], ["F", "lit-tle"], ["C", "star,"]],
+    [["F", "How I"], ["C", "won-der"], ["G", "what you"], ["C", "are!"]],
+    [["C", "Up a-"], ["F", "bove the"], ["Am", "world so"], ["G", "high,"]],
+    [["C", "Like a"], ["F", "dia-mond"], ["Am", "in the"], ["G", "sky."]],
+    [["C", "Twin-kle,"], ["C", "twin-kle,"], ["F", "lit-tle"], ["C", "star,"]],
+    [["F", "How I"], ["C", "won-der"], ["G", "what you"], ["C", "are!"]],
+  ];
+  const HALVES = SONG.flat();
+  let lessonAt = -1, lessonOpener = null, lessonLoop = null;
+
+  function openChord(id) {
+    chordId = chordById(id).id;
+    renderChord();
+    showView("chords");
+  }
+  function renderLessons() {
+    $("learnCount").textContent = S.done.length + " of " + LESSONS.length + " done";
+    $("lessons").replaceChildren(...LESSONS.map((l, i) => {
+      const done = S.done.includes(l.id);
+      const b = el("button", null, { type: "button", class: "lessonbtn" + (done ? " done" : ""), "data-lesson": l.id });
+      b.append(el("span", String(i + 1), { class: "n", "aria-hidden": "true" }), el("span", "Lesson " + (i + 1) + ": ", { class: "sr" }), el("span", l.title, { class: "t" }));
+      if (done) b.append(el("span", "Done", { class: "d" }));
+      b.addEventListener("click", () => openLesson(i, b));
+      return el("li").appendChild(b).parentNode;
+    }));
+  }
+  function lessonText(l) {
+    const words = l.id === "song" ? ["The words."].concat(SONG.map((line) => line.map((h) => h[1]).join(" ").replace(/-/g, ""))) : [];
+    return [l.title + "."].concat(l.steps, words).join(" ");
+  }
+  function openLesson(i, opener) {
+    stopPlayer();
+    stopSpeak();
+    stopLoop(lessonLoop);
+    const l = LESSONS[i];
+    lessonAt = i;
+    if (opener) lessonOpener = opener;
+    $("lessonList").hidden = true;
+    $("lesson").hidden = false;
+    $("lessonNum").textContent = "Lesson " + (i + 1) + " of " + LESSONS.length;
+    $("lessonHead").textContent = l.title;
+    lessonLoop = l.scene ? makeLoop(l.scene()) : null;
+    $("lessonLoop").replaceChildren(...(lessonLoop ? [lessonLoop.fig] : []));
+    $("lessonLoop").hidden = !lessonLoop;
+    $("lessonSteps").replaceChildren(...l.steps.map((t) => el("li", t)));
+    const acts = [];
+    if (canSpeak) {
+      const b = el("button", null, { type: "button", class: "ghost", id: "listenBtn" });
+      b.addEventListener("click", () => (speaking ? stopSpeak() : speak(lessonText(l))));
+      acts.push(b);
+    }
+    if (l.go) {
+      const g = el("button", l.go.label, { type: "button", class: "ghost" });
+      g.addEventListener("click", l.go.run);
+      acts.push(g);
+    }
+    $("lessonActions").replaceChildren(...acts);
+    $("lessonActions").hidden = !acts.length;
+    syncListen();
+    $("songCard").hidden = l.id !== "song";
+    if (l.id === "song") renderSong(-1);
+    $("songSay").textContent = "";
+    $("lessonDone").checked = S.done.includes(l.id);
+    const next = LESSONS[i + 1];
+    $("lessonNext").hidden = !next;
+    if (next) $("lessonNext").textContent = "Next: " + next.title;
+    window.scrollTo(0, 0);
+    $("lessonHead").focus({ preventScroll: true });
+  }
+  function closeLesson() {
+    stopPlayer();
+    stopSpeak();
+    stopLoop(lessonLoop);
+    lessonLoop = null;
+    $("lesson").hidden = true;
+    $("lessonList").hidden = false;
+    const id = lessonAt >= 0 ? LESSONS[lessonAt].id : "";
+    lessonAt = -1;
+    renderLessons();
+    const back = document.querySelector('.lessonbtn[data-lesson="' + id + '"]');
+    if (back) back.focus(); else if (lessonOpener && lessonOpener.isConnected) lessonOpener.focus();
+  }
+  function renderSong(at) {
+    let k = 0;
+    $("song").replaceChildren(...SONG.map((line) => {
+      const row = el("p", null, { class: "songline" });
+      for (const [c, w] of line) {
+        const h = el("span", null, { class: "half" + (k === at ? " now" : ""), "data-half": k++ });
+        h.append(el("b", chordById(c).sym), el("span", w));
+        row.append(h);
+      }
+      return row;
+    }));
+  }
+  function markHalf(at) {
+    for (const h of document.querySelectorAll(".half")) {
+      const on = Number(h.dataset.half) === at;
+      if (on && !h.classList.contains("now")) {
+        h.classList.add("now");
+        const r = h.getBoundingClientRect(), bar = document.querySelector(".tabbar").getBoundingClientRect().top;
+        if (r.top < 0 || r.bottom > bar) h.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+      } else if (!on) h.classList.remove("now");
+    }
+  }
+  function songPlan() {
+    return {
+      start: -8, end: HALVES.length * 4,
+      slotKind: (n) => "D-D-D-D-"[n % 8],
+      chordAt: (n) => chordById(HALVES[Math.floor(n / 4)][0]),
+      hear: () => true,
+      onSlot: (ev) => {
+        if (ev.n < 0) { if (ev.slot % 2 === 0) $("songSay").textContent = "Get ready: " + (4 - ev.slot / 2) + "…"; return; }
+        if (ev.n === 0) $("songSay").textContent = "Strum and sing!";
+        markHalf(Math.floor(ev.n / 4));
+      },
+      onStop: () => { $("songPlay").textContent = "Play along"; markHalf(-1); },
+      onDone: () => { $("songSay").textContent = "Nice playing! Tap Play along to go again."; },
+    };
+  }
+  function wireLearn() {
+    renderLessons();
+    $("lessonBack").addEventListener("click", closeLesson);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && view === "learn" && !$("lesson").hidden) { e.preventDefault(); closeLesson(); }
+    });
+    $("lessonDone").addEventListener("change", () => {
+      const id = LESSONS[lessonAt].id;
+      S.done = $("lessonDone").checked ? cleanDone(S.done.concat(id)) : S.done.filter((x) => x !== id);
+      renderLessons();
+      if (!saveSettings()) toast("Ticked off for now. This device couldn't save it for next time.");
+    });
+    $("lessonNext").addEventListener("click", () => openLesson(lessonAt + 1));
+    $("songPlay").addEventListener("click", () => {
+      if (P.on) { stopPlayer(); $("songSay").textContent = "Stopped."; return; }
+      stopSpeak();
+      if (startPlayer(songPlan())) $("songPlay").textContent = "Stop";
+    });
+  }
+
+  // ---- move to another device: a code to copy here and paste there. Nothing is sent anywhere. ----
+  const MOVE_PREFIX = "UKECOACH1:";
+  const MOVE_MAX = 20000;   // characters; a real code is a few hundred
+  // The toolkit's templates/parse-backup.js: returns clean data or throws an error with a friendly message
+  const MAX_BACKUP_CHARS = 5000000;
+  const BLOCKED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+  function parseBackup(text, { appId, dataVersion, isValid }) {
+    if (typeof text !== "string" || !text.trim()) throw new Error("That backup is empty.");
+    if (text.length > MAX_BACKUP_CHARS) throw new Error("That backup is too big to be from this app.");
+    let data;
+    try {
+      data = JSON.parse(text, (key, value) => (BLOCKED_KEYS.has(key) ? undefined : value));
+    } catch (e) {
+      throw new Error("That doesn't look like a backup from this app.");
+    }
+    if (!data || typeof data !== "object" || data.app !== appId) {
+      throw new Error("That backup is from a different app.");
+    }
+    if (!Number.isInteger(data.v) || data.v < 1) throw new Error("That backup looks damaged, so nothing was changed.");
+    if (data.v > dataVersion) throw new Error("This backup is from a newer version. Update the app, then try again.");
+    if (!isValid(data)) throw new Error("That backup looks damaged, so nothing was changed.");
+    return data;
+  }
+  function moveCode() {
+    const json = JSON.stringify({ app: "uke-coach", v: 1, textSize: S.textSize, hand: S.hand, tempo: S.tempo, done: S.done.slice() });
+    let bin = "";
+    for (const b of new TextEncoder().encode(json)) bin += String.fromCharCode(b);
+    return MOVE_PREFIX + btoa(bin);
+  }
+  // A pasted code, checked, as fresh settings made from known fields only (or an error with plain words)
+  function readMoveCode(text) {
+    const t = String(text || "").replace(/\s+/g, "");
+    if (!t) throw new Error("Paste the code from your other device first.");
+    if (t.length > MOVE_MAX) throw new Error("That's too long to be a Uke Coach code. Check you copied only the code.");
+    if (!t.startsWith(MOVE_PREFIX)) throw new Error("That code didn't work. Check you copied all of it, starting with " + MOVE_PREFIX);
+    let json;
+    try {
+      const bin = atob(t.slice(MOVE_PREFIX.length));
+      json = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    } catch (e) {
+      throw new Error("That code didn't work. Check you copied all of it.");
+    }
+    const d = parseBackup(json, { appId: "uke-coach", dataVersion: 1, isValid: (x) => !Array.isArray(x) });
+    return {
+      textSize: Object.prototype.hasOwnProperty.call(SIZES, d.textSize) && Number.isInteger(d.textSize) ? d.textSize : 1,
+      hand: d.hand === "left" ? "left" : "right",
+      tempo: okTempo(d.tempo) ? d.tempo : 80,
+      done: cleanDone(d.done),
+    };
+  }
+  let moveReady = null, moveTimer = 0;   // a checked code waiting for the second tap
+  function resetMove() {
+    moveReady = null;
+    clearTimeout(moveTimer);
+    $("moveBring").textContent = "Bring it here";
+  }
+  function wireMove() {
+    $("moveCopy").addEventListener("click", () => {
+      const code = moveCode();
+      const show = () => { $("moveOut").value = code; $("moveShow").hidden = false; $("moveOut").focus(); $("moveOut").select(); };
+      try {
+        navigator.clipboard.writeText(code).then(() => {
+          $("moveShow").hidden = true;
+          toast("Code copied. On your other device, open About, then paste it under Move to another device.");
+        }, show);
+      } catch (e) { show(); }
+    });
+    $("moveIn").addEventListener("input", () => { resetMove(); $("moveErr").hidden = true; });
+    $("moveBring").addEventListener("click", () => {
+      if (moveReady) {
+        Object.assign(S, moveReady);
+        resetMove();
+        $("moveIn").value = "";
+        applySize(S.textSize);
+        applyHand();
+        renderMinis();
+        renderTempo();
+        renderLessons();
+        toast(saveSettings() ? "Done. Your lessons and settings are here now." : "Moved for now, but this device couldn't save it for next time.");
+        return;
+      }
+      try {
+        moveReady = readMoveCode($("moveIn").value);
+      } catch (err) {
+        $("moveErr").textContent = err.message;
+        $("moveErr").hidden = false;
+        return;
+      }
+      $("moveErr").hidden = true;
+      $("moveBring").textContent = "Tap again to replace this device's lessons and settings";
+      moveTimer = setTimeout(resetMove, 10000);
+    });
   }
 
   // ---- start ----
@@ -1135,9 +1717,11 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
     wireInstall();
     wireChords();
     wireSound();
-    wireTuner();
+    wireStrum();
+    wireLearn();
+    wireMove();
     renderAbout();
-    showView("tune");
+    showView("chords");
   } catch (err) {
     $("startError").hidden = false;
   }

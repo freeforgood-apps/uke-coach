@@ -2,6 +2,33 @@
 
 What changed in each version, newest first, and how it was tested.
 
+## 0.4.0 (Dec 3, 2026)
+- **The tuner is gone.** The Tune tab, the mic and Low G are all removed, so the app now opens on Chords with three tabs: Chords, Strum and Learn. The first lesson explains how to tune with a clip-on tuner or a tuner app. If you turned on Low G in 0.3.0, chords now play the standard high G.
+- **Moving pictures.** Pick a chord and its finger dots press on one at a time. Strum or pluck it and the strings shake while they ring. Screens slide in and buttons press in a little. Nothing flashes, and with your device's Reduce Motion setting on, nothing moves by itself.
+- **The Strum tab is here.**
+  - **How to strum:** a moving picture of a finger brushing down and up across the strings, with tips.
+  - **Patterns:** pick one of 4 (all downs, down-ups, down down-up or the island strum) and tap Play. A big arrow moves down and up with the beat, the beat row lights up as you go, and the chord strums along (or turn that off to hear only the beat).
+  - **Speed:** set it from 40 to 160 beats a minute. It's remembered.
+  - **Step by step:** tap through a pattern one strum at a time, with no beat to keep up with.
+  - **Chord-change drill:** switches between two chords every bar and shows the next one, counting down, before it's time.
+- **The Learn tab is here,** with 8 short lessons: meet your uke, hold it, press a string, strum, C and Am, F and G, change chords in time, and your first song.
+  - Each lesson has a moving picture you can pause, plain steps, and **Listen** to hear it read out loud by a voice built into your device.
+  - Tick off each lesson as you go. Your ticks are remembered.
+  - The last lesson is Twinkle, Twinkle, Little Star. **Play along** counts you in with 4 clicks, then strums and lights up each chord in time.
+- **Move to another device,** on the About screen: copy a code on one device and paste it on another (or from Safari to the Home Screen app), and your lessons and settings come along. It asks for a second tap before replacing anything. Nothing is sent anywhere.
+- Tested: 890 browser checks passed in headless Chrome:
+  - **The cut:** no Tune tab, tuner parts, mic code or tuner words are left on any screen, About included, and the mic is never asked for. Settings saved by 0.3.0 (Low G on) still load, play the standard high G, and keep the old field when saving.
+  - **Motion:** with motion on, dots press on 120 ms apart in string order, the strings shake starting as each one sounds when strummed or plucked, and shaking stops on leaving Chords. With Reduce Motion, none of that moves, and there's no slide-in or button press, but the sound still plays. Every moving picture plays and pauses. With Reduce Motion each one waits for Play, and then it moves. Every label in the pictures fits.
+  - **Strum:** each pattern shows the right arrows. At 160, the island strum hits exactly its 6 half beats, down from the G string and up from the A string, 12 ms apart, with a click on each beat and a higher one on 1. Stop, leaving the tab and the app being hidden all silence everything planned. With the chord off, there's only the beat. Speed: the buttons, slider and arrow keys work, it stays between 40 and 160, it's kept after reopening, the beat is spaced by it, and odd saved values fall back. Step by step gives one silent miss or one strum per tap, with no click and the right words. The drill counts "in 2" and "in 1", strums C in bar 1 and Am in bar 2, and says each change for screen readers.
+  - **Learn:** all 8 lessons open with focus on the title, a picture or the song sheet, Listen and Stop, the right next lesson, and Esc back to the same lesson. Reading stops on leaving the lesson or tab, and it picks an English voice that runs on the device when there is one. The Try it buttons go to the right tab and chord, or turn the drill on. Ticks are saved in lesson order, kept after reopening and counted, and odd saved lists fall back. The song counts in with 4 clicks, lights all 24 chord spots in order, strums the right chord at every spot (2 strums each), stops part way, stops when you leave, and says "Nice playing" at the end.
+  - **Move code:** the code holds only lessons and settings, copies on a tap or shows itself to copy by hand, and confirms before changing anything. It applies everything at once, keeps each device's Home Screen choice, and cancels on any edit. 12 kinds of bad code (empty, wrong prefix, bad base64, bad text, another app, a newer version, damaged, too long) each get a plain message and change nothing. Odd values inside a code fall back, and a `__proto__` inside it can't pollute anything.
+  - **Still working from before:** every chord strums exactly its notes, pluck spacing, left-handed (now also on the Strum tab's diagrams), each tab and About (all three ways to close), text size and the Home Screen card (now on Chords) kept, saving under `uke-coach-v1` only, odd saved settings, the privacy lock, and offline use with only Uke Coach's own old copy cleared.
+  - **Keyboard and layout:** the keyboard works across Strum, the lessons and their pictures. On Chords, Strum (idle, and playing the drill), Learn, 6 lessons and About with the move code, at 4 sizes in light and dark, nothing scrolls sideways, spills past the edge, is under 44 px or hides behind the tab bar.
+  - **Planted bugs:** all 10 were caught (dots moving with Reduce Motion, pictures moving with Reduce Motion, the beat going on after leaving Strum, up strums from the wrong string, the drill never changing, ticks not read back, a code applied on the first tap, a newer code let in, the song strumming the next chord early, and a stale privacy lock).
+  - **Accessibility:** the checker found nothing on all 3 tabs, every lesson, About (both ways), About's move code error, Chords with the help open and left-handed on B♭, and Strum with the drill and Step by step, at 4 sizes in light and dark. axe also found nothing in 40 more scans: the drill playing, the song playing along, the move code's confirm step, a ticked lesson, and Reduce Motion.
+  - **Contrast:** computed for 44 color pairs in light, dark and both higher-contrast themes, all 5.14:1 or more.
+  - Not yet run on a real iPhone.
+
 ## 0.3.0 (Dec 3, 2026)
 - The Tune tab is here. Tap **Listen**, allow the mic, and pluck a string. Uke Coach names the string and tells you in plain words if it's a bit low, a bit high or in tune, and whether to tighten or loosen it. A needle shows how close you are.
 - **Auto** finds the nearest string. If a string is far out of tune, like new strings, pick it (G, C, E or A) so the tuner measures against that one.
