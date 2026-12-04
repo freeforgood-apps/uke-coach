@@ -79,14 +79,12 @@ So far (stage 1) only `textSize` and `installDone` are used. Each stage adds its
 
 - **0.1.1 (stage 1, the shell) is live** at https://freeforgood-apps.github.io/uke-coach/ (Pages on, from main, / (root); HTTPS enforced). Not shared yet. It installs, works offline, follows light and dark, keeps clear of the notch and Home bar (safe areas), shows its version on the About screen, and has the privacy lock on. Four bottom tabs say what's coming; About has text size, Home Screen steps and the About card.
 - **Tested** (CHANGELOG.md has the details): 194 headless Chrome checks passed (0.1.1), 4 of 4 planted bugs were caught, the accessibility checker was clean on all 4 tabs and About at 4 sizes in light and dark, and contrast was computed for 52 color pairs (all pass).
-- **Not tested yet:** a real iPhone (safe areas, Add to Home Screen, offline), and the Android Install button (headless Chrome never offers one).
+- **Checked on the owner's iPhone** (Dec 3, 2026, live site, 0.1.1): added to the Home Screen, it opens full screen with its own icon, and it opens offline in light and dark mode. Stage 1's Done when lines passed and are retired (both need a real phone, so they don't become tests).
+- **Not tested yet:** VoiceOver on a real iPhone, and the Android Install button (headless Chrome never offers one).
 - **Tags:** `v0.1.0` and `v0.1.1` are on GitHub (added by the "Tag new versions" workflow; both runs passed).
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
 ## Next up
 
-- **Stage 1: the owner's quick check on an iPhone, on the live site:**
-  1. Added to the Home Screen, it opens full screen with its own icon.
-  2. With Wi-Fi and data off, it still opens, in light and dark mode.
-- **Stage 2: Chords,** with left-handed mode. Bring in the toolkit's `el()` for anything built from data, and add `hand` to the saved settings.
+- **Stage 2: Chords,** with left-handed mode. Draft its Done when lines first. Bring in the toolkit's `el()` for anything built from data, and add `hand` to the saved settings.
