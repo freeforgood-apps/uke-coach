@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BF6nZL8mbxMiodo55CCZvXEs2cRgzCRDeo1OIo5lj6o='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9McPh/CmA0XeKGdaRN02NgtDO3vznsuUNGXLjIrYU28='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="A free ukulele coach: tune up, find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
@@ -314,7 +314,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 "use strict";
 (() => {
   // ---- settings ----
-  const APP_VERSION = "0.1.0";
+  const APP_VERSION = "0.1.1";
   const KEY = "uke-coach-v1";   // the one name this app saves under, so it never touches another app's data
   const FEEDBACK_EMAIL = "freeforgood-apps+uke@proton.me";
   const TABS = ["tune", "chords", "strum", "learn"];
@@ -380,7 +380,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
     aboutOpener = opener;
     showView("about");
     const head = $(headId || "aboutHead");
-    head.scrollIntoView({ block: "start" });
+    if (headId) head.scrollIntoView({ block: "start" });   // jump to that part; otherwise stay at the top, with Back in view
     head.focus({ preventScroll: true });
   }
   function closeAbout() {

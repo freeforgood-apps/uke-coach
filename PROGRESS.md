@@ -51,7 +51,7 @@ What it saves, under `uke-coach-v1`:
 { "v": 1, "hand": "right", "tuning": "standard", "tempo": 80, "textSize": 1, "installDone": false, "done": [] }
 ```
 
-So far (0.1.0) only `textSize` and `installDone` are used. Each stage adds its own fields, each checked when read.
+So far (stage 1) only `textSize` and `installDone` are used. Each stage adds its own fields, each checked when read.
 
 ### Security plan review
 
@@ -76,15 +76,16 @@ So far (0.1.0) only `textSize` and `installDone` are used. Each stage adds its o
 
 ## Where things stand (Dec 3, 2026)
 
-- **0.1.0 (stage 1, the shell) is built and saved here.** Not shared yet. It installs, works offline, follows light and dark, keeps clear of the notch and Home bar (safe areas), shows its version on the About screen, and has the privacy lock on. Four bottom tabs say what's coming; About has text size, Home Screen steps and the About card.
-- **Tested** (CHANGELOG.md has the details): 193 headless Chrome checks passed, 4 of 4 planted bugs were caught, the accessibility checker was clean on all 4 tabs and About at 4 sizes in light and dark, and contrast was computed for 52 color pairs (all pass).
+- **0.1.1 (stage 1, the shell) is live** at https://freeforgood-apps.github.io/uke-coach/ (Pages on, from main, / (root); HTTPS enforced). Not shared yet. It installs, works offline, follows light and dark, keeps clear of the notch and Home bar (safe areas), shows its version on the About screen, and has the privacy lock on. Four bottom tabs say what's coming; About has text size, Home Screen steps and the About card.
+- **Tested** (CHANGELOG.md has the details): 194 headless Chrome checks passed (0.1.1), 4 of 4 planted bugs were caught, the accessibility checker was clean on all 4 tabs and About at 4 sizes in light and dark, and contrast was computed for 52 color pairs (all pass).
 - **Not tested yet:** a real iPhone (safe areas, Add to Home Screen, offline), and the Android Install button (headless Chrome never offers one).
-- **Tags:** `v0.1.0` is on GitHub (added by the "Tag new versions" workflow; its run passed).
+- **Tags:** `v0.1.0` is on GitHub (added by the "Tag new versions" workflow; its run passed). `v0.1.1` should follow this push; check its run.
+- **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
+- **Open code scanning alert:** "Bad HTML filtering regexp" in `rebuild.py` (the `<script>` pattern). A false alarm: it only finds the app's own inline scripts to fingerprint them, the same pattern as the toolkit's `lock.py`, and Ownsight has the same open alert. Waiting on the owner's call.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
 ## Next up
 
-- After this push: turn on Pages (Settings → Pages → Deploy from a branch, main, / (root) → Save, then Enforce HTTPS).
 - **Stage 1: the owner's quick check on an iPhone, on the live site:**
   1. Added to the Home Screen, it opens full screen with its own icon.
   2. With Wi-Fi and data off, it still opens, in light and dark mode.

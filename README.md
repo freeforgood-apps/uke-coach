@@ -4,7 +4,7 @@ A free ukulele coach: tune up, find chords, strum along and learn the basics. Wo
 
 **Open the app:** https://freeforgood-apps.github.io/uke-coach/
 
-**Early test version (0.1.0).** The frame of the app is in place: it installs, works offline and follows light and dark mode. The chord finder comes in the next update, then the tuner, strumming and lessons. A self-test page you can run yourself comes with the first full release.
+**Early test version (0.1.1).** The frame of the app is in place: it installs, works offline and follows light and dark mode. The chord finder comes in the next update, then the tuner, strumming and lessons. A self-test page you can run yourself comes with the first full release.
 
 ## Who it's for
 
@@ -34,6 +34,7 @@ Results are tied to the version and date they were run. When the app changes, th
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 0.1.1 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: phone, small phone with extra large text, iPad and desktop sizes, in light and dark | ✓ Passed, 194 automated checks |
 | 0.1.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: phone, small phone with extra large text, iPad and desktop sizes, in light and dark | ✓ Passed, 193 automated checks |
 
 **What the automated checks cover:** the page loads with no errors; the privacy lock blocks outside requests, outside images and added scripts; each tab shows only its own screen; About opens and closes by tap, Back and Esc, with focus going back where it came from; the keyboard reaches every button; the Home Screen card and text size are kept after a reload; damaged or odd saved settings fall back safely; it still works when the device won't save; everything saves under the app's one name; it opens offline in light and dark with the version shown; an update clears only Uke Coach's own old offline copy; and nothing scrolls sideways or hides behind the tab bar. The accessibility checker (WCAG 2.2 AA) found nothing on all 4 tabs and the About screen, at 4 sizes in light and dark.

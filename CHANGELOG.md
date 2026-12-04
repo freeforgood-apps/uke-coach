@@ -2,6 +2,10 @@
 
 What changed in each version, newest first, and how it was tested.
 
+## 0.1.1 (Dec 3, 2026)
+- About now opens at the top, so the Back button and the About button stay in view. Before, it scrolled them just off the screen.
+- Tested: 194 browser checks passed in headless Chrome (the 193 from 0.1.0, plus a new one: About opens at the top with Back in view, which 0.1.0 fails). The accessibility checker found nothing on all 4 tabs and the About screen (opened both ways) at 4 sizes in light and dark. Contrast unchanged: 52 color pairs, all 5.1:1 or more. Not yet run on a real iPhone.
+
 ## 0.1.0 (Dec 3, 2026)
 - First version, for testing the frame of the app (stage 1). Not shared yet.
 - Installs to the Home Screen with its own ukulele icon, opens full screen, works offline after the first visit, and follows light and dark mode. It's built to fit around the notch and the Home bar.
