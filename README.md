@@ -40,6 +40,7 @@ Results are tied to the version and date they were run. When the app changes, th
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.0.1 | Dec 3, 2026 | Safari (WebKit engine) on a real iPhone, in the Home Screen app, with Reduce Motion on (the owner's run of the self-test) | ✓ Passed, 607 self-test checks in 10.4 seconds |
 | 1.0.1 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: the self-test at phone (light), small phone (dark) and desktop sizes | ✓ Passed, 614 self-test checks each run, 3 of 3 planted bugs caught in the new saving code |
 | 1.0.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: the self-test at phone (light), small phone (dark) and desktop sizes, and again with Reduce Motion on and as a Home Screen app | ✓ Passed, 613 self-test checks each run, 20 of 20 planted bugs caught |
 | 0.4.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: phone, small phone with extra large text, iPad with large text and desktop sizes, in light and dark, with motion on and with Reduce Motion | ✓ Passed, 890 browser checks |

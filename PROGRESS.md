@@ -96,8 +96,8 @@ Each field is checked when read.
 
 - **1.0.1 is live:** saving keeps ticks for lessons this version doesn't know. 1.0.0 was the first full release: the self-test (About → Run the self-test) and no more "early test version". Not shared yet.
 - **Tested** (CHANGELOG.md has the details): in 1.0.1, the self-test passed at 3 sizes, 614 checks each, and caught 3 of 3 bugs planted in the new saving code. In 1.0.0, it passed with Reduce Motion on and as a Home Screen app too, and caught 20 of 20 planted bugs. The accessibility checker found nothing on every screen, every lesson and the self-test page, and axe found nothing on the self-test's report and the playing, confirm and Reduce Motion states. The 0.4.0 checks that lived outside the repo are now in the self-test.
-- **Checked on the owner's iPhone:** stage 1 (0.1.1) and stage 2 (0.2.0) passed on Dec 3, 2026. Stage 3's check was dropped with the tuner. 0.4.0's check was folded into 1.0.0's (owner's call, Dec 3, 2026), below.
-- **Not tested yet:** the self-test, VoiceOver and the Listen voice on a real iPhone, and the Android Install button (headless Chrome never offers one).
+- **Checked on the owner's iPhone:** stage 1 (0.1.1) and stage 2 (0.2.0) passed on Dec 3, 2026. Stage 3's check was dropped with the tuner. 0.4.0's check was folded into 1.0.0's (owner's call, Dec 3, 2026), below. 1.0.1's self-test passed on the owner's iPhone, in the Home Screen app with Reduce Motion on (Dec 3, 2026: 607 checks in 10.4 seconds).
+- **Not tested yet:** VoiceOver and the Listen voice on a real iPhone, and the Android Install button (headless Chrome never offers one).
 - **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v1.0.0` and `v1.0.1` are on GitHub (added by the "Tag new versions" workflow; every run passed).
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
@@ -105,7 +105,7 @@ Each field is checked when read.
 ## Next up
 
 - **The 1.0 iPhone check** (on the live site, in the Home Screen app, with 0.4.0's lines folded in; 1.0.1 is live now). Done when:
-  1. In About, tap Run the self-test: it taps through Uke Coach by itself, silently, shows PASSED with a report you can copy or email, and your ticks and settings are still there after.
+  1. In About, tap Run the self-test: it taps through Uke Coach by itself, silently, shows PASSED with a report you can copy or email, and your ticks and settings are still there after. (PASSED on the owner's iPhone, Dec 3, 2026; still to confirm: ticks and settings still there.)
   2. About says Version 1.0.1 with no "early test version", and it still opens offline from the Home Screen.
   3. The app opens on Chords with 3 tabs (Chords, Strum, Learn), and nothing about a tuner or the mic is left, About included.
   4. Tap a chord: the finger dots press on one at a time. Tap Strum it: the strings shake while it rings. With Reduce Motion on, it all stays still and still works.
