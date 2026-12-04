@@ -88,7 +88,7 @@ So far (stage 2) `textSize`, `installDone` and `hand` are used. Each stage adds 
 - **Tested** (CHANGELOG.md has the details): 761 headless Chrome checks passed, 6 of 6 planted bugs were caught, the accessibility checker was clean on all 4 tabs, About, Chords with the help open and Chords left-handed, at 4 sizes in light and dark, and contrast was computed for 40 new color pairs (all 5.1:1 or more). The stage 2 checks live outside the repo for now; the chord checks (notes, fingers against the chart, pitch) go into the self-test at stage 6.
 - **0.1.1 (stage 1)** passed the owner's iPhone check (Dec 3, 2026): Home Screen, full screen, own icon, offline in light and dark.
 - **Not tested yet:** 0.2.0 on a real iPhone (sound, silent mode, the Done when lines below), VoiceOver on a real iPhone, and the Android Install button (headless Chrome never offers one).
-- **Tags:** `v0.1.0` and `v0.1.1` are on GitHub (added by the "Tag new versions" workflow; both runs passed).
+- **Tags:** `v0.1.0`, `v0.1.1` and `v0.2.0` are on GitHub (added by the "Tag new versions" workflow; every run passed).
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
