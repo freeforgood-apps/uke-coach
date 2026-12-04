@@ -90,11 +90,11 @@ Each field is checked when read.
 
 ## Where things stand (Dec 3, 2026)
 
-- **0.4.0 is pushed.** No Tune tab; moving fingers and strings on Chords; the Strum tab with how to strum, 4 patterns, the moving arrow, the beat, speed, Step by step and the chord-change drill; 8 lessons with moving pictures, Listen, ticks and a Twinkle, Twinkle play-along; the move code on About. Not shared yet.
+- **0.4.0 is live.** No Tune tab; moving fingers and strings on Chords; the Strum tab with how to strum, 4 patterns, the moving arrow, the beat, speed, Step by step and the chord-change drill; 8 lessons with moving pictures, Listen, ticks and a Twinkle, Twinkle play-along; the move code on About. Not shared yet.
 - **Tested** (CHANGELOG.md has the details): 890 headless Chrome checks, 10 of 10 planted bugs caught, the accessibility checker clean on every screen and lesson (plus 40 axe scans of playing and Reduce Motion states), and contrast computed for 44 color pairs (all 5.14:1 or more). The checks live outside the repo for now; they go into the self-test at stage 6.
 - **Checked on the owner's iPhone:** stage 1 (0.1.1) and stage 2 (0.2.0) passed on Dec 3, 2026. Stage 3's check was dropped with the tuner. 0.4.0 is waiting on the check below.
 - **Not tested yet:** VoiceOver and the Listen voice on a real iPhone, and the Android Install button (headless Chrome never offers one).
-- **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0` and `v0.3.0` are on GitHub (added by the "Tag new versions" workflow; every run passed). `v0.4.0` comes from the same workflow when this version reaches main.
+- **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0` and `v0.4.0` are on GitHub (added by the "Tag new versions" workflow; every run passed).
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
