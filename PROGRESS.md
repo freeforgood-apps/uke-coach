@@ -93,11 +93,11 @@ So far (stage 3) `textSize`, `installDone`, `hand` and `tuning` (`"standard"` or
 
 ## Where things stand (Dec 3, 2026)
 
-- **0.3.0 (stage 3, Tuner) is pushed.** Listen with a needle and plain words, Auto or a picked string, Tune by ear with each string's note, and a Low G switch saved as `tuning` and used by Chords too. About now says how the mic is used. Not shared yet.
+- **0.3.0 (stage 3, Tuner) is live.** Listen with a needle and plain words, Auto or a picked string, Tune by ear with each string's note, and a Low G switch saved as `tuning` and used by Chords too. About now says how the mic is used. Not shared yet.
 - **Tested** (CHANGELOG.md has the details): 554 headless Chrome checks with a stand-in mic playing plucked strings, 8 tuner logic tests (390 plucks, worst 0.06 cents), 8 of 8 planted bugs caught, the accessibility checker clean on every screen including Tune listening and with a mic problem, and contrast computed for 36 color pairs (all 5.46:1 or more). The stage 2 and 3 checks live outside the repo for now; the chord and tuner checks go into the self-test at stage 6.
 - **Checked on the owner's iPhone:** stage 2 (0.2.0) and stage 1 (0.1.1) passed on Dec 3, 2026. Stage 3 is waiting on the check below.
 - **Not tested yet:** the mic on a real iPhone (in Safari and the Home Screen app), VoiceOver on a real iPhone, and the Android Install button (headless Chrome never offers one).
-- **Tags:** `v0.1.0`, `v0.1.1` and `v0.2.0` are on GitHub (added by the "Tag new versions" workflow; every run passed). `v0.3.0` comes from the same workflow when this version reaches main.
+- **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0` and `v0.3.0` are on GitHub (added by the "Tag new versions" workflow; every run passed).
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
