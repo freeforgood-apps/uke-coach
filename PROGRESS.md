@@ -31,7 +31,7 @@
 - **Saving keeps fields it doesn't know,** so an older open copy can't wipe a newer version's settings. `__proto__`, `constructor` and `prototype` are never copied.
 - **Look:** koa brown and warm gold, so it's told apart from Till Payday's teal and Ownsight's terracotta. The icon is a dark brown ukulele on gold. Same built-in fonts as Till Payday and Ownsight.
 - **CodeQL's "Bad HTML filtering regexp" on `rebuild.py` is a false positive** (dismissed Dec 3, 2026, in this repo and Ownsight's). The `<script>` pattern only finds the app's own inline scripts to fingerprint them for the privacy lock; no outside HTML goes through it, and the toolkit's `lock.py` uses the same one. CodeQL opens a new alert when that line moves, so dismiss it the same way ("False positive", with that reason).
-- **`el()` came in with stage 2,** with `svgEl()`, its twin for drawings. The self-test link in About comes with stage 6.
+- **`el()` came in with stage 2,** with `svgEl()`, its twin for drawings. The self-test link in About came with 1.0.0.
 - **Chords in v1:** the 13 common ones (owner's pick, Dec 3, 2026): C, Am, F and G under "Start with these", then G7, C7, A7, D, Dm, Em, A, E7 and B♭. D7 is left out for now: charts show different shapes for it, most with a barre.
 - **Fingerings were checked** against a published chord chart (muted.io, Dec 2026). The tests check every chord strums exactly its notes.
 - **Tapping a chord only shows it** (owner's pick): Strum and Pluck play it, so browsing in public stays quiet.
@@ -49,6 +49,10 @@
 - **Lessons:** 8, from meeting the uke to a first song, each with a moving picture (the song has its sheet instead), steps, Listen and a Try it button where it fits. "I've done this lesson" saves its name in `done`, in lesson order. Lesson names never change, or people lose their ticks.
 - **Listen works like Study Coach's** (`speechSynthesis`, rate 0.95, en-US), and it picks an English voice that runs on the device when there is one, since some browsers also offer voices from a server. It stops on leaving the lesson, the tab or the app.
 - **First song: Twinkle, Twinkle, Little Star** (owner's pick, Dec 3, 2026): words by Jane Taylor, 1806. C, F, G and Am, 2 down strums per chord. Am sits under "world so" and "in the", where the tune's E fits it. Play along gives 4 clicks first, then strums and lights each chord in time, at the Strum tab's speed.
+- **The self-test checks what the app does, not a copy of its logic** (1.0.0). Unlike Ownsight's, there are no logic markers: the app's working parts sit next to its screens and sound, so the runner taps through the real app (on its own storage) and writes down every sound it asks for. Then it checks the chords, notes and timing against its own chord chart, note-frequency table, patterns and song, written out separately. Checking what's actually played catches more than copying functions out.
+- **The self-test is silent** (the owner's Done when line, Dec 3, 2026). It stands in for Web Audio, the iPhone audio session, read aloud and the clipboard, so nothing plays, nothing is read out and the person's music isn't paused. Its sound stand-in runs on a clock it can speed up, so the song plays along in under 2 seconds with every note's planned time still exact.
+- **The self-test reloads itself** to check saved settings, since the app only reads them when it opens. It keeps its place in session storage (`uke-coach-selftest-v1-run`): a fresh start, the main checks, 9 kinds of saved settings (from 0.1 to 0.4.0, a newer version, damaged, wrong values and booby traps), then the report on a clean page.
+- **The self-test's storage guard puts the real settings back.** If the self-test page ever saved under the real name (`rebuild.py` broken, say), the guard's one text size tap would land in the real settings. It then stops and writes them back exactly as they were. That's the only time the self-test writes to them.
 - **The move code** (owner's idea, Dec 3, 2026): `UKECOACH1:` plus the settings as base64 JSON (`app`, `v`, `textSize`, `hand`, `tempo`, `done`). Whether the Home Screen card was dismissed stays with each device. Pasted codes go through the toolkit's `parseBackup()`, then a fresh object from known fields only, then a two-tap confirm (it resets after 10 seconds or any edit). Copying happens only on a tap; if it's blocked, the code shows to copy by hand. No automatic sync: that would need accounts and a server.
 
 ## The plan
@@ -58,7 +62,7 @@ Bottom tabs: **Chords · Strum · Learn**, plus an About screen.
 - **Chords:** finger diagrams for the common chords, finger numbers, a text version for screen readers, strum or pluck to hear it, and a left-handed flip.
 - **Strum:** how to strum, patterns with a moving arrow and a beat, speed, Step by step, and the chord-change drill.
 - **Learn:** 8 short lessons up to Twinkle, Twinkle, with moving pictures and Listen.
-- **About:** version, official link, privacy promise, the move code, self-test link (stage 6), "a one-person volunteer project, built with help from AI", "not a replacement for a real teacher", and the feedback address.
+- **About:** version, official link, privacy promise, the move code, self-test link, "a one-person volunteer project, built with help from AI", "not a replacement for a real teacher", and the feedback address.
 
 What it saves, under `uke-coach-v1`:
 
@@ -86,25 +90,28 @@ Each field is checked when read.
 2. **Chords** (0.2.0), with left-handed mode.
 3. **Tuner** (0.3.0), removed in 0.4.0 at the owner's request.
 4. and 5. **Strum, Lessons, the move code and motion everywhere** (0.4.0), built in one go at the owner's request.
-6. **Self-test and first release** (app-test-release Part 9).
+6. **Self-test and first release** (1.0.0, app-test-release Part 9).
 
 ## Where things stand (Dec 3, 2026)
 
-- **0.4.0 is live.** No Tune tab; moving fingers and strings on Chords; the Strum tab with how to strum, 4 patterns, the moving arrow, the beat, speed, Step by step and the chord-change drill; 8 lessons with moving pictures, Listen, ticks and a Twinkle, Twinkle play-along; the move code on About. Not shared yet.
-- **Tested** (CHANGELOG.md has the details): 890 headless Chrome checks, 10 of 10 planted bugs caught, the accessibility checker clean on every screen and lesson (plus 40 axe scans of playing and Reduce Motion states), and contrast computed for 44 color pairs (all 5.14:1 or more). The checks live outside the repo for now; they go into the self-test at stage 6.
-- **Checked on the owner's iPhone:** stage 1 (0.1.1) and stage 2 (0.2.0) passed on Dec 3, 2026. Stage 3's check was dropped with the tuner. 0.4.0 is waiting on the check below.
-- **Not tested yet:** VoiceOver and the Listen voice on a real iPhone, and the Android Install button (headless Chrome never offers one).
-- **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0` and `v0.4.0` are on GitHub (added by the "Tag new versions" workflow; every run passed).
+- **1.0.0 is the first full release:** the self-test (About → Run the self-test) and no more "early test version". Everything from 0.4.0 is unchanged. Not shared yet.
+- **Tested** (CHANGELOG.md has the details): the self-test passed at 3 sizes, 613 checks each, and again with Reduce Motion on and as a Home Screen app. 20 of 20 planted bugs were caught. The accessibility checker found nothing on every screen, every lesson and the self-test page, and axe found nothing on the self-test's report and the playing, confirm and Reduce Motion states. The 0.4.0 checks that lived outside the repo are now in the self-test.
+- **Checked on the owner's iPhone:** stage 1 (0.1.1) and stage 2 (0.2.0) passed on Dec 3, 2026. Stage 3's check was dropped with the tuner. 0.4.0's check was folded into 1.0.0's (owner's call, Dec 3, 2026), below.
+- **Not tested yet:** the self-test, VoiceOver and the Listen voice on a real iPhone, and the Android Install button (headless Chrome never offers one).
+- **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0` and `v0.4.0` are on GitHub (added by the "Tag new versions" workflow; every run passed). `v1.0.0` is added by the workflow when this version reaches main.
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
 ## Next up
 
-- **0.4.0's iPhone check** (on the live site, in the Home Screen app). Done when:
-  1. The app opens on Chords with 3 tabs (Chords, Strum, Learn), and nothing about a tuner or the mic is left, About included.
-  2. Tap a chord: the finger dots press on one at a time. Tap Strum it: the strings shake while it rings. With Reduce Motion on, it all stays still and still works.
-  3. Pick a pattern and tap Play: the big arrow moves down and up with the beat and the chord strums along. Slide the tempo and it speeds up or slows down. Step by step lets you tap through it with no timing.
-  4. How to strum shows a hand moving across the strings. In the chord-change drill, it shows which chord is next before it changes.
-  5. Open a lesson: its moving picture plays, Pause stops it, Listen reads it out loud, and "I've done this lesson" is still ticked after reopening.
-  6. Copy the move code in Safari, paste it into the Home Screen app, and your lessons and settings come along.
-- **Stage 6: self-test and first release.** Draft its Done when lines first.
+- **1.0.0's iPhone check** (on the live site, in the Home Screen app, with 0.4.0's lines folded in). Done when:
+  1. In About, tap Run the self-test: it taps through Uke Coach by itself, silently, shows PASSED with a report you can copy or email, and your ticks and settings are still there after.
+  2. About says Version 1.0.0 with no "early test version", and it still opens offline from the Home Screen.
+  3. The app opens on Chords with 3 tabs (Chords, Strum, Learn), and nothing about a tuner or the mic is left, About included.
+  4. Tap a chord: the finger dots press on one at a time. Tap Strum it: the strings shake while it rings. With Reduce Motion on, it all stays still and still works.
+  5. Pick a pattern and tap Play: the big arrow moves down and up with the beat and the chord strums along. Slide the tempo and it speeds up or slows down. Step by step lets you tap through it with no timing.
+  6. How to strum shows a hand moving across the strings. In the chord-change drill, it shows which chord is next before it changes.
+  7. Open a lesson: its moving picture plays, Pause stops it, Listen reads it out loud, and "I've done this lesson" is still ticked after reopening.
+  8. Copy the move code in Safari, paste it into the Home Screen app, and your lessons and settings come along.
+- Then record the iPhone results (and the self-test's report) in CHANGELOG.md, this file and README.md's **Tested on** table.
+- **Before adding a lesson in a later version:** saving keeps only the lesson names this version knows (`cleanDone()`), so an older copy still open somewhere (offline, say) would drop a newer lesson's tick when it saves. Keep unknown names in `done` first, and add a self-test check for it.

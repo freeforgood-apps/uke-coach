@@ -1,5 +1,5 @@
-// Uke Coach offline support (version 0.4.0)
-const CACHE = "uke-coach-0.4.0";
+// Uke Coach offline support (version 1.0.0)
+const CACHE = "uke-coach-1.0.0";
 const PREFIX = "uke-coach-";   // only caches with this prefix are ever cleared; other apps on this site keep theirs
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png"];
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tj+zUk0kQ3JQGhEhYqxE6V/RYMJ2aZ6JQxftyt+nMNI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ru8WOfkXKzJMHheJ/iWqCFwcXl1mvVbQ0WdjFZmwwvM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="A free ukulele coach: find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
@@ -407,6 +407,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
         <button class="ghost" type="button" id="installHow">Show me how</button>
         <button class="ghost" type="button" id="installDone">Got it</button>
       </div>
+    </div>
   </section>
 
   <section class="panel" id="view-strum" aria-labelledby="head-strum" hidden>
@@ -535,6 +536,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
       <p>Uke Coach is a practice helper. It's not a replacement for a real teacher.</p>
       <p>A one-person volunteer project, built with help from AI.</p>
       <p>Official link: <a href="https://freeforgood-apps.github.io/uke-coach/">freeforgood-apps.github.io/uke-coach</a></p>
+      <p>Something not working right? <a id="selfTestLink" href="selftest.html" target="_blank" rel="noopener noreferrer">Run the self-test</a>. It taps through Uke Coach in this browser, silently, on its own separate storage, so your lessons and settings aren't touched. Then it shows a report you can send in.</p>
       <p>Ideas or problems? <a id="aboutMail" href="mailto:freeforgood-apps+uke@proton.me">freeforgood-apps+uke@proton.me</a></p>
     </div>
   </section>
@@ -560,7 +562,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
 "use strict";
 (() => {
   // ---- settings ----
-  const APP_VERSION = "0.4.0";
+  const APP_VERSION = "1.0.0";
   const KEY = "uke-coach-v1";   // the one name this app saves under, so it never touches another app's data
   const FEEDBACK_EMAIL = "freeforgood-apps+uke@proton.me";
   const TABS = ["chords", "strum", "learn"];
@@ -770,7 +772,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
 
   // ---- About ----
   function renderAbout() {
-    $("aboutVersion").textContent = "A free ukulele coach · Version " + APP_VERSION + " (early test version)";
+    $("aboutVersion").textContent = "A free ukulele coach · Version " + APP_VERSION;
     $("aboutMail").href = "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent("Uke Coach feedback (v" + APP_VERSION + ")");
   }
 

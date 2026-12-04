@@ -4,4 +4,4 @@ Found a problem? Please report it privately with the "Report a vulnerability" bu
 
 This app keeps your data on your device and doesn't send it anywhere.
 
-Last checked: 2026-12-03 (version 0.1.0)
+Last checked: 2026-12-03 (version 1.0.0, release check)
