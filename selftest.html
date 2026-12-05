@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UkaH60goPxpYVlKB9LW9wyYje+pmrQrTjDp2Wrno1mI=' 'sha256-N7vPb+6x8j/Vn0fUrORPvQUBYuRV21Kha4Fw/XjImRs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RiF8hP9jH3yhHbAUtG68TNM7Gzmas9/6zxBKm7JEGd8=' 'sha256-Sal8zI1kUhhRYuvhPsEVtHWhXrWReGEV9sYfxXEeX8c='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="A free ukulele coach: find chords, strum along and learn the basics. Works offline. No ads, nothing sent anywhere.">
 <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
@@ -218,6 +218,8 @@ input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); o
 .scene .hole { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
 .scene .str { stroke: var(--ink); stroke-width: 2; }
 .scene .str.thin { stroke-width: 1.2; }
+.scene .str.on { stroke: var(--accent); stroke-width: 3; }
+.scene .lift { opacity: 0; }
 .scene .fret { stroke: var(--muted); stroke-width: 2; }
 .scene .ink { fill: var(--ink); }
 .scene .acc { fill: var(--accent); }
@@ -308,6 +310,19 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
 .mini { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .mini svg { width: 5.5rem; height: auto; }
 .mini p { font-weight: 700; }
+/* Techniques: how to do each one, the finger letters under the arrows, the triplet's 12 thirds, and fingerpicking's strings */
+.techhow { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+.techhow h4 { font: 700 1rem/1.3 var(--f-body); margin: 0; }
+.beats.three { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (min-width: 40rem) { .beats.three { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+.beats .tag { font: 700 0.75rem/1 var(--f-body); color: var(--muted); min-height: 0.75rem; }
+.beats li.now .tag { color: var(--on-accent); }
+.beatkey { color: var(--muted); font-size: 0.875rem; font-weight: 700; }
+.bigarrow .pstr { stroke: var(--muted); stroke-width: 2; }
+.bigarrow .pstr.on { stroke: var(--accent); stroke-width: 4; }
+.bigarrow .plab { fill: var(--muted); font-family: var(--f-body); font-weight: 700; }
+.bigarrow .plab.on { fill: var(--ink); }
+.bigarrow.picking .track, .bigarrow.picking .arrowg, .bigarrow:not(.picking) .pickg { display: none; }
 .mini.next p { color: var(--muted); }
 
 /* Learn: the lesson list, a lesson, the song sheet and the move code */
@@ -420,8 +435,16 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     <div class="card" id="alongCard">
       <h3 class="subhead" id="patHead">Pattern</h3>
       <div class="pills" id="pats" role="group" aria-labelledby="patHead"></div>
+      <h3 class="subhead" id="techHead">Techniques</h3>
+      <div class="pills" id="techs" role="group" aria-labelledby="techHead"></div>
+      <div class="techhow" id="techHow" hidden>
+        <h4 id="techTitle"></h4>
+        <div class="loopslot" id="techLoop"></div>
+        <ol class="tips" id="techSteps"></ol>
+      </div>
       <p class="patwords" id="patWords"></p>
       <ol class="beats" id="beats" aria-hidden="true"></ol>
+      <p class="beatkey" id="beatKey" aria-hidden="true" hidden></p>
       <div class="stage">
         <svg class="bigarrow" id="bigArrow" viewBox="0 0 80 120" aria-hidden="true" focusable="false"></svg>
         <div class="nowchord">
@@ -441,6 +464,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
         </div>
       </div>
       <label class="toggle"><input type="checkbox" id="stepMode"><span><b>Step by step</b><small>No beat to keep up with. Tap Next strum to move through the pattern at your own pace.</small></span></label>
+      <label class="toggle"><input type="checkbox" id="swing"><span><b>Swing feel</b><small>A bouncy long-short beat: each down lasts about twice as long as the up after it. The triplet strum already rolls in threes, so it stays the same.</small></span></label>
       <label class="toggle"><input type="checkbox" id="hearChord" checked><span><b>Play the chord</b><small>Strums the chord along with you. Turn it off to hear only the beat.</small></span></label>
     </div>
     <div class="card">
@@ -562,7 +586,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
 "use strict";
 (() => {
   // ---- settings ----
-  const APP_VERSION = "1.0.1";
+  const APP_VERSION = "1.1.0";
   const KEY = "uke-coach-selftest-v1";   // the one name this app saves under, so it never touches another app's data
   const FEEDBACK_EMAIL = "freeforgood-apps+uke@proton.me";
   const TABS = ["chords", "strum", "learn"];
@@ -958,14 +982,15 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     }
     return actx;
   }
-  function playNote(ctx, freq, when, ring = RING, level = 1) {
+  // bright: the pluck starts at this many times the note's pitch (8 for a fingertip, 12 for a nail, lower for a thumb or a muted string)
+  function playNote(ctx, freq, when, ring = RING, level = 1, bright = 8) {
     const osc = ctx.createOscillator();
     osc.setPeriodicWave(wave);
     osc.frequency.value = freq;
     const tone = ctx.createBiquadFilter();   // the bright pluck mellows as it rings
     tone.type = "lowpass";
-    tone.frequency.setValueAtTime(Math.min(freq * 8, 12000), when);
-    tone.frequency.exponentialRampToValueAtTime(freq * 2, when + 0.8);
+    tone.frequency.setValueAtTime(Math.min(freq * bright, 12000), when);
+    tone.frequency.exponentialRampToValueAtTime(freq * Math.min(2, bright), when + 0.8);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, when);
     g.gain.linearRampToValueAtTime(0.32 * level, when + 0.004);
@@ -1017,6 +1042,22 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     if (up) fs.reverse();
     fs.forEach((f, k) => playNote(ctx, f, when + k * 0.012, ring, up ? 0.7 : 1));
   }
+  // Any stroke at a set time (STROKES, in the strum section): a plain down or up strum, a technique's strum, or one plucked string
+  const FAN_GAP = 0.035;    // seconds between fingers in a fan strum
+  const PICK_LEVEL = 0.9;   // a plucked string, a little softer than a strum
+  function strokeAt(ctx, ch, when, kind, ring) {
+    const s = strokeOf(kind);
+    if (!s) return;
+    if (s.dir === "pluck") { playNote(ctx, noteFreq(OPEN_NOTES[s.string] + ch.frets[s.string]), when, ring, PICK_LEVEL); return; }
+    if (kind === "D" || kind === "U") { strumAt(ctx, ch, when, kind === "U", ring); return; }
+    const fs = chordFreqs(ch);
+    if (s.dir === "up") fs.reverse();
+    const rolls = s.fan || 1;   // a fan strum is 4 quick strums, one per finger, getting louder
+    for (let j = 0; j < rolls; j++) {
+      const level = (s.level || 1) * (rolls > 1 ? 0.55 + 0.15 * j : 1);
+      fs.forEach((f, k) => playNote(ctx, f, when + j * FAN_GAP + k * (s.gap || 0.012), s.ring ? Math.min(ring, s.ring) : ring, level, s.bright || 8));
+    }
+  }
   // The beat: a short tick, higher on beat 1
   function playClick(ctx, when, accent) {
     const osc = ctx.createOscillator();
@@ -1048,16 +1089,84 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     });
   }
 
-  // ---- strum: patterns, the beat, the moving arrow and the chord-change drill ----
-  // A pattern is 8 slots, one for each half beat (1 and 2 and 3 and 4 and): D down, U up, - a miss (the hand still moves).
+  // ---- strum: patterns, techniques, the beat, the moving arrow and the chord-change drill ----
+  // A pattern is one bar of slots: 8 half beats (1 and 2 and 3 and 4 and), or 12 thirds of a beat for the triplet strum
+  // (1 and a, 2 and a …). Each slot is a stroke from STROKES, "-" for a miss (the hand still moves), or 0 to 3 to pluck one
+  // string (G, C, E, A). The 4 rhythms use plain down and up strums. Techniques bring their own strokes, steps and picture.
+  // Pattern ids never change (the self-test and lessons find them by id). Nothing here is saved.
   const PATTERNS = [
     { id: "downs", name: "All downs", slots: "D-D-D-D-", words: "Down, down, down, down" },
     { id: "downups", name: "Down-ups", slots: "DUDUDUDU", words: "Down up, down up, down up, down up" },
     { id: "dddu", name: "Down, down-up", slots: "D-DUD-DU", words: "Down, down up, down, down up" },
     { id: "island", name: "Island strum", slots: "D-DU-UDU", words: "Down, down up, up, down up" },
+    // Techniques, checked against published guides (Dec 2026): thumb, roll and palm-muffled strums (Cool Hand Uke),
+    // the chuck and swing (UkuTabs), palm muting and nail-down, thumbnail-up strumming (Jake Shimabukuro, MasterClass),
+    // the triplet (Ukulele Go) and one finger per string for picking (UkuTabs). The two-nail strum is the owner's own way.
+    { id: "thumb", tech: true, name: "Thumb strum", slots: "T-T-T-T-", words: "Thumb down, thumb down, thumb down, thumb down",
+      steps: ["Brush down across all four strings with the soft pad of your thumb.",
+        "Glide over them gently for a soft, warm sound. Press a little harder to play louder.",
+        "Bring your thumb back up without touching the strings, ready for the next beat."] },
+    { id: "nails", tech: true, name: "Two-nail strum", slots: "N-NnN-Nn", words: "Down, down up, down, down up",
+      steps: ["Angle your middle finger and brush down across the strings with its nail.",
+        "Angle your thumb and brush back up with its nail.",
+        "With a nail both ways, the up strums sound as bright as the downs.",
+        "Move from your wrist and keep it loose."] },
+    { id: "chuck", tech: true, name: "Chuck", slots: "D-XUD-XU", words: "Down, chuck up, down, chuck up",
+      steps: ["Strum down, and as you do, let the side of your hand land on the strings so they stop.",
+        "It should click, not ring. That's a chuck, marked X.",
+        "Chucks often land on beats 2 and 4.",
+        "Lift your hand off again and strum up as normal."] },
+    { id: "palm", tech: true, name: "Palm mute", slots: "MMMMMMMM", words: "Down on every count, 1 and 2 and 3 and 4 and",
+      steps: ["Rest the side of your strumming hand's palm lightly on the strings, just above the bridge.",
+        "Keep it there and strum down with your thumb.",
+        "The notes come out short and muffled. Press lighter for more ring, or harder for less."] },
+    { id: "triplet", tech: true, name: "Triplet strum", per: 3, slots: "DTUDTUDTUDTU", words: "Down, down, up on every beat: finger, thumb, finger",
+      steps: ["Three even strums fill each beat.",
+        "Down with your index finger, keeping your thumb held high.",
+        "Down with your thumb: a little turn of your wrist brings it down.",
+        "Up with your index finger, back to where you started.",
+        "Go slowly at first, then speed up."] },
+    { id: "fan", tech: true, name: "Fan strum", slots: "R-DUR-DU", words: "Fan, down up, fan, down up",
+      steps: ["Curl your fingers in toward your palm.",
+        "Flick them out one after another, little finger first, so each one brushes down across the strings.",
+        "It makes a quick rolling burst, like four strums in a blink.",
+        "Then strum down and up with your index finger as normal."] },
+    { id: "pick", tech: true, name: "Fingerpicking", slots: "01230123", words: "G, C, E, A, then again: thumb, index, middle, ring",
+      steps: ["Give each finger its own string: thumb on G, index on C, middle on E and ring finger on A.",
+        "Rest them on their strings, then lift them just off.",
+        "Pluck one string at a time, from G across to A, and let each one ring.",
+        "Your thumb pushes down through its string. Your fingers pull up toward your palm."] },
   ];
+  // How each stroke sounds and shows. dir: which way the hand goes. arr: its arrow. tag: who plays it, under the arrow
+  // (none means the index finger). say: Step by step's words. pic: the moving picture's caption.
+  // Sound: gap between strings (seconds), level (loudness), bright (see playNote), ring (the longest it rings), fan (strums in one roll).
+  const STROKES = {
+    D: { dir: "down", arr: "↓", say: "down", pic: "Finger down" },
+    U: { dir: "up", arr: "↑", say: "up", pic: "Finger up" },
+    T: { dir: "down", arr: "↓", tag: "T", say: "thumb down", pic: "Thumb down", gap: 0.02, level: 0.75, bright: 3 },
+    N: { dir: "down", arr: "↓", tag: "M", say: "down with your middle fingernail", pic: "Middle fingernail down", bright: 12 },
+    n: { dir: "up", arr: "↑", tag: "T", say: "up with your thumbnail", pic: "Thumbnail up", level: 0.9, bright: 12 },
+    M: { dir: "down", arr: "↓", tag: "PM", say: "down, with your palm resting", pic: "Palm resting, thumb down", gap: 0.02, level: 0.85, bright: 2, ring: 0.2 },
+    X: { dir: "down", arr: "X", say: "chuck, land the side of your hand so the strings stop", pic: "Chuck: the hand lands, the strings stop", gap: 0.006, level: 0.9, bright: 1.5, ring: 0.07 },
+    R: { dir: "down", arr: "↓", tag: "fan", say: "fan, flick your fingers out one after another", pic: "Fan: little finger first", gap: 0.006, fan: 4 },
+  };
+  const PICK_FINGERS = [["thumb", "T"], ["index finger", "I"], ["middle finger", "M"], ["ring finger", "R"]];
+  const KEY_WORDS = { T: "thumb", I: "index finger", M: "middle finger", R: "ring finger", PM: "palm mute", X: "chuck" };
+  function strokeOf(kind) {
+    if (/^[0-3]$/.test(kind)) {
+      const k = Number(kind), [finger, tag] = PICK_FINGERS[k];
+      return { dir: "pluck", string: k, arr: STRINGS[k], tag, say: "pluck the " + STRINGS[k] + " string with your " + finger,
+        pic: finger[0].toUpperCase() + finger.slice(1) + ": " + STRINGS[k] + " string" };
+    }
+    return STROKES[kind] || null;
+  }
   const COUNTS = ["1", "&", "2", "&", "3", "&", "4", "&"];
   const COUNT_WORDS = ["1", "and", "2", "and", "3", "and", "4", "and"];
+  const COUNTS3 = ["1", "&", "a", "2", "&", "a", "3", "&", "a", "4", "&", "a"];
+  const COUNT_WORDS3 = ["1", "and", "a", "2", "and", "a", "3", "and", "a", "4", "and", "a"];
+  function patNow() { return PATTERNS[R.pat]; }
+  function perOf(pat) { return pat.per || 2; }
+  function missUp(slot) { return perOf(patNow()) === 3 ? slot % 3 === 2 : slot % 2 === 1; }   // a miss moves the way the hand goes
   const TEMPO_MIN = 40, TEMPO_MAX = 160;
   const LOOKAHEAD = 0.12;   // seconds of sound planned ahead, so the beat stays steady
   const HOW_TIPS = [
@@ -1067,11 +1176,20 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     "Move from your wrist and keep it loose, like shaking water off your hand.",
     "On a miss, your hand still moves, it just doesn't touch the strings. That keeps you in time.",
   ];
-  const R = { pat: 0, a: "C", b: "Am", drill: false, hear: true, step: false, stepN: 0 };
+  const R = { pat: 0, a: "C", b: "Am", drill: false, hear: true, step: false, stepN: 0, swing: false };
 
   // The player: plans clicks and strums a moment ahead, and updates the screen as each one sounds
   const P = { on: false, timer: 0, raf: 0, nextT: 0, n: 0, end: Infinity, endT: 0, queue: [], plan: null };
-  function slotTime() { return 60 / S.tempo / 2; }
+  // Seconds from slot n to the next: even, or long-short with a swing feel (the down twice as long as the up after it)
+  function slotLen(plan, n) {
+    const beat = 60 / S.tempo, per = plan.per || 2;
+    if (per === 2 && plan.swing && plan.swing()) return n % 2 === 0 ? beat * 2 / 3 : beat / 3;
+    return beat / per;
+  }
+  // How long a stroke rings, from the time between slots: plucked strings ring longer
+  function ringFor(kind, step) {
+    return /^[0-3]$/.test(kind) ? Math.min(1.8, Math.max(0.6, step * 4)) : Math.min(1.4, Math.max(0.35, step * 2.2));
+  }
   function startPlayer(plan) {
     const ctx = audio();
     if (!ctx) { toast("This browser can't play sounds."); return false; }
@@ -1085,16 +1203,17 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
   }
   function planAhead() {
     if (!P.on || !actx) return;
+    const plan = P.plan, len = plan.len || 8, per = plan.per || 2;
     while (P.nextT < actx.currentTime + LOOKAHEAD) {
       if (P.n >= P.end) { if (!P.endT) P.endT = P.nextT; return; }
-      const n = P.n, slot = ((n % 8) + 8) % 8, t = P.nextT;
-      const kind = n < 0 ? "-" : P.plan.slotKind(n);
-      const ch = n < 0 ? null : P.plan.chordAt(n);
-      if (slot % 2 === 0) playClick(actx, t, slot === 0);
-      if (kind !== "-" && ch && P.plan.hear()) strumAt(actx, ch, t, kind === "U", Math.min(1.4, Math.max(0.35, slotTime() * 2.2)));
-      P.queue.push({ t, n, slot, kind, ch });
+      const n = P.n, slot = ((n % len) + len) % len, t = P.nextT, dur = slotLen(plan, n);
+      const kind = n < 0 ? "-" : plan.slotKind(n);
+      const ch = n < 0 ? null : plan.chordAt(n);
+      if (slot % per === 0) playClick(actx, t, slot === 0);
+      if (kind !== "-" && ch && plan.hear()) strokeAt(actx, ch, t, kind, ringFor(kind, 60 / S.tempo / per));
+      P.queue.push({ t, n, slot, kind, ch, dur });
       P.n++;
-      P.nextT += slotTime();
+      P.nextT += dur;
     }
   }
   function drawPlayer() {
@@ -1115,17 +1234,32 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     if (plan && plan.onStop) plan.onStop();
   }
 
-  // The big arrow: down on a down strum, up on an up strum, gray on a miss
+  // The big arrow: down on a down strum, up on an up strum, gray on a miss. Fingerpicking shows the strings instead.
   let arrowAnim = null;
   function drawArrow() {
     const svg = $("bigArrow");
     const g = svgEl("g", { class: "arrowg", id: "arrowG", transform: "translate(40 60)" });
     g.append(svgEl("path", { class: "arrow", d: "M-13 -26h26v20h13L0 26-26 -6h13z" }));
-    svg.replaceChildren(svgEl("rect", { class: "track", x: 22, y: 4, width: 36, height: 112, rx: 18 }), g);
+    svg.replaceChildren(svgEl("rect", { class: "track", x: 22, y: 4, width: 36, height: 112, rx: 18 }), g, svgEl("g", { class: "pickg", id: "pickG" }));
+    drawPickStrings();
+  }
+  // The four strings face on, like the chord diagrams (mirrored for left-handed players). The plucked one lights up.
+  function drawPickStrings() {
+    const order = S.hand === "left" ? [3, 2, 1, 0] : [0, 1, 2, 3];
+    $("pickG").replaceChildren(...order.flatMap((k, i) => {
+      const x = 13 + i * 18;
+      return [svgEl("line", { class: "pstr", x1: x, x2: x, y1: 6, y2: 96, "data-pstr": k }),
+        svgEl("text", { class: "plab", x, y: 114, "font-size": 14, "text-anchor": "middle", "data-pstr": k }, STRINGS[k])];
+    }));
+  }
+  function pluckString(k, secs, userStarted) {
+    for (const x of $("pickG").children) x.classList.toggle("on", Number(x.dataset.pstr) === k);
+    if (k >= 0) motion($("pickG").querySelector("line.on"), SHAKE, { duration: Math.max(300, secs * 1800), easing: "linear" }, userStarted);
   }
   function moveArrow(kind, slot, secs, userStarted) {
-    const svg = $("bigArrow"), g = $("arrowG");
-    const up = kind === "U" || (kind === "-" && slot % 2 === 1);   // a miss moves the way the hand goes
+    const svg = $("bigArrow"), g = $("arrowG"), s = strokeOf(kind);
+    if (s && s.dir === "pluck") { svg.classList.remove("miss"); pluckString(s.string, secs, userStarted); return; }
+    const up = s ? s.dir === "up" : missUp(slot);
     svg.classList.toggle("miss", kind === "-");
     if (arrowAnim) { arrowAnim.cancel(); arrowAnim = null; }
     const turn = up ? " rotate(180)" : "";
@@ -1135,16 +1269,40 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
       { duration: Math.max(120, secs * 900), easing: "ease-in-out", fill: "forwards" }, userStarted);
   }
   function chordForBar(bar) { return chordById(R.drill && bar % 2 === 1 ? R.b : R.a); }
+  let techLoop = null, techShown = "";
   function renderBeats() {
-    const pat = PATTERNS[R.pat];
-    $("beats").replaceChildren(...COUNTS.map((c, i) => {
-      const k = pat.slots[i];
-      const li = el("li", null, { class: k === "-" ? "miss" : "", "data-slot": i });
-      li.append(el("span", c, { class: "cnt" }), el("span", k === "D" ? "↓" : k === "U" ? "↑" : "·", { class: "arr" }));
+    const pat = patNow(), kinds = pat.slots.split(""), strokes = kinds.map(strokeOf);
+    const tagged = strokes.some((s) => s && s.tag);
+    $("beats").classList.toggle("three", perOf(pat) === 3);
+    $("beats").replaceChildren(...(perOf(pat) === 3 ? COUNTS3 : COUNTS).map((c, i) => {
+      const s = strokes[i];
+      const li = el("li", null, { class: kinds[i] === "-" ? "miss" : "", "data-slot": i });
+      li.append(el("span", c, { class: "cnt" }), el("span", s ? s.arr : "·", { class: "arr" }));
+      if (tagged) li.append(el("span", s && s.tag ? s.tag : " ", { class: "tag" }));
       return li;
     }));
     $("patWords").textContent = pat.words + ".";
+    // The key to the letters under the arrows, in the order they first come
+    const keys = [];
+    strokes.forEach((s, i) => { for (const k of [s && s.tag, kinds[i] === "X" ? "X" : ""]) if (KEY_WORDS[k] && !keys.includes(k)) keys.push(k); });
+    $("beatKey").textContent = keys.map((k) => k + ": " + KEY_WORDS[k]).join(" · ");
+    $("beatKey").hidden = !keys.length;
     for (const b of document.querySelectorAll(".pill")) b.setAttribute("aria-pressed", String(b.dataset.pat === pat.id));
+    $("bigArrow").classList.toggle("picking", strokes.some((s) => s && s.dir === "pluck"));
+    pluckString(-1);
+    renderTech(pat);
+  }
+  // A technique's how-to: its moving picture and steps (hidden for the plain rhythms)
+  function renderTech(pat) {
+    $("techHow").hidden = !pat.tech;
+    if (!pat.tech) { stopLoop(techLoop); techLoop = null; techShown = ""; $("techLoop").replaceChildren(); return; }
+    if (techShown === pat.id) return;
+    stopLoop(techLoop);
+    techShown = pat.id;
+    $("techTitle").textContent = "How to: " + pat.name;
+    $("techSteps").replaceChildren(...pat.steps.map((t) => el("li", t)));
+    techLoop = makeLoop(techScene(pat));
+    $("techLoop").replaceChildren(techLoop.fig);
   }
   function markSlot(slot) {
     for (const li of $("beats").children) li.classList.toggle("now", Number(li.dataset.slot) === slot);
@@ -1154,9 +1312,9 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     $("nowName").textContent = now.sym;
     const line = $("nextLine");
     if (!R.drill) { line.textContent = ""; line.classList.remove("soon"); return; }
-    const next = chordForBar(bar + 1);
-    const beatsLeft = slot < 0 ? 0 : 4 - Math.floor(slot / 2);
-    const soon = slot >= 4;
+    const next = chordForBar(bar + 1), per = perOf(patNow());
+    const beatsLeft = slot < 0 ? 0 : 4 - Math.floor(slot / per);
+    const soon = slot >= 2 * per;
     line.textContent = "Next: " + next.sym + (soon ? " in " + beatsLeft : "");
     line.classList.toggle("soon", soon);
   }
@@ -1170,6 +1328,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
       return d;
     };
     $("minis").replaceChildren(...(R.drill ? [box(a, "First", "now"), box(b, "Then", "next")] : [box(a, "Chord", "now")]));
+    drawPickStrings();   // the picking strings flip with left-handed too
   }
   function renderTempo() {
     $("tempo").value = String(S.tempo);
@@ -1182,15 +1341,17 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     if (save && !saveSettings()) toast("Speed changed. This device couldn't save it for next time.");
   }
   function strumPlan() {
+    const pat = patNow(), len = pat.slots.length;   // picking another pattern while it plays starts a new plan (pickPattern)
     return {
-      start: 0,
-      slotKind: (n) => PATTERNS[R.pat].slots[n % 8],
-      chordAt: (n) => chordForBar(Math.floor(n / 8)),
+      strum: true, start: 0, len, per: perOf(pat),
+      swing: () => R.swing,
+      slotKind: (n) => pat.slots[n % len],
+      chordAt: (n) => chordForBar(Math.floor(n / len)),
       hear: () => R.hear,
       onSlot: (ev) => {
-        const bar = Math.floor(ev.n / 8);
+        const bar = Math.floor(ev.n / len);
         markSlot(ev.slot);
-        moveArrow(ev.kind, ev.slot, slotTime());
+        moveArrow(ev.kind, ev.slot, ev.dur);
         renderNow(bar, ev.slot);
         if (R.drill && ev.slot === 0 && bar > 0) $("strumSay").textContent = "Now " + chordForBar(bar).sym + ". Next " + chordForBar(bar + 1).sym + ".";
       },
@@ -1205,29 +1366,43 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
   function playOrStep() {
     if (R.step) return stepOnce();
     if (P.on) { stopPlayer(); return; }
-    if (startPlayer(strumPlan())) {
-      $("playBtn").textContent = "Stop";
-      $("strumSay").textContent = "Playing " + PATTERNS[R.pat].name + " at " + S.tempo + " beats a minute" + (R.drill ? ", changing between " + chordById(R.a).sym + " and " + chordById(R.b).sym : "") + ".";
-    }
+    startStrum();
+  }
+  function startStrum() {
+    if (!startPlayer(strumPlan())) return;
+    const pat = patNow();
+    $("playBtn").textContent = "Stop";
+    $("strumSay").textContent = "Playing " + pat.name + " at " + S.tempo + " beats a minute" + (R.drill ? ", changing between " + chordById(R.a).sym + " and " + chordById(R.b).sym : "") +
+      (R.swing && perOf(pat) === 2 ? ", with a swing feel" : "") + ".";
+  }
+  // Picking a pattern or technique while it plays switches to it from the top of a bar
+  function pickPattern(i) {
+    R.pat = i;
+    renderBeats();
+    resetSteps();
+    if (P.on && P.plan && P.plan.strum) startStrum();
   }
   // Step by step: one tap, one strum (or miss), no beat to keep up with
   function stepOnce() {
-    const n = R.stepN, slot = n % 8, bar = Math.floor(n / 8);
-    const kind = PATTERNS[R.pat].slots[slot];
+    const pat = patNow(), len = pat.slots.length;
+    const n = R.stepN, slot = n % len, bar = Math.floor(n / len);
+    const kind = pat.slots[slot], s = strokeOf(kind);
     const ch = chordForBar(bar);
-    if (kind !== "-" && R.hear) {
+    if (s && R.hear) {
       const ctx = audio();
-      if (ctx) { silence(); strumAt(ctx, ch, ctx.currentTime + 0.02, kind === "U", 1.2); }
+      if (ctx) { if (s.dir !== "pluck") silence(); strokeAt(ctx, ch, ctx.currentTime + 0.02, kind, 1.2); }   // plucked strings ring on
     }
     markSlot(slot);
     moveArrow(kind, slot, 0.45, true);
     renderNow(bar, slot);
-    $("strumSay").textContent = COUNT_WORDS[slot] + ": " + (kind === "D" ? "down" : kind === "U" ? "up" : "miss, move your hand " + (slot % 2 ? "up" : "down") + " without touching the strings") + (R.drill && slot === 7 ? ". Change to " + chordForBar(bar + 1).sym + " next." : ".");
+    $("strumSay").textContent = (perOf(pat) === 3 ? COUNT_WORDS3 : COUNT_WORDS)[slot] + ": " + (s ? s.say : "miss, move your hand " + (missUp(slot) ? "up" : "down") + " without touching the strings") +
+      (R.drill && slot === len - 1 ? ". Change to " + chordForBar(bar + 1).sym + " next." : ".");
     R.stepN = n + 1;
   }
   function resetSteps() {
     R.stepN = 0;
     markSlot(-1);
+    pluckString(-1);
     renderNow(0, -1);
   }
   function chordOptions(sel, chosen) {
@@ -1237,11 +1412,13 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
   function wireStrum() {
     $("howTips").replaceChildren(...HOW_TIPS.map((t) => el("li", t)));
     $("howLoop").replaceChildren(makeLoop(SCENES.strum).fig);
-    $("pats").replaceChildren(...PATTERNS.map((p, i) => {
+    const pill = (p) => {
       const b = el("button", p.name, { type: "button", class: "pill", "aria-pressed": "false", "data-pat": p.id });
-      b.addEventListener("click", () => { R.pat = i; renderBeats(); resetSteps(); });
+      b.addEventListener("click", () => pickPattern(PATTERNS.indexOf(p)));
       return b;
-    }));
+    };
+    $("pats").replaceChildren(...PATTERNS.filter((p) => !p.tech).map(pill));
+    $("techs").replaceChildren(...PATTERNS.filter((p) => p.tech).map(pill));
     drawArrow();
     renderBeats();
     chordOptions($("chordA"), R.a);
@@ -1250,6 +1427,10 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     $("chordB").addEventListener("change", () => { R.b = $("chordB").value; renderMinis(); renderNow(0, -1); });
     $("drill").addEventListener("change", () => setDrill($("drill").checked));
     $("hearChord").addEventListener("change", () => { R.hear = $("hearChord").checked; });
+    $("swing").addEventListener("change", () => {   // while it plays, it starts again from the top with the new feel
+      R.swing = $("swing").checked;
+      if (P.on && P.plan && P.plan.strum) startStrum();
+    });
     $("stepMode").addEventListener("change", () => {
       stopPlayer();
       R.step = $("stepMode").checked;
@@ -1407,6 +1588,93 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
       L.cap.textContent = ch.sym + ": " + ch.name;
       if (moving) pressOn(L.svg, true);
     }
+  }
+  // A technique's picture: a side view like How to strum, going through the technique's strokes one at a time, slower
+  // than played. The hand changes shape for each stroke: a fingertip, a thumb, an angled nail, four fanned fingers or
+  // one picking finger. Strings shake as the hand crosses them, briefly when muted, and not at all on a chuck.
+  const SHAKE_Y = SHAKE.map((f) => ({ transform: f.transform.replace("translateX", "translateY") }));
+  const TECH_X = 140, TECH_TOP = 14, TECH_LOW = 136;
+  const strY = (i) => 45 + i * 20;   // the G string is at the top, nearest your face, so a down strum meets it first
+  function techScene(pat) {
+    const seq = pat.slots.split("").filter((k) => k !== "-");
+    return {
+      box: "0 0 240 150", caption: true, every: 950,
+      draw(L) {
+        const p = [
+          svgEl("rect", { class: "wood", x: 0, y: 34, width: 124, height: 82 }),
+          svgEl("circle", { class: "wood", cx: 214, cy: 75, r: 66 }),
+          svgEl("circle", { class: "hole", cx: 206, cy: 75, r: 22 }),
+        ];
+        for (const x of [36, 72, 104]) p.push(svgEl("line", { class: "fret", x1: x, x2: x, y1: 34, y2: 116 }));
+        L.strs = STRINGS.map((n, i) => { p.push(label(9, strY(i) + 4.5, n, "middle", "mut")); return svgEl("line", { class: "str", x1: 18, x2: 240, y1: strY(i), y2: strY(i) }); });
+        p.push(...L.strs);
+        if (seq.includes("M")) p.push(svgEl("rect", { class: "soft", x: 200, y: 36, width: 22, height: 78, rx: 11 }), label(236, 24, "Palm rests here", "end"));
+        L.palm = svgEl("rect", { class: "soft lift", x: 160, y: 36, width: 22, height: 78, rx: 11 });   // a chuck: the side of the hand lands
+        L.hand = svgEl("g", { transform: "translate(" + TECH_X + " " + TECH_TOP + ")" });
+        p.push(L.palm, L.hand);
+        L.svg.replaceChildren(...p);
+        L.k = 0;
+        techPose(L, seq[0]);
+      },
+      tick(L) { techStroke(L, seq[L.k], seq[(L.k + 1) % seq.length]); L.k = (L.k + 1) % seq.length; },
+    };
+  }
+  function handFor(kind) {
+    const s = strokeOf(kind), finger = (attrs) => {
+      const g = svgEl("g", attrs);
+      g.append(svgEl("rect", { class: "ink", x: -9, y: -28, width: 18, height: 46, rx: 9 }), svgEl("rect", { class: "acc", x: -6, y: 5, width: 12, height: 11, rx: 4 }));
+      return g;
+    };
+    if (s.dir === "pluck") return [svgEl("circle", { class: "soft", cx: 0, cy: 0, r: 8 })];
+    if (kind === "R") return [0, 1, 2, 3].map((j) => {
+      const g = svgEl("g", { class: "fanf" });
+      g.append(svgEl("rect", { class: "ink", x: -25 + j * 13, y: -22, width: 10, height: 34, rx: 5 }), svgEl("rect", { class: "acc", x: -23 + j * 13, y: 2, width: 6, height: 8, rx: 3 }));
+      return g;
+    });
+    if (kind === "T" || kind === "M") return [svgEl("rect", { class: "ink", x: -13, y: -22, width: 26, height: 40, rx: 13 }), svgEl("ellipse", { class: "soft", cx: 0, cy: 10, rx: 9, ry: 6 })];
+    if (kind === "n") {   // the thumbnail leads the way up
+      const g = svgEl("g", { transform: "rotate(-20)" });
+      g.append(svgEl("rect", { class: "ink", x: -13, y: -18, width: 26, height: 40, rx: 13 }), svgEl("rect", { class: "acc", x: -8, y: -16, width: 16, height: 9, rx: 4 }));
+      return [g];
+    }
+    return [finger(kind === "N" ? { transform: "rotate(20)" } : {})];
+  }
+  function techPose(L, kind) {
+    const s = strokeOf(kind);
+    L.hand.replaceChildren(...handFor(kind));
+    L.cap.textContent = s.pic;
+    L.strs.forEach((line, i) => line.classList.toggle("on", s.dir === "pluck" && i === s.string));
+    const y = s.dir === "pluck" ? strY(s.string) - 14 : s.dir === "up" ? TECH_LOW : TECH_TOP;
+    L.hand.setAttribute("transform", "translate(" + TECH_X + " " + y + ")");
+  }
+  function techStroke(L, kind, next) {
+    const s = strokeOf(kind), dur = L.scene.every - 100;
+    for (const n of [L.hand, L.palm, ...L.strs]) if (n.getAnimations) for (const a of n.getAnimations()) a.cancel();
+    techPose(L, kind);
+    const at = (y, op, offset) => Object.assign({ transform: "translate(" + TECH_X + "px," + y + "px)", opacity: op }, offset == null ? {} : { offset });
+    if (s.dir === "pluck") {
+      const y = strY(s.string);
+      motion(L.hand, [at(y - 14, 1), at(y - 3, 1, 0.25), at(y - 14, 1)], { duration: dur * 0.6, easing: "ease-out" }, true);
+      motion(L.strs[s.string], SHAKE_Y, { duration: 700, delay: dur * 0.15, easing: "linear" }, true);
+      return;
+    }
+    const down = s.dir === "down", from = down ? TECH_TOP : TECH_LOW, to = down ? TECH_LOW : TECH_TOP;
+    const nextS = next ? strokeOf(next) : null, back = !!nextS && nextS.dir === s.dir;   // the same way next: it comes back without touching
+    const cross = kind === "R" ? 0.4 : 0.5;   // the part of the time the hand takes to cross the strings
+    if (kind === "R") {   // little finger first
+      L.hand.querySelectorAll(".fanf").forEach((f, j) => motion(f, [{ transform: "translateY(0)" }, { transform: "translateY(122px)", offset: cross },
+        { transform: "translateY(122px)", opacity: 0.45, offset: 0.6 }, { transform: "translateY(0)", opacity: 0.45 }], { duration: dur, delay: (3 - j) * 70, fill: "both" }, true));
+    } else {
+      motion(L.hand, back ? [at(from, 1), at(to, 1, cross), at(to, 0.45, 0.6), at(from, 0.45)] : [at(from, 1), at(to, 1, cross), at(to, 1)],
+        { duration: dur, easing: "ease-in-out", fill: "forwards" }, true);
+    }
+    if (kind === "X") motion(L.palm, [{ opacity: 0, transform: "translateY(-20px)" }, { opacity: 1, transform: "translateY(0)", offset: 0.3 },
+      { opacity: 1, transform: "translateY(0)", offset: 0.8 }, { opacity: 0, transform: "translateY(-20px)" }], { duration: dur, easing: "ease-out" }, true);
+    const ring = kind === "X" ? 0 : kind === "M" ? 180 : 700;
+    if (ring) L.strs.forEach((line, i) => {
+      const reach = (down ? strY(i) - TECH_TOP : TECH_LOW - strY(i)) / (TECH_LOW - TECH_TOP);
+      motion(line, SHAKE_Y, { duration: ring, delay: reach * cross * dur + (kind === "R" ? 210 : 0), easing: "linear" }, true);
+    });
   }
 
   // ---- read aloud (like Study Coach): the device's own voice, nothing sent anywhere ----
@@ -1752,7 +2020,7 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
   const TEST = "uke-coach-selftest-v1";   // this page's own storage (rebuild.py gives the app copy the same name)
   const REAL = "uke-coach-v1";            // the real app's storage: read once to make sure it's untouched, never changed
   const RUN = TEST + "-run";              // session storage: where a run is up to, across the reloads it needs
-  const VERSION = "1.0.1";
+  const VERSION = "1.1.0";
   const EMAIL = "freeforgood-apps+uke@proton.me";
   const $ = (id) => document.getElementById(id);
   const q = (sel) => document.querySelector(sel);
@@ -1799,6 +2067,42 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
     { name: "Island strum", arrows: "↓·↓↑·↑↓↑", words: "Down, down up, up, down up." },
   ];
   const BEAT_WORDS = ["1", "and", "2", "and", "3", "and", "4", "and"];
+  const BEAT_WORDS3 = ["1", "and", "a", "2", "and", "a", "3", "and", "a", "4", "and", "a"];
+  // Techniques, written out here from the guides the app's steps follow. What each stroke should sound like, in this
+  // runner's own terms: d down (G string first), u up (A string first). gap: seconds between strings. lv: loudness, out
+  // of a full down strum's. bright: how bright the pluck starts (times the note's pitch). ring: the longest a muted stroke
+  // rings. fan: strums in one roll, 35 ms apart, getting louder (55%, 70%, 85%, 100%). A number plucks just that string.
+  const SOUND = {
+    D: { dir: "d", gap: 0.012, lv: 1, bright: 8 }, U: { dir: "u", gap: 0.012, lv: 0.7, bright: 8 },
+    T: { dir: "d", gap: 0.02, lv: 0.75, bright: 3 },                 // thumb pad: softer, warmer, a slower brush
+    N: { dir: "d", gap: 0.012, lv: 1, bright: 12 },                  // middle fingernail: bright
+    n: { dir: "u", gap: 0.012, lv: 0.9, bright: 12 },                // thumbnail up: nearly as loud and as bright as the down
+    M: { dir: "d", gap: 0.02, lv: 0.85, bright: 2, ring: 0.2 },      // palm mute: short and muffled
+    X: { dir: "d", gap: 0.006, lv: 0.9, bright: 1.5, ring: 0.07 },   // chuck: a click, not a ring
+    R: { dir: "d", gap: 0.006, lv: 1, bright: 8, fan: 4 },           // fan: 4 quick strums, one per finger
+  };
+  const PICK_LV = 0.9;
+  const SAY = { D: "down", U: "up", T: "thumb down", N: "down with your middle fingernail", n: "up with your thumbnail",
+    M: "down, with your palm resting", X: "chuck, land the side of your hand so the strings stop", R: "fan, flick your fingers out one after another" };
+  const FINGERS = ["thumb", "index finger", "middle finger", "ring finger"];
+  const rep = (a, n) => Array(n).fill(a).flat();
+  const TECHS = [
+    { id: "thumb", name: "Thumb strum", slots: "T-T-T-T-", arrows: "↓·↓·↓·↓·", tags: rep(["T", ""], 4), key: "T: thumb", pic: "Thumb down", steps: 3,
+      words: "Thumb down, thumb down, thumb down, thumb down." },
+    { id: "nails", name: "Two-nail strum", slots: "N-NnN-Nn", arrows: "↓·↓↑↓·↓↑", tags: rep(["M", "", "M", "T"], 2), key: "M: middle finger · T: thumb",
+      pic: "Middle fingernail down", steps: 4, words: "Down, down up, down, down up." },
+    { id: "chuck", name: "Chuck", slots: "D-XUD-XU", arrows: "↓·X↑↓·X↑", tags: [], key: "X: chuck", pic: "Finger down", steps: 4,
+      words: "Down, chuck up, down, chuck up." },
+    { id: "palm", name: "Palm mute", slots: "MMMMMMMM", arrows: "↓↓↓↓↓↓↓↓", tags: rep(["PM"], 8), key: "PM: palm mute", pic: "Palm resting, thumb down", steps: 3,
+      words: "Down on every count, 1 and 2 and 3 and 4 and." },
+    { id: "triplet", name: "Triplet strum", per: 3, slots: "DTUDTUDTUDTU", arrows: "↓↓↑↓↓↑↓↓↑↓↓↑", tags: rep(["", "T", ""], 4), key: "T: thumb", pic: "Finger down", steps: 5,
+      words: "Down, down, up on every beat: finger, thumb, finger." },
+    { id: "fan", name: "Fan strum", slots: "R-DUR-DU", arrows: "↓·↓↑↓·↓↑", tags: rep(["fan", "", "", ""], 2), key: "", pic: "Fan: little finger first", steps: 4,
+      words: "Fan, down up, fan, down up." },
+    { id: "pick", name: "Fingerpicking", slots: "01230123", arrows: "GCEAGCEA", tags: rep(["T", "I", "M", "R"], 2), key: "T: thumb · I: index finger · M: middle finger · R: ring finger",
+      pic: "Thumb: G string", steps: 4, words: "G, C, E, A, then again: thumb, index, middle, ring." },
+  ];
+  const tech = (id) => TECHS.find((t) => t.id === id);
   const LESSONS = [
     { id: "meet", title: "Meet your uke", steps: 5, picture: true },
     { id: "hold", title: "Hold it", steps: 4, picture: true },
@@ -2138,6 +2442,27 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
         && near(level(s[k]), up ? 0.32 * 0.7 : 0.32, 1e-9));
     };
     T.allStopped = (list, t) => list.every((o) => o.stop !== null && o.stop <= t + 0.06);
+    // A note's brightness: where its tone filter starts, as a multiple of its pitch
+    T.bright = (o) => { const f = o.n.to[0], e = f && f.kind === "filter" && f.frequency.events.find((x) => x[0] === "set"); return e ? e[1] / o.freq : NaN; };
+    // What one stroke (a SOUND letter, or a string number) should play on chord id, note by note
+    T.stroke = (kind, id) => {
+      const c = chart(id);
+      if (/^[0-3]$/.test(kind)) { const st = Number(kind); return [{ hz: HZ[OPEN[st] + c.frets[st]], at: 0, lv: 0.32 * PICK_LV, bright: 8, ring: null }]; }
+      const s = SOUND[kind], order = s.dir === "u" ? [3, 2, 1, 0] : [0, 1, 2, 3], out = [];
+      for (let j = 0; j < (s.fan || 1); j++) order.forEach((st, k) => out.push({ hz: HZ[OPEN[st] + c.frets[st]], at: j * 0.035 + k * s.gap,
+        lv: 0.32 * s.lv * (s.fan ? [0.55, 0.7, 0.85, 1][j] : 1), bright: s.bright, ring: s.ring || null }));
+      return out;
+    };
+    // Do these notes play that stroke: every pitch, start, loudness, brightness and length? ring: how long the app was asked to let it ring.
+    // cut: when Stop was tapped, if it was. Stop fades out whatever is still ringing (or hasn't ended here yet), so those notes end then.
+    T.strokeIs = (notes, kind, id, ring, cut) => {
+      const want = T.stroke(kind, id), got = notes.filter((o) => o.wave && o.start !== null).sort((a, b) => a.start - b.start);
+      return got.length === want.length && want.every((w, k) => {
+        const o = got[k], len = (w.ring ? Math.min(ring, w.ring) : ring) + 0.05;
+        const ended = near(o.stop - o.start, len, 1e-6) || (cut != null && o.start + len > cut - 0.3 && o.stop <= cut + 0.06);
+        return near(o.freq, w.hz, 0.006) && near(o.start - got[0].start, w.at, 1e-6) && near(level(o), w.lv, 1e-9) && near(T.bright(o), w.bright, 1e-6) && ended;
+      });
+    };
     return T;
   }
 
@@ -2437,6 +2762,151 @@ select:focus-visible, textarea:focus-visible, input[type="range"]:focus-visible 
       click($("stepMode"));
     }
     T.set($("chordA"), "C", "change");
+
+    // ---------- techniques: how each one shows, what each stroke plays, and the triplet's and swing's timing ----------
+    await T.step("Techniques");
+    expect("Techniques", qa("#techs .pill").map((b) => b.textContent).join(", "), TECHS.map((t) => t.name).join(", "));
+    ok("A plain rhythm shows no technique how-to", !shown("techHow"));
+    forceCalm = false;
+    for (const t of TECHS) {
+      click(q('#techs .pill[data-pat="' + t.id + '"]'), t.name);
+      ok(t.name + ": only it is pressed, across rhythms and techniques", qa(".pill").every((b) => b.getAttribute("aria-pressed") === String(b.dataset.pat === t.id)));
+      expect(t.name + ": its how-to", shown("techHow") ? text("techTitle") : "(hidden)", "How to: " + t.name);
+      expect(t.name + ": its steps", qa("#techSteps li").length, t.steps);
+      const cap = q("#techLoop .loopcap"), btn = q("#techLoop .loopbtn");
+      ok(t.name + ": a moving picture with its own Pause button", !!q("#techLoop .loop svg") && !!btn && /Pause|Play/.test(btn.textContent));
+      expect(t.name + ": the picture says", cap ? cap.textContent : "", t.pic);
+      expect(t.name + ": the arrows", qa("#beats .arr").map((a) => a.textContent).join(""), t.arrows);
+      expect(t.name + ": the counts", qa("#beats .cnt").map((a) => a.textContent).join(" "), t.per === 3 ? "1 & a 2 & a 3 & a 4 & a" : "1 & 2 & 3 & 4 &");
+      expect(t.name + ": who plays each", qa("#beats .tag").map((x) => x.textContent.trim()).join(","), t.tags.join(","));
+      expect(t.name + ": the key to the letters", shown("beatKey") ? text("beatKey") : "", t.key);
+      expect(t.name + ": in words", text("patWords"), t.words);
+      ok(t.name + (t.id === "pick" ? ": shows the four strings instead of the arrow" : ": shows the arrow"), $("bigArrow").classList.contains("picking") === (t.id === "pick"));
+      T.scan(t.name);
+    }
+    click(qa("#pats .pill")[0]);
+    ok("Back on a rhythm, the how-to goes", !shown("techHow") && !q("#techLoop .loop"));
+    // The pictures: they move by themselves, Pause stops them, and with Reduce Motion they wait for Play
+    const anims = () => { const s = q("#techLoop svg"); return s ? s.getAnimations({ subtree: true }).length : -1; };
+    if (typeof Element.prototype.animate === "function" && typeof Element.prototype.getAnimations === "function") {
+      click(q('#techs .pill[data-pat="fan"]'));
+      await wait(1150);
+      ok("A technique's picture moves by itself, one stroke at a time", anims() > 0);
+      click(q("#techLoop .loopbtn"));
+      ok("…and Pause stops it", q("#techLoop .loop").classList.contains("paused") && q("#techLoop .loopbtn").textContent.includes("Play"));
+      click(qa("#pats .pill")[0]);
+      forceCalm = true;
+      click(q('#techs .pill[data-pat="chuck"]'));
+      await wait(1150);
+      ok("With Reduce Motion, a technique's picture stays still until Play", q("#techLoop .loop").classList.contains("paused") && anims() === 0 && q("#techLoop .loopcap").textContent === "Finger down");
+      click(q("#techLoop .loopbtn"));
+      await wait(1150);
+      ok("…and moves once Play is tapped", q("#techLoop .loop").hasAttribute("data-user") && anims() > 0);
+      click(q("#techLoop .loopbtn"));
+      forceCalm = false;
+    } else T.note("This browser can't run moving pictures made in code, so the techniques' pictures weren't checked");
+    // Fingerpicking's strings flip for left-handed players, like the chord diagrams
+    tab("chords"); click($("leftHand"), "Left-handed"); tab("strum");
+    click(q('#techs .pill[data-pat="pick"]'));
+    expect("Left-handed: the picking strings flip", qa("#pickG text").map((x) => x.textContent).join(" "), "A E C G");
+    tab("chords"); click($("leftHand")); tab("strum");
+    expect("Right-handed: the G string is on the left", qa("#pickG text").map((x) => x.textContent).join(" "), "G C E A");
+
+    // Step by step: every stroke of every technique, on C
+    await T.step("Techniques, step by step");
+    click($("stepMode"), "Step by step");
+    for (const t of TECHS) {
+      click(q('#techs .pill[data-pat="' + t.id + '"]'));
+      let sound = true, words = true, stage = true, ringsOn = true, prev = null;
+      for (let k = 0; k < t.slots.length; k++) {
+        const kind = t.slots[k], pick = /^[0-3]$/.test(kind), m = T.mark();
+        click($("playBtn"));
+        const notes = T.since(m).filter((o) => o.wave);
+        if (quiet) sound = sound && (kind === "-" ? notes.length === 0 : T.strokeIs(notes, kind, "C", 1.2));
+        const say = kind === "-" ? "miss, move your hand " + (k % 2 ? "up" : "down") + " without touching the strings"
+          : pick ? "pluck the " + STRINGS[Number(kind)] + " string with your " + FINGERS[Number(kind)] : SAY[kind];
+        words = words && text("strumSay") === (t.per === 3 ? BEAT_WORDS3 : BEAT_WORDS)[k] + ": " + say + ".";
+        if (pick) {
+          const on = q("#pickG line.on");
+          stage = stage && !!on && on.getAttribute("data-pstr") === kind && qa("#pickG .on").length === 2;
+          if (quiet && prev) ringsOn = ringsOn && near(prev.stop - prev.start, 1.25, 1e-6);
+          prev = notes[0] || null;
+        } else {
+          const up = kind === "-" ? k % 2 === 1 : SOUND[kind].dir === "u";
+          stage = stage && /rotate\(180\)/.test($("arrowG").getAttribute("transform")) === up && $("bigArrow").classList.contains("miss") === (kind === "-");
+        }
+      }
+      if (quiet) ok(t.name + ", step by step: each tap plays its stroke on C (pitch, start, loudness, brightness and length), and nothing on a miss", sound);
+      ok(t.name + ", step by step: says each one in words", words);
+      ok(t.name + (t.id === "pick" ? ", step by step: lights the string being plucked" : ", step by step: the arrow points the way the hand goes"), stage);
+      if (quiet && t.id === "pick") ok("Fingerpicking, step by step: each string rings on while the next is plucked", ringsOn);
+    }
+    // The drill with the triplet: the next chord shows over the last two beats of 3 thirds each
+    click($("drill"), "Chord-change drill");
+    click(q('#techs .pill[data-pat="triplet"]'));
+    const nx = [];
+    for (let k = 0; k < 12; k++) { click($("playBtn")); nx.push(text("nextLine")); }
+    expect("The drill with the triplet: the last third of a bar", text("strumSay"), "a: up. Change to Am next.");
+    ok("The drill with the triplet shows “in 2” and “in 1” over the last two beats",
+      same(nx, rep(["Next: Am"], 6).concat(rep(["Next: Am in 2"], 3), rep(["Next: Am in 1"], 3))));
+    click($("drill"));
+    click($("stepMode"));
+
+    if (quiet) {
+      await T.step("Techniques in time");
+      T.set($("tempo"), "120", "input"); T.set($("tempo"), "120", "change");
+      setRate(8);
+      const playFor = async (id, secs) => {   // play a pattern for secs on the sound clock, and write down what was heard
+        click(q('.pill[data-pat="' + id + '"]'));
+        const m = T.mark();
+        click($("playBtn"));
+        const say = text("strumSay"), t0 = clockNow();
+        await T.until(() => clockNow() > t0 + secs, 5000);
+        click($("playBtn"));
+        const list = T.since(m), clicks = T.clicks(list);
+        return { say, clicks, c0: clicks[0] ? clicks[0].start : 0, strums: T.strums(list), cut: clockNow() };
+      };
+      // Every stroke heard is the pattern's, at its time after the first click (at(k) for slot k), ringing ring(kind) seconds
+      const inTime = (h, slots, at, ring) => {
+        const hits = [];
+        slots.split("").forEach((kind, k) => { if (kind !== "-") hits.push([kind, at(k)]); });
+        return h.strums.length >= hits.length && hits.every(([kind, when], i) => near(h.strums[i][0].start, h.c0 + when, 1e-6) && T.strokeIs(h.strums[i], kind, "C", ring(kind), h.cut));
+      };
+      // At 120, a half beat is 0.25 s: strums ring 2.2 times that (0.55 s), plucked strings 4 times (1 s). A third of a beat rings 0.37 s.
+      const third = Math.min(1.4, Math.max(0.35, (0.5 / 3) * 2.2));
+      let h = await playFor("triplet", 2.3);
+      expect("Playing the triplet", h.say, "Playing Triplet strum at 120 beats a minute.");
+      ok("The triplet: still one click on every beat, higher on 1", h.clicks.length >= 4 && h.clicks.slice(0, 4).every((o, k) => near(o.start, h.c0 + 0.5 * k, 1e-6) && o.freq === (k === 0 ? 1568 : 1047)));
+      ok("The triplet: 3 even strokes in every beat (finger down, thumb down, finger up)", inTime(h, tech("triplet").slots, (k) => (0.5 / 3) * k, () => third));
+      for (const id of ["thumb", "nails", "chuck", "palm", "fan", "pick"]) {
+        const t = tech(id);
+        h = await playFor(id, 2.3);
+        ok(t.name + ": in time with the beat, each stroke as it should sound", h.say === "Playing " + t.name + " at 120 beats a minute." && inTime(h, t.slots, (k) => 0.25 * k, (kind) => /^\d$/.test(kind) ? 1 : 0.55));
+      }
+      click($("swing"), "Swing feel");
+      h = await playFor("downups", 2.3);
+      expect("Playing with a swing feel", h.say, "Playing Down-ups at 120 beats a minute, with a swing feel.");
+      ok("Swing: each down lasts twice as long as the up after it, and the clicks stay on the beat",
+        h.clicks.length >= 4 && h.clicks.slice(0, 4).every((o, k) => near(o.start, h.c0 + 0.5 * k, 1e-6)) && inTime(h, "DUDUDUDU", (k) => Math.floor(k / 2) * 0.5 + (k % 2 ? 0.5 * 2 / 3 : 0), () => 0.55));
+      h = await playFor("triplet", 1.2);
+      ok("Swing doesn't change the triplet", h.say === "Playing Triplet strum at 120 beats a minute." && inTime(h, "DTUDTU", (k) => (0.5 / 3) * k, () => third));
+      click($("swing"));
+      // Picking another technique while one plays switches to it from the top of a bar
+      click(q('.pill[data-pat="triplet"]'));
+      click($("playBtn"));
+      const t1 = clockNow();
+      await T.until(() => clockNow() > t1 + 0.7, 3000);
+      const m2 = T.mark();
+      click(q('.pill[data-pat="chuck"]'));
+      const swSay = text("strumSay"), swBtn = text("playBtn"), t2 = clockNow();
+      await T.until(() => clockNow() > t2 + 2.3, 5000);
+      click($("playBtn"));
+      const cut2 = clockNow(), l2 = T.since(m2), c2 = T.clicks(l2);
+      ok("Picking another technique while it plays switches to it from the top of a bar",
+        swSay === "Playing Chuck at 120 beats a minute." && swBtn === "Stop" && qa("#beats li").length === 8 && inTime({ strums: T.strums(l2), c0: c2[0] ? c2[0].start : 0, cut: cut2 }, tech("chuck").slots, (k) => 0.25 * k, () => 0.55));
+      setRate(1);
+    }
+    click(qa("#pats .pill")[0]);
     T.scan("Strum");
     if (quiet) {
       click($("playBtn"));

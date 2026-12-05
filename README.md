@@ -4,7 +4,7 @@ A free ukulele coach: find chords, strum along and learn the basics, with moving
 
 **Open the app:** https://freeforgood-apps.github.io/uke-coach/
 
-**Version 1.0.1.** Find chords, strum along with a beat, work through 8 lessons to your first song, bring your lessons to another device, and run a self-test right on your phone.
+**Version 1.1.0.** Find chords, strum along with a beat, try 7 strumming techniques, work through 8 lessons to your first song, bring your lessons to another device, and run a self-test right on your phone.
 
 ## Who it's for
 
@@ -15,7 +15,7 @@ Anyone picking up a ukulele, from total beginners and kids to left-handed player
 - **Three tabs in thumb reach:** Chords, Strum and Learn.
 - **Chords:** 13 common chords, starting with C, Am, F and G. Each has a finger diagram with finger numbers and open strings marked, the same steps in plain words, and buttons to hear it strummed or plucked one string at a time. Pick a chord and the finger dots press on one at a time; strum it and the strings shake while they ring. Sounds are made on your device, and on iPhone (iOS 17 and later) they play even in silent mode.
 - **Left-handed:** one switch flips every chord diagram, and it's remembered.
-- **Strum:** a moving guide to how to strum, then 4 patterns (all downs, down-ups, down down-up and the island strum). Tap Play and a big arrow moves down and up with the beat while the chord strums along. Set the speed from 40 to 160 beats a minute, or use **Step by step** to tap through a pattern with no beat to keep up with. The **chord-change drill** switches between two chords every bar and shows the next one before it's time.
+- **Strum:** a moving guide to how to strum, then 4 patterns (all downs, down-ups, down down-up and the island strum) and 7 techniques (thumb strum, two-nail strum, chuck, palm mute, triplet strum, fan strum and fingerpicking), each with a moving picture of the hand and short steps. Tap Play and a big arrow moves down and up with the beat while the chord strums along (for fingerpicking, the string being plucked lights up). **Swing feel** gives any pattern a bouncy long-short beat. Set the speed from 40 to 160 beats a minute, or use **Step by step** to tap through a pattern with no beat to keep up with. The **chord-change drill** switches between two chords every bar and shows the next one before it's time.
 - **Learn:** 8 short lessons, from meeting your uke to playing Twinkle, Twinkle, Little Star. Each has a moving picture you can pause, plain steps, and **Listen** to hear it read out loud. Tick off each one as you go. The last lesson strums along with you and lights up each chord in time.
 - **Move to another device:** copy a code on one device and paste it on another (or from Safari to the Home Screen app) to bring your lessons and settings along. Nothing is sent anywhere.
 - **About screen:** the About button at the top has text size, Home Screen steps, the move code, the privacy promise, the self-test and the feedback address.
@@ -40,6 +40,7 @@ Results are tied to the version and date they were run. When the app changes, th
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.1.0 | Dec 4, 2026 | Chrome (Blink engine) on Linux, headless: the self-test at phone (light), small phone (dark) and desktop sizes | ✓ Passed, 883 self-test checks each run, 8 of 8 planted bugs caught in the new technique code |
 | 1.0.1 | Dec 3, 2026 | Safari (WebKit engine) on a real iPhone, in the Home Screen app, with Reduce Motion on (the owner's run of the self-test) | ✓ Passed, 607 self-test checks in 10.4 seconds |
 | 1.0.1 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: the self-test at phone (light), small phone (dark) and desktop sizes | ✓ Passed, 614 self-test checks each run, 3 of 3 planted bugs caught in the new saving code |
 | 1.0.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: the self-test at phone (light), small phone (dark) and desktop sizes, and again with Reduce Motion on and as a Home Screen app | ✓ Passed, 613 self-test checks each run, 20 of 20 planted bugs caught |
@@ -48,6 +49,8 @@ Results are tied to the version and date they were run. When the app changes, th
 | 0.2.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: phone, small phone with extra large text, iPad with large text and desktop sizes, in light and dark | ✓ Passed, 761 automated checks |
 | 0.1.1 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: phone, small phone with extra large text, iPad and desktop sizes, in light and dark | ✓ Passed, 194 automated checks |
 | 0.1.0 | Dec 3, 2026 | Chrome (Blink engine) on Linux, headless: phone, small phone with extra large text, iPad and desktop sizes, in light and dark | ✓ Passed, 193 automated checks |
+
+**What the automated checks cover (1.1.0):** on top of 1.0.0's list below: all 7 techniques, each with its how-to, moving picture, arrows, counts, finger letters and words; every stroke of every technique played step by step on C, note by note (pitch, start, loudness, brightness and how long it rings); each technique in time with the beat at 120, the triplet's 3 even strokes in every beat, swing's long-short timing (and the triplet staying even), switching technique while playing, the drill counting down with the triplet, fingerpicking's strings flipping for left-handed players, and the technique pictures moving by themselves, pausing, and waiting for Play with Reduce Motion.
 
 **What the automated checks cover (1.0.0):** everything the self-test checks: every chord's diagram against a chord chart and its notes against music theory, each string's note against a table of note frequencies, Strum it and Pluck, left-handed, the Home Screen card, every strum pattern, the speed and its limits, the beat's timing (a click every beat, higher on 1, and a strum on every half beat, down from the G string and up from the A string), Play the chord off, Step by step, the chord-change drill, all 8 lessons with their pictures, buttons, Listen and ticks, Twinkle, Twinkle's count-in and all 48 strums in order, text size, About, the move code with good, bad and booby-trapped codes and its second tap, settings saved by 0.1 to 0.4.0, by a newer version, and damaged or booby-trapped ones, sound and reading stopping when you leave a screen or switch apps, Reduce Motion, the privacy lock and the offline copy, all without playing a sound or touching your real settings. Plus the real app opening with no errors and offline after a visit, the self-test link opening in its own tab, and the accessibility checker on every screen, every lesson and the self-test page.
 

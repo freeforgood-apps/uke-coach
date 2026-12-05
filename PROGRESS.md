@@ -2,7 +2,7 @@
 
 ## Brief
 
-- **What it is:** a free ukulele coach for anyone learning: a chord finder, strumming with a beat, and beginner lessons up to a first song, with moving pictures drawn in code. One installable web app that works offline. No ads, no accounts, nothing sent anywhere.
+- **What it is:** a free ukulele coach for anyone learning: a chord finder, strumming with a beat and 7 techniques, and beginner lessons up to a first song, with moving pictures drawn in code. One installable web app that works offline. No ads, no accounts, nothing sent anywhere.
 - **Who it's for:** anyone picking up a ukulele, including total beginners, kids, left-handed players, people who are hard of hearing, and screen reader users.
 - **Project type:** 2, a web tool (app-builder Part 4). It saves only settings and which lessons are done, under one key. No backup system; a small move code carries them to another device.
 - **Ground rules:** free, with no ads, accounts or tracking. Collects nothing, since kids may use it. The owner stays anonymous. Plain, warm words. Motion stays gentle and never flashes.
@@ -43,6 +43,11 @@
 - **Reduce Motion:** nothing moves by itself. Loops wait for Play, the Strum arrow points instead of travelling, and finger dots and strings stay still (the sound still plays). Code-made motion goes through `motion()`, which checks it; a CSS rule stops every CSS animation except a loop someone started (`.loop[data-user]`).
 - **Strum patterns:** All downs, Down-ups, Down down-up and the island strum, as 8 half-beat slots (1 & 2 & 3 & 4 &). A miss is shown as a dot: the hand still moves, it just doesn't touch the strings.
 - **The beat stays steady:** the player plans clicks and strums 0.12 seconds ahead on the Web Audio clock, and the screen follows what's heard. A click on each beat, higher on 1. A down strum starts on the G string, an up strum on the A string and a little softer.
+- **Strumming techniques** (owner's pick, Dec 4, 2026): thumb strum, chuck, palm mute and triplet strum, plus fan strum, fingerpicking, a swing switch, and the owner's own two-nail strum: down with the middle fingernail, up with the thumbnail, both angled. That's close to Jake Shimabukuro's nail-down, thumbnail-up strum, with the middle finger instead of the index. They sit on Strum as a second group of choices, Techniques, and play along like the rhythms (the owner's pick over a Hear it button or new lessons). Each has a moving picture made from its own strokes, short steps, finger letters under the arrows with a key, and its own sound. The steps were checked against published guides (Dec 2026): Cool Hand Uke (thumb, roll and muffled strums), UkuTabs (the chuck, swing, and one finger per string for picking), Jake Shimabukuro on MasterClass (palm muting, nail-down and thumbnail-up) and Ukulele Go (the triplet: index down, thumb down, index up).
+- **Technique sounds** are the same plucked notes with a few settings changed: a thumb is softer, warmer and brushes slower; nails are brighter; a chuck is the 4 strings cut short (0.07 seconds) with a dull tone; a palm mute rings 0.2 seconds; a fan strum is 4 strums 35 ms apart, getting louder; a plucked string rings longer (4 times the half beat). A real chuck is more of a slap, so the code only gets close.
+- **The triplet strum is 12 slots** (3 a beat, counted 1 & a), and its drill counts down over beats 3 and 4 like the others. Fingerpicking shows the 4 strings face on instead of the arrow, mirrored for left-handed players like the chord diagrams. The technique pictures are side views like How to strum, so they aren't mirrored.
+- **Swing** makes each down last twice as long as the up after it (UkuTabs' wording), and only changes patterns of 8 half beats. Like the pattern and chord picks, it isn't saved. Picking a pattern or switching swing while it plays starts again from the top of a bar.
+- **In Step by step, plucked strings ring on** into the next pluck. Strums still stop the last one, as before.
 - **The relaxed mode is Step by step:** no beat at all, one tap per strum or miss, with each step said in words. Speed also goes down to 40.
 - **Speed** is 40 to 160 beats a minute in steps of 5, saved as `tempo`. Pattern, chord picks, the drill and Play the chord aren't saved; they start fresh.
 - **The chord-change drill** switches between two chords every bar. The next chord shows all bar, with "in 2" and "in 1" over the last two beats, and screen readers hear each change.
@@ -60,7 +65,7 @@
 Bottom tabs: **Chords · Strum · Learn**, plus an About screen.
 
 - **Chords:** finger diagrams for the common chords, finger numbers, a text version for screen readers, strum or pluck to hear it, and a left-handed flip.
-- **Strum:** how to strum, patterns with a moving arrow and a beat, speed, Step by step, and the chord-change drill.
+- **Strum:** how to strum, patterns and techniques with a moving arrow and a beat, speed, swing, Step by step, and the chord-change drill.
 - **Learn:** 8 short lessons up to Twinkle, Twinkle, with moving pictures and Listen.
 - **About:** version, official link, privacy promise, the move code, self-test link, "a one-person volunteer project, built with help from AI", "not a replacement for a real teacher", and the feedback address.
 
@@ -91,26 +96,29 @@ Each field is checked when read.
 3. **Tuner** (0.3.0), removed in 0.4.0 at the owner's request.
 4. and 5. **Strum, Lessons, the move code and motion everywhere** (0.4.0), built in one go at the owner's request.
 6. **Self-test and first release** (1.0.0, app-test-release Part 9).
+7. **Strumming techniques** (1.1.0), at the owner's request.
 
-## Where things stand (Dec 3, 2026)
+## Where things stand (Dec 4, 2026)
 
-- **1.0.1 is live:** saving keeps ticks for lessons this version doesn't know. 1.0.0 was the first full release: the self-test (About → Run the self-test) and no more "early test version". Not shared yet.
-- **Tested** (CHANGELOG.md has the details): in 1.0.1, the self-test passed at 3 sizes, 614 checks each, and caught 3 of 3 bugs planted in the new saving code. In 1.0.0, it passed with Reduce Motion on and as a Home Screen app too, and caught 20 of 20 planted bugs. The accessibility checker found nothing on every screen, every lesson and the self-test page, and axe found nothing on the self-test's report and the playing, confirm and Reduce Motion states. The 0.4.0 checks that lived outside the repo are now in the self-test.
-- **Checked on the owner's iPhone:** stage 1 (0.1.1) and stage 2 (0.2.0) passed on Dec 3, 2026. Stage 3's check was dropped with the tuner. 0.4.0's check was folded into 1.0.0's (owner's call, Dec 3, 2026), below. 1.0.1's self-test passed on the owner's iPhone, in the Home Screen app with Reduce Motion on (Dec 3, 2026: 607 checks in 10.4 seconds).
-- **Not tested yet:** VoiceOver and the Listen voice on a real iPhone, and the Android Install button (headless Chrome never offers one).
-- **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v1.0.0` and `v1.0.1` are on GitHub (added by the "Tag new versions" workflow; every run passed).
+- **1.1.0 is live:** 7 strumming techniques and a swing switch on Strum. 1.0.1 kept ticks for lessons a version doesn't know, and 1.0.0 was the first full release, with the self-test. Not shared yet.
+- **Tested** (CHANGELOG.md has the details): in 1.1.0, the self-test passed at 3 sizes, 883 checks each, and caught 8 of 8 bugs planted in the technique code. The accessibility checker found nothing on every screen, every technique, every lesson and the self-test page, and axe found nothing on the playing states and the self-test's report. Earlier, 1.0.1's self-test caught 3 of 3 planted bugs and 1.0.0's caught 20 of 20.
+- **Checked on the owner's iPhone:** stage 1 (0.1.1) and stage 2 (0.2.0) passed on Dec 3, 2026. Stage 3's check was dropped with the tuner. 0.4.0's check was folded into 1.0's, and 1.0's into 1.1.0's, since the owner hadn't done the rest of it yet (Dec 4, 2026). 1.0.1's self-test passed on the owner's iPhone, in the Home Screen app with Reduce Motion on (Dec 3, 2026: 607 checks in 10.4 seconds).
+- **Not tested yet:** the iPhone check below, VoiceOver and the Listen voice on a real iPhone, how the technique sounds come out of a phone speaker, and the Android Install button (headless Chrome never offers one).
+- **Tags:** `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v1.0.0` and `v1.0.1` are on GitHub (added by the "Tag new versions" workflow; every run passed). `v1.1.0` is added when this version reaches main.
 - **GitHub settings** match Ownsight's (checked Dec 3, 2026): Advanced Security from the org (private vulnerability reporting, Dependabot alerts and security updates, CodeQL default setup, secret scanning with push protection), Actions (pinned SHAs, read-only token) and General.
 - The repo is on the monthly app security sweep's list (added Dec 3, 2026).
 
 ## Next up
 
-- **The 1.0 iPhone check** (on the live site, in the Home Screen app, with 0.4.0's lines folded in; 1.0.1 is live now). Done when:
-  1. In About, tap Run the self-test: it taps through Uke Coach by itself, silently, shows PASSED with a report you can copy or email, and your ticks and settings are still there after. (PASSED on the owner's iPhone, Dec 3, 2026; still to confirm: ticks and settings still there.)
-  2. About says Version 1.0.1 with no "early test version", and it still opens offline from the Home Screen.
+- **The iPhone check for 1.1.0** (on the live site, in the Home Screen app; 1.0's lines are folded in, since the owner hadn't done them yet). Done when:
+  1. In About, tap Run the self-test: it taps through Uke Coach by itself, silently, shows PASSED with a report you can copy or email, and your ticks and settings are still there after.
+  2. About says Version 1.1.0 with no "early test version", and it still opens offline from the Home Screen.
   3. The app opens on Chords with 3 tabs (Chords, Strum, Learn), and nothing about a tuner or the mic is left, About included.
   4. Tap a chord: the finger dots press on one at a time. Tap Strum it: the strings shake while it rings. With Reduce Motion on, it all stays still and still works.
   5. Pick a pattern and tap Play: the big arrow moves down and up with the beat and the chord strums along. Slide the tempo and it speeds up or slows down. Step by step lets you tap through it with no timing.
   6. How to strum shows a hand moving across the strings. In the chord-change drill, it shows which chord is next before it changes.
   7. Open a lesson: its moving picture plays, Pause stops it, Listen reads it out loud, and "I've done this lesson" is still ticked after reopening.
   8. Copy the move code in Safari, paste it into the Home Screen app, and your lessons and settings come along.
+  9. On Strum, pick a technique: a moving picture shows how your hand does it, the steps say how, and Play lets you hear it with the beat at your speed (Step by step too).
+  10. With Reduce Motion on, nothing moves by itself, and every technique still plays and is explained in words.
 - Then record the iPhone results (and the self-test's report) in CHANGELOG.md, this file and README.md's **Tested on** table.
